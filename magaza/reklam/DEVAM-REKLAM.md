@@ -87,6 +87,7 @@ Bu dosya yeni oturumun başlangıç noktası. Ayrıntılı geçmiş: `google-ads
 5. **30 Kas:** Apple Ads devam/duraklat (1 Ara bütçe yenilenmesi öncesi). Basic duraklat.
 6. Play Console ↔ Google Ads: Plus aboneliklerini dönüşüm olarak saymak (SDK'sız, ilk abonelikler gelince).
 7. iPhone büyümesi için seçenekler: Instagram mikro içerik üreticisi testi (ct + UTM bağlantılı), Apple Ads Custom Product Page (GLP-1/iğne odaklı), SDK kararı (~5 Ara, abone oranına göre; önce SKAdNetwork yolu, olmazsa yalnızca kurulum+abonelik ölçen sınırlı Meta SDK).
+8. **Aşama 1 kodu bitti (28–29 Kas): 2.0.15** · Android kod 34 (GitHub Release v2.0.15, aab hazır; **Play'e yükleme kullanıcıda**) · iOS derleme 23 (App Store Connect'te, **incelemeye gönderilmedi**). Kod `surum-2.0`, not: `claude/gifted-keller-p80qcv` DEVAM.md "28 Kasım · 2.0.15". Ölçüm başlangıcı = Play'de yayına girdiği gün; 2 hafta önce/sonra karşılaştır (ilk açılış/edinme ~%30, DAU/MAU %15, kaldırma %34, abone 0).
 8. **İlk gün / geri dönüş (Aşama 1):** `ilk-gun-prompt.md` (28 Kas) uygulama oturumuna verilecek: onboarding'de hatırlatıcı izni, ilk hafta bildirim dizisi (6. ve 8. gün deneme sonu dahil), 3 gün yoksa bildirimi, değerlendirme penceresini erkene alma. Aşama 2: onboarding sadeleştirme, ilk hafta görev kartı, erken rozetler, widget önerisi. Ölçüm: Play ilk açılış/edinme, DAU/MAU, elde tutma.
 8. Uygulama içi değerlendirme isteği (SKStoreReviewController / Play In-App Review) → diğer oturuma iş.
 9. Nisan 2027'den önce iOS derlemeleri Xcode 27 / iOS 27 SDK ile yapılmalı (Apple ITMS-90725 uyarısı).
