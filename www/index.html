@@ -514,6 +514,7 @@ section{gap:16px}
 /* ayarlar: satır satır gruplar */
 .setf{display:flex;flex-direction:column;gap:10px}.setf .fsec{margin-top:8px}.setf .fsec::after{display:none}
 .sgroup{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.sgroup .rateapp{width:100%;border:0;border-top:0!important;background:none;font:inherit;cursor:pointer;text-align:left}
 .sgroup .setr,.sgsub .setr{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--fg);font-weight:500;min-height:52px}
 .sgroup>.setr:first-child,.sgroup>.sgsub:first-child>.setr:first-child{border-top:0}
 .setr>span:first-child{min-width:0;display:flex;flex-direction:column;gap:2px}.setr small{font-size:12.5px;color:var(--muted);font-weight:400}
@@ -1319,7 +1320,7 @@ function iapInit(){
   st.register(IOS()?Object.values(IOS_IDS).map(id=>({id,type:C.ProductType.PAID_SUBSCRIPTION,platform:PF})):[{id:PLUS_ID,type:C.ProductType.PAID_SUBSCRIPTION,platform:PF}]);
   {const w=st.when();if(w.finished)w.finished(t=>plusNote(t))} /* eklenti sürümünde yoksa atla */
   st.when().approved(t=>{plusNote(t);t.verify()}).verified(r=>r.finish())
-    .receiptUpdated(()=>{const o=plusOwnedNow(st);if(o!==plusOwned){plusOwned=o;try{localStorage.setItem("hf-plus",o?"1":"0")}catch(e){}if(o){closePaywall();toast("Hafif Plus açıldı. Teşekkürler!");bfBildirim()}render()}})
+    .receiptUpdated(()=>{const o=plusOwnedNow(st);if(o!==plusOwned){plusOwned=o;try{localStorage.setItem("hf-plus",o?"1":"0")}catch(e){}if(o){closePaywall();toast("Hafif Plus açıldı. Teşekkürler!");bfBildirim()}remQueue();render()}})
     .productUpdated(()=>{if($("#paywall"))pwRefresh()});
   /* tanılama: mağazanın döndürdüğü son hata, ödeme ekranında ürünler yoksa küçük satırda gösterilir */
   if(st.error)st.error(e=>{if(e)iapDiag=[e.code,e.message].filter(Boolean).join(" ")});
@@ -1356,7 +1357,7 @@ function openPaywall(src){
   {const st=IAP();if(st&&st.update&&!pwOffer(pwSel))st.update().catch(()=>{})} /* uygulama açıkken ürünler yayına girdiyse yeniden çek */
   const d=document.createElement("div");d.id="paywall";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Hafif Plus");
   const c=pwCta();
-  d.innerHTML=`<div class="pwtop"><button type="button" class="pwx" id="pwX" aria-label="Kapat">✕</button>${bfGoster()?`<span class="bfetk">Black Friday · %40</span>`:""}<span class="pwk">✦ Hafif Plus</span><h1>Kilo vermenin<br>en hafif yolu.</h1><p>${src==="trialEnd"?"7 günlük ücretsiz Plus dönemin bitti. Vücuttaki ilaç düzeyi, tüm grafikler ve doktor raporu için devam et.":"İlaç düzeyi, tüm grafikler, doktor raporu ve yan etki analizi tek abonelikte."}</p></div>
+  d.innerHTML=`<div class="pwtop"><button type="button" class="pwx" id="pwX" aria-label="Kapat">✕</button>${bfGoster()?`<span class="bfetk">Black Friday · %40</span>`:""}<span class="pwk">✦ Hafif Plus</span><h1>Kilo vermenin<br>en hafif yolu.</h1><p>${src==="trialSoon"?"7 günlük ücretsiz Plus dönemin yarın bitiyor. Vücuttaki ilaç düzeyi, tüm grafikler ve doktor raporu için devam et.":src==="trialEnd"?"7 günlük ücretsiz Plus dönemin bitti. Vücuttaki ilaç düzeyi, tüm grafikler ve doktor raporu için devam et.":"İlaç düzeyi, tüm grafikler, doktor raporu ve yan etki analizi tek abonelikte."}</p></div>
     <div class="pwb">
       <div class="pwf">
         ${SHOTS()?`<div><i style="background:var(--shot-soft);color:var(--shot)">${UI_I(UIC.igne,18)}</i><span>Vücuttaki ilaç düzeyi<br><small>Tahmini mg, birikim ve tüm evrelerin ipuçları</small></span></div>`:""}
@@ -1381,7 +1382,17 @@ function openPaywall(src){
   $("#pwRestore").addEventListener("click",async()=>{const st=IAP();if(!st){toast(NATIVE()?(IOS()?"App Store'a bağlanılamadı":"Google Play'e bağlanılamadı"):"Bu görünümde satın alma yok");return}await st.restorePurchases().catch(()=>{});toast(plusOwnedNow(st)?"Hafif Plus geri yüklendi":"Bu hesapta etkin bir Hafif Plus aboneliği bulunamadı")});
   $("#pwManage").addEventListener("click",()=>{const st=IAP();if(st&&st.manageSubscriptions)st.manageSubscriptions().catch(()=>{});else window.open("https://play.google.com/store/account/subscriptions","_blank")});
 }
+/* Ayarlar → Hafif'i değerlendir: değerlendirme penceresini değil, mağaza sayfasını açar */
+const STORE_IOS="https://apps.apple.com/app/id6830226671?action=write-review",STORE_PKG="com.ugurbektas.hafif",STORE_WEB="https://play.google.com/store/apps/details?id="+STORE_PKG;
+function rateApp(){
+  if(IOS()){window.open(STORE_IOS,"_blank");return}
+  if(!NATIVE()){window.open(STORE_WEB,"_blank");return}
+  /* Play Store uygulaması market:// bağlantısını açar; açılmazsa (uygulama arka plana geçmezse) web sayfası */
+  let gitti=false;const vz=()=>{if(document.visibilityState==="hidden")gitti=true};document.addEventListener("visibilitychange",vz);
+  try{window.location.href="market://details?id="+STORE_PKG}catch(_){}
+  setTimeout(()=>{document.removeEventListener("visibilitychange",vz);if(!gitti)window.open(STORE_WEB,"_blank")},1500)}
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
+  if(t.closest("[data-rateapp]")){rateApp();return}
   if(t.closest("[data-bfx]")){e.stopPropagation();try{localStorage.setItem("hf-bf-x",today())}catch(_){}const b=t.closest(".bfband");if(b)b.remove();return}
   if(t.closest("[data-bf]"))openPaywall("bf")});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-plus]");if(b){e.stopPropagation();e.preventDefault();openPaywall("kilit")}},true);
@@ -1479,6 +1490,7 @@ function render(){
   if(!$("#mdefs").firstChild)$("#mdefs").innerHTML=medalDefs();
   const mt=$("#mtrack"),nn=mt&&mt.querySelector(".next");if(nn)mt.scrollLeft=nn.offsetLeft-mt.clientWidth/2+nn.clientWidth/2;
   if(tab==="ozet")setTimeout(checkCelebrate,450);
+  if(tab==="ozet")setTimeout(reviewDay3,2500);
   maybeOnboard(); trialEndCheck(); if(typeof widgetSync==="function")widgetSync();
   if(loaded&&HP())syncHealth();
   if(loaded&&LN()&&!remT)remQueue();
@@ -3219,14 +3231,18 @@ function checkCelebrate(){
   P.celebrated=[...new Set([...P.celebrated,...fresh.map(x=>x.id)])]; save();
   showCelebration(m);
 }
-/* Play'in kendi değerlendirme penceresi: mutlu anlarda (rozet sevinci, yeni en düşük tartı), en az 1 hafta ve 5 tartıdan sonra, 60 günde bir, en fazla 3 kez */
+/* Mağazanın kendi değerlendirme penceresi: mutlu anlarda (rozet sevinci, yeni en düşük tartı, kurulumun 3. günü ve ≥3 kayıt, ilk iğne kaydı, PDF rapor), 60 günde bir, 365 günde en fazla 3 kez */
 const IAR=()=>window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.InAppReview||null;
 function askReview(){
-  const R=IAR(); if(!R) return; const P=S.profile, d=S.weights.map(x=>x.date).sort();
-  if(P.reviewAt&&diffDays(P.reviewAt,today())<60||(P.reviewN||0)>=3) return;
-  if(d.length<5||diffDays(d[0],today())<7) return;
-  P.reviewAt=today(); P.reviewN=(P.reviewN||0)+1; save(); setTimeout(()=>{try{R.requestReview().catch(()=>{})}catch(_){}},700);
+  const R=IAR(); if(!R) return; const P=S.profile;
+  const yil=(P.reviewLog||(P.reviewAt?[P.reviewAt]:[])).filter(x=>diffDays(x,today())<365);
+  if(P.reviewAt&&diffDays(P.reviewAt,today())<60||yil.length>=3) return;
+  P.reviewAt=today(); P.reviewLog=[...yil,today()]; P.reviewN=(P.reviewN||0)+1; save(); setTimeout(()=>{try{R.requestReview().catch(()=>{})}catch(_){}},700);
 }
+function reviewDay3(){const P=S.profile;if(P.reviewD3||!IAR()||$("#celeb")||$("#onb")||$("#paywall")||$("#sheetRoot").firstChild)return;
+  if(diffDays(plusSince(),today())<3)return;
+  const kay=S.weights.length+S.shots.filter(x=>x.src!=="gecmis").length+Object.values(S.daily||{}).filter(r=>r&&(r.w>0||r.p>0)).length;
+  if(kay<3)return;P.reviewD3=today();save();askReview()}
 function badgeTitle(m){
   const HT={pr:n=>n===1?"Protein hedefini ilk kez tutturdun":`${n} gün protein hedefini tutturdun`,su:n=>n===1?"Su hedefine ilk kez ulaştın":`${n} gün su hedefine ulaştın`,
     ad:n=>n===1?"Adım hedefine ilk kez ulaştın":`${n} gün adım hedefine ulaştın`,ta:n=>`${n} gün tartıldın`,ig:n=>`${n}. iğneni kaydettin`,tk:n=>n===1?"Tüm takviyelerini ilk kez eksiksiz aldın":`${n} gün tüm takviyelerini aldın`};
@@ -3539,7 +3555,7 @@ async function exportPdf(){
   st.textContent="Rapor hazırlanıyor…";
   try{try{await document.fonts.ready}catch(_){}
     const pages=rpPages().map(cv=>{const b64=cv.toDataURL("image/jpeg",.86).split(",")[1],bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return {w:cv.width,h:cv.height,data:u}});
-    const pdf=pdfFromJpegs(pages);st.textContent="";await dlSave(`hafif-rapor-${today()}.pdf`,pdf);toast("Rapor hazır");
+    const pdf=pdfFromJpegs(pages);st.textContent="";await dlSave(`hafif-rapor-${today()}.pdf`,pdf);toast("Rapor hazır");setTimeout(askReview,1500);
   }catch(e){st.textContent=dlMsg(e)}
 }
 function dataCard(){
@@ -4685,6 +4701,7 @@ function vAyar(){
   ${remCard()}
   ${themeCard()}
   ${dataCard()}
+  <div class="sgroup"><button type="button" class="setr rateapp" data-rateapp><span>Hafif'i değerlendir ⭐</span><span class="muted" aria-hidden="true">›</span></button></div>
   <p class="muted" style="font-size:12.5px;margin:0">Hafif kişisel bir takip aracıdır; tıbbi bir cihaz değildir, teşhis koymaz ve tıbbi tavsiye vermez. İlaç, doz ve hedeflerin için her zaman doktoruna danış. Tahmini ilaç düzeyi ve döngü evreleri genel bir modele dayanır.</p>
   <p class="muted" style="font-size:12.5px;margin:0">${mode==="db"?"Kayıtların Claude hesabında, yalnızca senin görebileceğin bir alanda tutuluyor. iPhone'da ve bilgisayarda aynı veriyi görürsün.":"Kayıtlar şu an sadece bu cihazda. Claude uygulamasında giriş yapmış olarak açarsan hesabına taşınır."}</p></section>`;
 }
@@ -4876,6 +4893,18 @@ function remBuild(){
   if(SHOTS()&&R.pen&&S.profile.penLeft!=null&&S.profile.penLeft<=1){const nx=pkState().next,left=S.profile.penLeft;
     add(7000,atOf(addDays(today(),1),"10:00"),left===0?"Kalemin bitti":"Kaleminde son doz kaldı",left===0?"Sıradaki iğnen için yeni kalem gerekiyor. Eczaneye uğramayı unutma.":"Bir sonraki iğneden sonra kalemin bitecek. Yeni kalemi şimdiden ayarla.","BILGI",{tab:"igne"});
     if(nx&&left===0)add(7001,atOf(addDays(nx.date,-2),"10:00"),"Yeni kalem hazır mı?",`İğnen ${fmtD(nx.date)}. Kalemin bitmişti; eczaneye uğradın mı?`,"BILGI",{tab:"igne"})}
+  /* ilk hafta (kurulumun 0–8. günü, P.since): o gün ilgili kayıt varsa kurulmaz; 6. ve 8. gün yalnızca Plus yoksa */
+  {const s0=plusSince(),gn=diffDays(s0,today());if(gn>=0&&gn<=8){const D=n=>addDays(s0,n),A=[
+    [0,"20:00","Bugün kaç bardak su içtin?","Tek dokunuşla ekle.","SU",{tab:"besin"},d=>dayRec(d).w>0],
+    [1,"08:00","Günaydın, sabah tartısı","Aç karnına, aynı saatte; eğrin ilk noktalarını alsın.","TARTI",{tab:"kilo"},d=>S.weights.some(x=>x.date===d)],
+    [2,"19:00","Bugünkü proteinin ne durumda?",`Günlük hedefin ${pGoal()} g; yediklerini tek dokunuşla ekle.`,"PROT",{tab:"besin"},d=>dayRec(d).p>0],
+    [3,"20:00","İlk 3 günün","Eğrin şekillenmeye başladı, bir bak.",undefined,{tab:"ozet"},()=>S.weights.length<2],
+    [6,"19:00","Plus denemen yarın bitiyor","İlaç düzeyi, grafikler ve doktor raporu yarına kadar açık.",undefined,{paywall:"trialSoon"},()=>plusOwned],
+    [8,"19:00","Plus denemen bitti","Devam etmek istersen bir dokunuşla.",undefined,{paywall:"trialEnd"},()=>plusOwned]];
+    for(const [n,hm,t,b,ty,ex,atla] of A){const d=D(n);if(!atla(d))add(8000+n,atOf(d,hm),t,b,ty,ex)}}}
+  /* her açılışta yeniden kurulur: yalnızca 3 (ve 10) gün açılmazsa gider */
+  add(8100,atOf(addDays(today(),3),"19:00"),"Kaldığın yerden devam","Aradaki günleri doldurmaya çalışma; bugün tek bir tartı yeter.","TARTI",{tab:"kilo"});
+  add(8101,atOf(addDays(today(),10),"19:00"),"Kaldığın yerden devam","Aradaki günleri doldurmaya çalışma; bugün tek bir tartı yeter.","TARTI",{tab:"kilo"});
   if(R.backup&&S.weights.length+S.shots.length>0){const le=S.profile.lastExport,f=[...S.weights,...S.shots].map(x=>x.date).sort()[0];
     const due=le?addDays(le,30):addDays(f,14);let d=due>today()?due:today();for(let i=0;i<7&&toD(d).getDay()!==0;i++)d=addDays(d,1);
     const g=le?diffDays(le,d):null;add(6000,atOf(d,"20:00"),"Yedeğini al",g!=null?`Son yedek dosyan ${g} gün önce. Bir dakikada yeni bir yedek al.`:"Verilerini güvenceye al: Ayarlar'dan bir dakikada yedek dosyası al.","YEDEK",{tab:"ayar"})}
@@ -4925,15 +4954,17 @@ async function remSchedule(){
   if(sig!==remSig&&(tab==="ayar"||tab==="ozet")&&!$("#sheetRoot").firstChild&&!$("#onb")&&!$("#paywall"))try{render()}catch(_){}
   remSig=sig;
 }
-async function remEnable(){
+async function remEnable(sessiz){
+  if(sessiz!==true)sessiz=false;
   const N=LN(); if(!N) return;
   /* izin sorma ile ekranı yeniden çizme ayrı: çizim hatası "izin alınamadı" diye görünmesin; izin hatası da nedeniyle yazılsın */
   const ayar=IOS()?"Ayarlar → Hafif → Bildirimler":"Ayarlar → Uygulamalar → Hafif → Bildirimler";
   let p;
   try{p=await N.checkPermissions();if(p.display!=="granted")p=await N.requestPermissions()}
-  catch(e){toast(`Bildirim izni sorulamadı (${(e&&e.message)||"bilinmeyen hata"}). ${ayar}'den açıp tekrar dene.`);return}
-  if(p.display!=="granted"){toast(`Bildirim izni verilmedi. ${ayar}'den açabilirsin.`);return}
+  catch(e){if(!sessiz)toast(`Bildirim izni sorulamadı (${(e&&e.message)||"bilinmeyen hata"}). ${ayar}'den açıp tekrar dene.`);return}
+  if(p.display!=="granted"){if(!sessiz)toast(`Bildirim izni verilmedi. ${ayar}'den açabilirsin.`);return}
   S.profile.rem=Object.assign({},rem(),{on:true});save();
+  if(sessiz)return;
   try{render()}catch(e){console.warn("hatırlatıcı çizimi",e)}
   toast("Hatırlatıcılar açıldı")
 }
@@ -4982,6 +5013,7 @@ function remAction(a){
   if(id==="kaydet"){go("ozet");openSheet("shot");return}
   if(id==="kilo"){go("ozet");openSheet("weight");return}
   if(id==="tamam")return;
+  if(x.paywall){go("ozet");try{render()}catch(_){}setTimeout(()=>openPaywall(x.paywall),250);return}
   if(x.bf){go("ozet");try{render()}catch(_){}setTimeout(()=>openPaywall("bf"),250);return}
   if(id==="yedek"){go("ayar");setTimeout(exportJson,600);return}
   go(x.tab&&(x.tab!=="igne"||SHOTS())?x.tab:"ozet");
@@ -4998,7 +5030,7 @@ const OB_ICON={
   takviye:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="8.2" width="18.4" height="7.6" rx="3.8" transform="rotate(-40 12 12)"/><path d="M9.6 9.1l5.1 6.1"/></svg>`};
 function needsOnboard(){return loaded&&!S.profile.onboarded&&!S.weights.length&&!S.shots.length}
 function maybeOnboard(){if(needsOnboard()&&!$("#onb"))openOnboard()}
-function obSteps(){return OB.uses===false?[1,2,4,5]:[1,2,3,4,5]}
+function obSteps(){const a=OB.uses===false?[1,2,4]:[1,2,3,4];if(OB.remAdim)a.push(4.5);a.push(5);return a}
 function lastDow(dow){let d=today();for(let i=0;i<7;i++){if(toD(d).getDay()===dow)return d;d=addDays(d,-1)}return today()}
 function obCollect(){
   const v=id=>{const e=$("#"+id);return e?e.value:null};
@@ -5064,6 +5096,13 @@ function obBody(){
     <div class="obgrow"></div>
     <button type="button" class="btn" data-ob="next">Devam</button>
     <button type="button" class="oblink" data-ob="skip">Şimdilik atla</button>`;
+  /* hatırlatıcı izni: "Yol haritan hazır" ekranından önce; izin verilmezse sessizce devam (Özet'teki kart yine çıkar) */
+  if(st===4.5) return `${top}<div class="oblogo" style="margin-top:6px">${BELL}</div>
+    <h1 class="obh1">Zamanında<br><em>haber verelim.</em></h1>
+    <p class="obsub">${OB.uses!==false?"İğne günü, tartı ve su.":"Tartı, su ve takviyeler."}</p>
+    <div class="obgrow"></div><p class="obhint">Bildirimler telefonunda zamanlanır, internet gerekmez.</p>
+    <button type="button" class="btn" data-ob="remon">Hatırlatıcıları aç</button>
+    <button type="button" class="oblink" data-ob="next">Şimdi değil</button>`;
   const k=num(OB.kg),g=num(OB.goal),dose=OB.dose==="x"?OB.doseX:OB.dose;
   const rows=[];
   if(k)rows.push(["Başlangıç",kg(k)+" kg"]);
@@ -5098,7 +5137,7 @@ function renderOnb(dir){
 function obGo(d){obCollect();const st=obSteps(),i=st.indexOf(OB.step);const n=st[Math.max(0,Math.min(st.length-1,i+d))];if(n===OB.step)return;OB.step=n;renderOnb(d)}
 function obBack(){obGo(-1)}
 function openOnboard(){
-  OB={step:1,uses:null,dose:"2,5",doseX:"",nth:null,nthX:"",day:null,last:"",time:"09:00",drug:"",kg:"",goal:"",h:"",age:"",sex:null,prot:"",water:""};
+  OB={step:1,uses:null,dose:"2,5",doseX:"",nth:null,nthX:"",day:null,last:"",time:"09:00",drug:"",kg:"",goal:"",h:"",age:"",sex:null,prot:"",water:"",remAdim:!!(LN()&&!remOn())};
   const o=document.createElement("div");o.id="onb";o.className="onb";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Hafif'e hoş geldin");
   document.body.appendChild(o);
   o.addEventListener("click",e=>{
@@ -5110,7 +5149,8 @@ function openOnboard(){
     if(b.dataset.obSex!=null){obCollect();OB.sex=b.dataset.obSex;o.querySelectorAll("[data-ob-sex]").forEach(x=>x.classList.toggle("on",x===b));return}
     const a=b.dataset.ob;
     if(a==="next")obGo(1); else if(a==="back")obGo(-1);
-    else if(a==="skip"){OB.kg=OB.goal=OB.h=OB.age=OB.prot=OB.water="";OB.sex=null;OB.step=5;renderOnb(1)}
+    else if(a==="skip"){OB.kg=OB.goal=OB.h=OB.age=OB.prot=OB.water="";OB.sex=null;OB.step=obSteps().includes(4.5)?4.5:5;renderOnb(1)}
+    else if(a==="remon"){b.disabled=true;remEnable(true).then(()=>obGo(1))}
     else if(a==="finish")finishOnboard();
   });
   o.addEventListener("change",e=>{if(e.target.id==="obTos"){OB.tos=e.target.checked;o.querySelector('[data-ob="next"]').disabled=!OB.tos;const l=$("#obRestoreL");if(l)l.style.cssText=OB.tos?"":"opacity:.4;pointer-events:none"}});
@@ -5254,7 +5294,8 @@ function openSheet(kind,editId){
       const k=num($("#s-kg").value);
       if(k!=null&&k>=20&&k<=400){S.weights.push({id:uid(),date,kg:k,note:"iğne günü",t:Date.now()});if(S.profile.startWeight==null)S.profile.startWeight=k}
       let pm="";const P=S.profile;if(P.penLeft!=null&&P.penLeft>0){P.penLeft--;pm=P.penLeft===0?" · kalemin bitti":P.penLeft===1?" · kalemde son doz kaldı":` · kalemde ${P.penLeft} doz kaldı`}
-      save(); closeSheet(); toast("İğne kaydedildi"+pm);
+      const ilkIgne=!P.reviewShot;if(ilkIgne)P.reviewShot=today();
+      save(); closeSheet(); toast("İğne kaydedildi"+pm);if(ilkIgne)setTimeout(askReview,1200);
     });
   }
 }

@@ -2,6 +2,17 @@
 
 Play en fazla 500 karakter kabul eder. Aşağıdaki bloğu olduğu gibi yapıştır.
 
+## 2.0.15
+
+```
+<tr-TR>
+Hafif artık zamanında haber veriyor.
+• Kurulumda hatırlatıcıları tek dokunuşla aç
+• İlk haftanda su, tartı ve protein için küçük hatırlatmalar
+• Ayarlar'dan Hafif'i değerlendirebilirsin
+</tr-TR>
+```
+
 ## 2.0.14 (Black Friday; iOS'ta da aynı not)
 
 ```

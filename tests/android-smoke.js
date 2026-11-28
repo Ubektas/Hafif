@@ -51,6 +51,25 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     await tap(page, '[data-ob-uses="1"]'); await tap(page, '[data-ob="next"]'); await wait(500); await shot('kurulum-igne');
     await tap(page, '[data-ob="next"]'); await wait(500); await shot('kurulum-hedef');
     await tap(page, '[data-ob="skip"]'); await wait(500);
+    // 2.0.15: kurulumda hatırlatıcı adımı. Gerçek izin yolu burada denenir: izin önceden verilmez; "Hatırlatıcıları aç"
+    // Android'in izin penceresini açmalı, "İzin ver"e basılınca hatırlatıcılar açılmalı (Play'deki "Bildirim izni alınamadı" bu yolda)
+    const odakNe = async () => (await device.shell('dumpsys window | grep mCurrentFocus')).toString().trim();
+    const remAdim = await page.evaluate(() => (document.querySelector('#onb')?.textContent || '').includes('haber verelim'));
+    await shot('kurulum-hatirlatici');
+    step('Kurulumda hatırlatıcı adımı çıktı', remAdim);
+    const izinOnce = await page.evaluate(async () => { try { return (await Capacitor.Plugins.LocalNotifications.checkPermissions()).display; } catch (e) { return 'HATA: ' + e.message; } });
+    if (remAdim) await tap(page, '[data-ob="remon"]');
+    let bpen = '';
+    for (let i = 0; i < 10; i++) { await wait(1000); bpen = await odakNe(); if (/permissioncontroller|GrantPermissions/i.test(bpen)) break; }
+    await shot('bildirim-izin-penceresi');
+    step('Bildirim izin penceresi açıldı', /permissioncontroller|GrantPermissions/i.test(bpen), 'önce: ' + izinOnce + ' · ' + bpen);
+    if (/permissioncontroller|GrantPermissions/i.test(bpen)) {
+      await device.shell('uiautomator dump /sdcard/ui.xml'); const ui = (await device.shell('cat /sdcard/ui.xml')).toString();
+      const m = /resource-id="com\.android\.permissioncontroller:id\/permission_allow_button"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui);
+      if (m) await device.shell(`input tap ${(+m[1] + +m[3]) >> 1} ${(+m[2] + +m[4]) >> 1}`);
+      await wait(2500);
+    }
+    await page.waitForSelector('[data-ob="finish"]', { timeout: 15000 }).catch(() => {});
     await tap(page, '[data-ob="finish"]'); await wait(1200);
     step('İlk kurulum tamamlandı', await page.evaluate(() => !document.querySelector('#onb') && JSON.parse(localStorage.getItem('doz-defteri') || '{}').profile?.onboarded === true));
     await shot('ozet-bos');
@@ -63,7 +82,6 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     await tap(page, '.stcta'); await wait(700); await shot('adim-baglan');
     await tap(page, '#hcGo');
     // pencere yavaş emülatörde geç açılabilir: 15 sn'ye kadar bekle, sonra uygulamaya dönene kadar geri bas
-    const odakNe = async () => (await device.shell('dumpsys window | grep mCurrentFocus')).toString().trim();
     let izin = '';
     for (let i = 0; i < 15; i++) { await wait(1000); izin = await odakNe(); if (/healthdata|permissioncontroller|health/i.test(izin)) break; }
     await wait(800); await shot('health-connect-izin');
@@ -73,19 +91,6 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     // Hatırlatıcılar: izin ver, aç, bildirimler kuruldu mu; gerçek bir bildirim gösterilebiliyor mu?
     // Gerçek izin yolu: izin önceden verilmez; "Aç" Android'in izin penceresini açmalı, "İzin ver"e basılınca hatırlatıcılar açılmalı
     // (önceden pm grant verildiği için requestPermissions yolu hiç denenmiyordu; Play'deki "Bildirim izni alınamadı" bu yolda)
-    await page.evaluate(() => document.querySelector('.remcta').scrollIntoView({ block: 'center' })); await shot('hatirlatici-kart');
-    const izinOnce = await page.evaluate(async () => { try { return (await Capacitor.Plugins.LocalNotifications.checkPermissions()).display; } catch (e) { return 'HATA: ' + e.message; } });
-    await tap(page, '.remcta [data-rem-on]');
-    let bpen = '';
-    for (let i = 0; i < 10; i++) { await wait(1000); bpen = await odakNe(); if (/permissioncontroller|GrantPermissions/i.test(bpen)) break; }
-    await shot('bildirim-izin-penceresi');
-    step('Bildirim izin penceresi açıldı', /permissioncontroller|GrantPermissions/i.test(bpen), 'önce: ' + izinOnce + ' · ' + bpen);
-    if (/permissioncontroller|GrantPermissions/i.test(bpen)) {
-      await device.shell('uiautomator dump /sdcard/ui.xml'); const ui = (await device.shell('cat /sdcard/ui.xml')).toString();
-      const m = /resource-id="com\.android\.permissioncontroller:id\/permission_allow_button"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui);
-      if (m) await device.shell(`input tap ${(+m[1] + +m[3]) >> 1} ${(+m[2] + +m[4]) >> 1}`);
-      await wait(2500);
-    }
     const izinSonuc = await page.evaluate(() => ({ toast: document.querySelector('.toast')?.textContent || '', acik: !!(window.__hafifKoc && window.__hafifKoc.get().profile.rem && window.__hafifKoc.get().profile.rem.on) }));
     step('İzin verilince hatırlatıcılar açıldı', izinSonuc.acik, JSON.stringify(izinSonuc));
     if (!izinSonuc.acik) {
@@ -95,8 +100,11 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
       await page.evaluate(() => document.querySelector('[data-rem-on]')?.click()); 
     }
     await wait(3500);
-    const bek = await page.evaluate(async () => (await Capacitor.Plugins.LocalNotifications.getPending()).notifications.length);
+    const bekId = await page.evaluate(async () => (await Capacitor.Plugins.LocalNotifications.getPending()).notifications.map(n => +n.id));
+    const bek = bekId.length;
     step('Hatırlatıcılar kuruldu', bek > 0, bek + ' bekleyen bildirim');
+    const ilkHafta = bekId.filter(i => i >= 8000 && i <= 8008).sort((a, b) => a - b);
+    step('İlk hafta bildirimleri (8000–8008) ve "bir süredir yoksun" (8100, 8101) kuruldu', ilkHafta.length >= 3 && bekId.includes(8100) && bekId.includes(8101), JSON.stringify(ilkHafta) + ' · 8100:' + bekId.includes(8100) + ' · 8101:' + bekId.includes(8101));
     await page.evaluate(() => Capacitor.Plugins.LocalNotifications.schedule({ notifications: [{ id: 9998, title: 'Hafif test', body: 'Bir bardak su?', actionTypeId: 'SU', schedule: { at: new Date(Date.now() + 3000), allowWhileIdle: true }, isExactNotification: false }] }));
     let goruldu = false;
     for (let i = 0; i < 20 && !goruldu; i++) { await wait(3000); goruldu = /Hafif test/.test((await device.shell('dumpsys notification --noredact')).toString()); }
