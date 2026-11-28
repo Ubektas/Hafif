@@ -74,7 +74,7 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     await page.waitForSelector('[data-ob="finish"]', { timeout: 15000 }).catch(() => {});
     await tap(page, '[data-ob="finish"]'); await wait(1200);
     step('İlk kurulum tamamlandı', await page.evaluate(() => !document.querySelector('#onb') && JSON.parse(localStorage.getItem('doz-defteri') || '{}').profile?.onboarded === true));
-    await shot('ozet-bos');
+    await wait(2500); await shot('ozet-bos');
     // Adım sayar: kart görünüyor mu, Health Connect var mı, izin penceresi açılıyor mu?
     const hc = await page.evaluate(async () => ({ kart: !!document.querySelector('[data-hc]'), uygun: await Capacitor.Plugins.Health.isAvailable().then(r => JSON.stringify(r), e => 'hata: ' + e.message) }));
     step('Adım kartı görünüyor', hc.kart, hc.uygun);
@@ -408,11 +408,11 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
       [13461, 8000, 10500, 6000, 12000, 9000, 4000, 11000].forEach((n, i) => { S.steps[ago(i)] = n; });
       localStorage.setItem('doz-defteri', JSON.stringify(S));
     });
-    await page.reload(); await page.waitForSelector('#view'); await wait(2500);
-    await page.evaluate(() => { const t = document.querySelector('.tab[data-tab="ozet"]'); if (t) t.click(); window.scrollTo(0, 0); }); await wait(1200);
+    await page.reload(); await page.waitForSelector('#view'); await wait(5000);
+    await page.evaluate(() => window.scrollTo(0, 0)); await wait(1500);
     await shot('ozet-uzun');
     step('Özet (uzun kullanıcı) çizildi', await page.evaluate(() => !!document.querySelector('#bkart') && !!document.querySelector('.hz') && !!document.querySelector('.sqk')));
-    await page.evaluate(() => { const b = [...document.querySelectorAll('[data-gunsec]')].filter(x => !x.disabled && !x.classList.contains('td')); const t = b[b.length - 1]; if (t) t.click(); window.scrollTo(0, 0); }); await wait(1200);
+    await page.evaluate(() => { const b = [...document.querySelectorAll('[data-gunsec]')].filter(x => !x.disabled && !x.classList.contains('td')); const t = b[b.length - 1]; if (t) t.click(); window.scrollTo(0, 0); }); await wait(3500);
     await shot('ozet-gecmis');
     step('Gün seçici: geçmiş gün seçildi', await page.evaluate(() => !!document.querySelector('#bkart.past') && !!document.querySelector('.bkdon')));
   } catch (e) {
