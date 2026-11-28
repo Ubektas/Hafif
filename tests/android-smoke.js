@@ -397,6 +397,7 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     step('Değerlendirme penceresi çağrısı uygulamayı çökertmedi', !!pid && !report.cokme, rv + ' · pid ' + (pid || 'YOK'));
 
     // 2.0.16: Özet ekran görüntüleri: uzun kullanıcı ve geçmiş gün seçili
+    for (let i = 0; i < 3; i++) { const f = (await device.shell('dumpsys window | grep mCurrentFocus')).toString(); if (/hafif\/.*MainActivity/.test(f)) break; await device.shell('input keyevent 4'); await wait(1200); } // açık kalan sistem penceresini (fotoğraf seçici) kapat
     await page.evaluate(() => {
       const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); }, since = ago(73);
       const kg = [95.9, 94.6, 93.4, 92.4, 91.2, 90.6, 89.4, 88.6, 87.5, 86.9, 85.6, 84.8, 84.1, 83, 82.2, 81.5, 80.9, 80.1, 79.4, 78.9];
