@@ -51,11 +51,11 @@ jobs:
           at() { while [ $(date +%s) -lt $((T0 + $1)) ]; do sleep 0.2; done; }
           at 12; xcrun simctl io "$DEV" screenshot ios-sonuclari/01-ozet.png
           k=0
-          # gezinti adımı 17,5 + 6k sn'de; görüntü adımdan 3 sn sonra (önceden adımdan önce alınıyordu, ekranlar bir adım geride kalıyordu)
+          # gezinti adımı 17,5 + 8k sn'de (uygulama saati); görüntü T0 + 24 + 8k: uygulama T0'dan 6,5 sn geç ya da 1,5 sn erken açılsa da doğru ekran
           for n in gunluk kilo igneler adim ayarlar plus ekle koyu-ozet koyu-gunluk ozet-gecmis ozet-ilk-gun; do
-            [ "$n" = "koyu-ozet" ] && { at $((20 + 6 * k - 4)); xcrun simctl ui "$DEV" appearance dark; }
-            [ "$n" = "ozet-gecmis" ] && { at $((20 + 6 * k - 4)); xcrun simctl ui "$DEV" appearance light; }
-            at $((20 + 6 * k)); xcrun simctl io "$DEV" screenshot "ios-sonuclari/$(printf %02d $((k + 2)))-$n.png"
+            [ "$n" = "koyu-ozet" ] && { at $((24 + 8 * k - 5)); xcrun simctl ui "$DEV" appearance dark; }
+            [ "$n" = "ozet-gecmis" ] && { at $((24 + 8 * k - 5)); xcrun simctl ui "$DEV" appearance light; }
+            at $((24 + 8 * k)); xcrun simctl io "$DEV" screenshot "ios-sonuclari/$(printf %02d $((k + 2)))-$n.png"
             k=$((k + 1))
           done
           xcrun simctl spawn "$DEV" log show --last 4m --predicate 'process == "App"' --style compact 2>/dev/null | tail -200 > ios-sonuclari/log.txt || true

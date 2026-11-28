@@ -33,7 +33,7 @@
     function () { tap('.tab[data-tab="besin"]'); },
     function () { tap('.tab[data-tab="kilo"]'); },
     function () { tap('.tab[data-tab="igne"]'); },
-    function () { tap('.tab[data-tab="ozet"]'); setTimeout(function () { tap('.tring[data-go="adim"]'); }, 700); },
+    function () { tap('.tab[data-tab="ozet"]'); setTimeout(function () { tap('[data-bk="st"]'); }, 700); },
     function () { tap('#gearBtn'); },
     function () { tap('[data-plus]'); },
     function () { tap('#pwX'); tap('.tab[data-tab="ozet"]'); setTimeout(function () { tap('#navPlus'); }, 700); },
@@ -45,6 +45,6 @@
     function () { var td = ago(0); localStorage.setItem('doz-defteri', JSON.stringify({ profile: { onboarded: true, since: td, disclaimer: td, startWeight: 95.9, goalWeight: 76, proteinGoal: 130, waterGoal: 2500, noCelebrate: true, erkenMig: td }, weights: [{ id: 'w0', date: td, kg: 95.9, t: 1 }], shots: [], daily: {}, steps: {} })); location.reload(); }
   ];
   window.addEventListener('load', function () {
-    steps.forEach(function (f, k) { setTimeout(function () { try { f(); window.scrollTo(0, 0); } catch (e) {} }, 17500 + 6000 * k); });
+    steps.forEach(function (f, k) { setTimeout(function () { try { f(); window.scrollTo(0, 0); } catch (e) {} }, 17500 + 8000 * k); });
   });
 })();
