@@ -21,6 +21,8 @@ Başlangıç: 16 Kasım 2026, ~21:47.
 | **Toplam (17–26 Kas)** | | **₺3.071,25** | | **475** | **₺6,47** | |
 | 27 Kas (Cum, Black Friday) | ₺300, tCPI ₺10 | ₺334,45 | 207 | **75** | **₺4,46** | Gün kapanışı (gece geç yüklemeler eklenebilir); 8.090 gösterim, TO %2,56, TBM ₺1,62. Yeni rekor. Sabah zayıf (10:30'da 5/₺15), 20:20 52/₺5,07, 23:00 72/₺4,50 |
 | **Toplam (17–27 Kas)** | | **₺3.405,70** | | **550** | **₺6,19** | |
+| 28 Kas (Cmt) | ₺300, tCPI ₺10 | ₺322,93 | 263 | **86** | **₺3,76** | Kesin ("Dün" görünümü); 10.800 gösterim, TO %2,43, TBM ₺1,23. 5. rekor gün üst üste. Sabah çok güçlü (08:00 10/₺3,16, 10:00 17/₺3,94), 15:50 48, 18:06 59, 21:00 76. Bütçe tavanına takılmadı |
+| **Toplam (17–28 Kas)** | | **₺3.728,63** | | **636** | **₺5,86** | |
 
 Not: Google Ads rakamları birkaç gün içinde düzeltilebilir (geçersiz trafik ayıklaması, geç gelen dönüşümler).
 Günlük satırlar `saatlik/` raporlarından (`node magaza/reklam/analiz.js`). Tıklama sayısı saatlik raporda yok.
