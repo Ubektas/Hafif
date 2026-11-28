@@ -36,6 +36,17 @@ public final class HafifWidgets {
         }
     }
 
+    /** Ana ekrandaki toplam Hafif widget sayısı. */
+    public static int count(Context ctx) {
+        AppWidgetManager m = AppWidgetManager.getInstance(ctx);
+        int n = 0;
+        for (int k = 1; k < KINDS.length; k++) {
+            int[] ids = m.getAppWidgetIds(new ComponentName(ctx, KINDS[k]));
+            if (ids != null) n += ids.length;
+        }
+        return n;
+    }
+
     static void update(Context ctx, AppWidgetManager m, int id, int kind, WidgetData d) {
         try {
             Bundle o = m.getAppWidgetOptions(id);
