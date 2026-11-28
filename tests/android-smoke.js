@@ -411,6 +411,10 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     await page.reload(); await page.waitForSelector('#view'); await wait(5000);
     await page.evaluate(() => window.scrollTo(0, 0)); await wait(1500);
     await shot('ozet-uzun');
+    try { await page.screenshot({ path: `${OUT}/ozet-uzun-webview.png` }); } catch (e) {}
+    report.ozet_dom = await page.evaluate(() => { const c = document.querySelector('#bkart'), r = c.getBoundingClientRect(), x = window.innerWidth / 2, y = r.bottom + 12, e = document.elementFromPoint(x, y);
+      return { bkhd: document.querySelectorAll('.bkhd').length, kart: [Math.round(r.top), Math.round(r.bottom)], altinda: e ? (e.className || e.tagName) + ' / ' + ((e.closest('.card') || {}).className || '') : null, scrollY }; });
+    step('Özet: tek "Bugün" kartı (DOM)', report.ozet_dom.bkhd === 1, JSON.stringify(report.ozet_dom));
     step('Özet (uzun kullanıcı) çizildi', await page.evaluate(() => !!document.querySelector('#bkart') && !!document.querySelector('.hz') && !!document.querySelector('.sqk')));
     await page.evaluate(() => { const b = [...document.querySelectorAll('[data-gunsec]')].filter(x => !x.disabled && !x.classList.contains('td')); const t = b[b.length - 1]; if (t) t.click(); window.scrollTo(0, 0); }); await wait(3500);
     await shot('ozet-gecmis');
