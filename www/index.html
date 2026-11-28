@@ -1340,7 +1340,7 @@ const PLANS=[{k:"aylik",n:"Aylık",p:"99,99 ₺",m:"/ ay",sub:"her ay yenilenir"
 /* ---------- Black Friday 2026: yıllık Plus %40 (499,99 → 299,99 ₺). İndirim mağazadaki fiyatta; uygulama yalnızca bant, etiket ve bildirim gösterir.
    Telefonun yerel saatiyle 27 Kasım 00:00 – 30 Kasım 23:59; süre dışında hiçbir şey görünmez, 1 Aralık'tan sonra güncelleme gerekmez. Plus abonelerine gösterilmez. */
 const BF={bas:new Date(2026,10,27,0,0,0,0).getTime(),bit:new Date(2026,10,30,23,59,59,999).getTime(),eski:499.99,eskiTx:"499,99 ₺"};
-function bfAktif(){const t=Date.now();return t>=BF.bas&&t<=BF.bit}
+function bfAktif(){const t=Date.now();return !IOS()&&t>=BF.bas&&t<=BF.bit} /* indirim yalnızca Google Play'de açıldı; iOS'ta bant, fiyat etiketi ve bildirim yok */
 const NATIVE=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 /* iPhone: adımlar ve tartı Apple Sağlık'tan, abonelik App Store'dan */
 const IOS=()=>!!(window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==="ios");
@@ -5125,7 +5125,7 @@ const BF_N=[{id:9950,at:new Date(2026,10,27,20,0,0,0),title:"Black Friday: Plus 
 let bfBusy=false,bfT=0;
 async function bfBildirim(){const N=LN();if(!N||bfBusy)return;bfBusy=true;
   try{
-    if(plusOwned||Date.now()>BF.bit){await N.cancel({notifications:BF_N.map(x=>({id:x.id}))});return}
+    if(plusOwned||IOS()||Date.now()>BF.bit){await N.cancel({notifications:BF_N.map(x=>({id:x.id}))});return}
     const p=await N.checkPermissions();if(!p||p.display!=="granted")return;
     const q=await N.getPending(),bekl=((q&&q.notifications)||[]).map(x=>+x.id);
     const L=BF_N.filter(x=>x.at.getTime()>Date.now()&&!bekl.includes(x.id)).map(x=>({id:x.id,title:x.title,body:x.body,extra:{bf:1},schedule:{at:x.at,allowWhileIdle:true},isExactNotification:false})); /* hatırlatıcılar gibi: tam saatli alarm izni istenmez (Android 12+ ayar sayfası açılmasın) */

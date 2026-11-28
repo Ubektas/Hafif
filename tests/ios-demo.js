@@ -25,7 +25,7 @@
     localStorage.setItem('doz-defteri', JSON.stringify(S));
   } catch (e) {}
 })();
-/* Ekran gezintisi: açılıştan 17,5 sn sonra başlar, 6 sn'de bir adım; test aynı aralıklarla ekran görüntüsü alır. */
+/* Ekran gezintisi: açılıştan 17,5 sn sonra başlar, 8 sn'de bir adım; test aynı aralıklarla ekran görüntüsü alır. */
 (function () {
   var q = function (s) { return document.querySelector(s); };
   var tap = function (s) { var e = q(s); if (e) e.click(); };
@@ -42,7 +42,7 @@
     /* 2.0.16: Özet'te geçmiş gün seçili (açık tema) */
     function () { tap('.tab[data-tab="ozet"]'); setTimeout(function () { var b = [].slice.call(document.querySelectorAll('[data-gunsec]')).filter(function (x) { return !x.disabled && !x.classList.contains('td'); }); if (b.length) b[b.length - 1].click(); }, 600); },
     /* ilk gün: kurulumu yeni bitmiş, tek tartılı hesap */
-    function () { var td = ago(0); localStorage.setItem('doz-defteri', JSON.stringify({ profile: { onboarded: true, since: td, disclaimer: td, startWeight: 95.9, goalWeight: 76, proteinGoal: 130, waterGoal: 2500, noCelebrate: true, erkenMig: td }, weights: [{ id: 'w0', date: td, kg: 95.9, t: 1 }], shots: [], daily: {}, steps: {} })); location.reload(); }
+    function () { var td = new Date().toISOString().slice(0, 10); localStorage.setItem('doz-defteri', JSON.stringify({ profile: { onboarded: true, since: td, disclaimer: td, startWeight: 95.9, goalWeight: 76, proteinGoal: 130, waterGoal: 2500, noCelebrate: true, erkenMig: td }, weights: [{ id: 'w0', date: td, kg: 95.9, t: 1 }], shots: [], daily: {}, steps: {} })); location.reload(); }
   ];
   window.addEventListener('load', function () {
     steps.forEach(function (f, k) { setTimeout(function () { try { f(); window.scrollTo(0, 0); } catch (e) {} }, 17500 + 8000 * k); });

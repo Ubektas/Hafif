@@ -22,7 +22,7 @@ const hesap = gun => {
 };
 
 // Sahte eklentiler sayfa yüklenmeden önce kurulur
-function sahte({ izin, abone, yillik, tema }) {
+function sahte({ izin, abone, yillik, tema, ios }) {
   const pend = new Map(); window.__bf = { schedule: 0, requestPerm: 0, cancel: [] };
   const LN = {
     registerActionTypes: async () => ({}),
@@ -33,7 +33,7 @@ function sahte({ izin, abone, yillik, tema }) {
     cancel: async ({ notifications }) => { notifications.forEach(n => { window.__bf.cancel.push(+n.id); pend.delete(+n.id); }); },
   };
   window.__pend = pend; window.__listeners = {};
-  window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'android', Plugins: { LocalNotifications: LN, App: { getLaunchUrl: async () => ({}), exitApp() {}, addListener() { return { remove() {} }; } } },
+  window.Capacitor = { isNativePlatform: () => true, getPlatform: () => ios ? 'ios' : 'android', Plugins: { LocalNotifications: LN, App: { getLaunchUrl: async () => ({}), exitApp() {}, addListener() { return { remove() {} }; } } },
     addListener: (p, ev, fn) => { window.__listeners[ev] = fn; return { remove() {} }; } };
   // mağaza
   const faz = (micros, per) => ({ price: '₺' + (micros / 1e6).toLocaleString('tr-TR', { minimumFractionDigits: 2 }), priceMicros: micros, currency: 'TRY', billingPeriod: per, paymentMode: 'PayAsYouGo' });
@@ -50,7 +50,7 @@ function sahte({ izin, abone, yillik, tema }) {
   if (tema) localStorage.setItem('hf-theme-test', tema);
 }
 
-async function ac(b, { zaman, izin = 'granted', abone = false, yillik = 299990000, tema = 'light', gizli } = {}) {
+async function ac(b, { zaman, izin = 'granted', abone = false, yillik = 299990000, tema = 'light', gizli, ios } = {}) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: tema });
   const p = await ctx.newPage();
   const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
@@ -59,7 +59,7 @@ async function ac(b, { zaman, izin = 'granted', abone = false, yillik = 29999000
     if (!localStorage.getItem('doz-defteri')) localStorage.setItem('doz-defteri', JSON.stringify(S));
     if (g) localStorage.setItem('hf-bf-x', g);
   }, [hesap(zaman), null, gizli]);
-  await p.addInitScript(sahte, { izin, abone, yillik, tema });
+  await p.addInitScript(sahte, { izin, abone, yillik, tema, ios });
   await p.goto(URL); await p.waitForSelector('#view');
   await p.evaluate(() => document.dispatchEvent(new Event('deviceready')));
   await p.waitForTimeout(700);
@@ -149,6 +149,13 @@ const bekleyen = p => p.evaluate(() => [...window.__pend.keys()].sort());
     await p.evaluate(() => __hf.openPaywall('test')); await p.waitForTimeout(200);
     ok('abone: ödeme ekranı açılmıyor (etiket yok)', !(await p.$('#paywall')) && !(await p.$('.bfetk')));
     ok('abone: bildirim kurulmadı', (await bekleyen(p)).length === 0 && (await p.evaluate(() => window.__bf.schedule)) === 0); await ctx.close(); }
+
+  // 5b) iPhone: indirim App Store'da açılmadı → bant, etiket, bildirim yok
+  { const { p, ctx } = await ac(b, { zaman: '2026-11-28T10:00:00', ios: true });
+    ok('iPhone: bant yok', !(await band(p)));
+    await p.evaluate(() => __hf.openPaywall('test')); await p.waitForTimeout(200);
+    ok('iPhone: ödeme ekranında Black Friday etiketi yok', !(await p.$('.bfetk')));
+    ok('iPhone: Black Friday bildirimi kurulmadı', !(await bekleyen(p)).some(x => x === 9950 || x === 9951 || x.id === 9950 || x.id === 9951), await bekleyen(p)); await ctx.close(); }
 
   // 6) Satın alma: bildirimler iptal, bant kalkar
   { const { p, ctx } = await ac(b, { zaman: '2026-11-26T12:00:00' });

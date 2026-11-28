@@ -61,6 +61,15 @@
  /* Black Friday bandı ve ödeme ekranı etiketi */
  .bfband{display:flex;align-items:center;gap:12px;padding:14px 10px 14px 16px;cursor:pointer;border:0;color:#fff;background:radial-gradient(120% 120% at 100% 0%,#1F8A70 0%,transparent 55%),linear-gradient(160deg,#0B3B33,#062520)}
  :root[data-hf="dark"] .bfband{box-shadow:inset 0 0 0 1px rgba(159,240,214,.2),var(--shadow)}
+@@ -1303,7 +1357,7 @@
+ /* ---------- Black Friday 2026: yıllık Plus %40 (499,99 → 299,99 ₺). İndirim mağazadaki fiyatta; uygulama yalnızca bant, etiket ve bildirim gösterir.
+    Telefonun yerel saatiyle 27 Kasım 00:00 – 30 Kasım 23:59; süre dışında hiçbir şey görünmez, 1 Aralık'tan sonra güncelleme gerekmez. Plus abonelerine gösterilmez. */
+ const BF={bas:new Date(2026,10,27,0,0,0,0).getTime(),bit:new Date(2026,10,30,23,59,59,999).getTime(),eski:499.99,eskiTx:"499,99 ₺"};
+-function bfAktif(){const t=Date.now();return t>=BF.bas&&t<=BF.bit}
++function bfAktif(){const t=Date.now();return !IOS()&&t>=BF.bas&&t<=BF.bit} /* indirim yalnızca Google Play'de açıldı; iOS'ta bant, fiyat etiketi ve bildirim yok */
+ const NATIVE=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+ /* iPhone: adımlar ve tartı Apple Sağlık'tan, abonelik App Store'dan */
+ const IOS=()=>!!(window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==="ios");
 @@ -1718,65 +1772,173 @@
    else if(k==="water"){const r=ensureDay(td),amt=+v,from=r.w;r.w+=amt;r.log.push([Date.now(),"w",amt]);save();toast(from<wGoal()&&r.w>=wGoal()?"Su hedefi tamam":`+${amt} ml su`);render()}
    else if(k==="prot"){const f=FOODS.find(x=>x.k===v)||(v.slice(0,2)==="m:"?mealOf(v):null);if(f){addProtein(f.g,f.k);toast(`+${f.g} g protein`);render()}}
@@ -663,6 +672,15 @@
  
    v.querySelectorAll(".swr").forEach(r=>{let x0=null,y0=null,moved=false;
      r.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;moved=false},{passive:true});
+@@ -4952,7 +5159,7 @@
+ let bfBusy=false,bfT=0;
+ async function bfBildirim(){const N=LN();if(!N||bfBusy)return;bfBusy=true;
+   try{
+-    if(plusOwned||Date.now()>BF.bit){await N.cancel({notifications:BF_N.map(x=>({id:x.id}))});return}
++    if(plusOwned||IOS()||Date.now()>BF.bit){await N.cancel({notifications:BF_N.map(x=>({id:x.id}))});return}
+     const p=await N.checkPermissions();if(!p||p.display!=="granted")return;
+     const q=await N.getPending(),bekl=((q&&q.notifications)||[]).map(x=>+x.id);
+     const L=BF_N.filter(x=>x.at.getTime()>Date.now()&&!bekl.includes(x.id)).map(x=>({id:x.id,title:x.title,body:x.body,extra:{bf:1},schedule:{at:x.at,allowWhileIdle:true},isExactNotification:false})); /* hatırlatıcılar gibi: tam saatli alarm izni istenmez (Android 12+ ayar sayfası açılmasın) */
 @@ -5069,8 +5276,9 @@
  function obCollect(){
    const v=id=>{const e=$("#"+id);return e?e.value:null};
