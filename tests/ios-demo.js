@@ -7,7 +7,7 @@
     var td = ago(0), t0 = new Date(td + 'T00:00:00').getTime();
     var S = {
       profile: { drug: '', startWeight: 96.2, goalWeight: 82, heightCm: 176, intervalDays: 7, onboarded: true, disclaimer: ago(1), since: ago(1),
-        proteinGoal: 110, waterGoal: 2500, stepGoal: 7500, theme: 'sys', sex: 'm', age: 41, noCelebrate: true },
+        proteinGoal: 110, waterGoal: 2500, stepGoal: 7500, theme: 'sys', sex: 'm', age: 41, noCelebrate: true, ilkHafta: ago(1), erkenMig: ago(1) },
       weights: [], shots: [], daily: {}, steps: {}
     };
     var kg = [96.2, 95.6, 95.1, 94.8, 94.1, 93.7, 93.2, 92.9, 92.3, 91.9, 91.6, 91.0, 90.7, 90.2, 89.8, 89.5, 89.1, 88.6];
@@ -38,7 +38,11 @@
     function () { tap('[data-plus]'); },
     function () { tap('#pwX'); tap('.tab[data-tab="ozet"]'); setTimeout(function () { tap('#navPlus'); }, 700); },
     function () { tap('[data-x]'); var s = q('#sheetRoot'); if (s) s.innerHTML = ''; tap('.tab[data-tab="ozet"]'); },
-    function () { tap('.tab[data-tab="besin"]'); }
+    function () { tap('.tab[data-tab="besin"]'); },
+    /* 2.0.16: Özet'te geçmiş gün seçili (açık tema) */
+    function () { tap('.tab[data-tab="ozet"]'); setTimeout(function () { var b = [].slice.call(document.querySelectorAll('[data-gunsec]')).filter(function (x) { return !x.disabled && !x.classList.contains('td'); }); if (b.length) b[b.length - 1].click(); }, 600); },
+    /* ilk gün: kurulumu yeni bitmiş, tek tartılı hesap */
+    function () { var td = ago(0); localStorage.setItem('doz-defteri', JSON.stringify({ profile: { onboarded: true, since: td, disclaimer: td, startWeight: 95.9, goalWeight: 76, proteinGoal: 130, waterGoal: 2500, noCelebrate: true, erkenMig: td }, weights: [{ id: 'w0', date: td, kg: 95.9, t: 1 }], shots: [], daily: {}, steps: {} })); location.reload(); }
   ];
   window.addEventListener('load', function () {
     steps.forEach(function (f, k) { setTimeout(function () { try { f(); window.scrollTo(0, 0); } catch (e) {} }, 17500 + 6000 * k); });
