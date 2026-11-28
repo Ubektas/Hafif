@@ -224,12 +224,13 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     await tap(page, '#gearBtn'); await wait(600);
     await tap(page, '[data-theme-set="dark"]'); await wait(800);
     const koyu = await page.evaluate(() => document.documentElement.dataset.hf);
-    await tap(page, '.tab[data-tab="ozet"]'); await wait(2000); await shot('karanlik-ozet');
+    const celKapat = async () => { await page.evaluate(() => { const b = document.querySelector('#cOk'); if (b) b.click(); }); await wait(600); };
+    await tap(page, '.tab[data-tab="ozet"]'); await wait(2000); await celKapat(); await shot('karanlik-ozet');
     // koyu temada durum çubuğu simgeleri açık renk olmalı (rapora yazılır; ekran görüntüsünden de bakılır)
     report.durum_cubugu_koyu = (await device.shell('dumpsys window | grep -iE "appearance|LIGHT_STATUS" | head -8')).toString().trim().slice(0, 900);
     step('Karanlık tema açıldı', koyu === 'dark', koyu);
     await tap(page, '#gearBtn'); await wait(600); await tap(page, '[data-theme-set="sys"]'); await wait(500);
-    await tap(page, '.tab[data-tab="ozet"]'); await wait(700);
+    await tap(page, '.tab[data-tab="ozet"]'); await wait(700); await celKapat();
 
     // Geri tuşu: alt sayfa kapanmalı
     await ekle(page, 'w'); await wait(600);
