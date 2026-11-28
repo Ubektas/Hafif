@@ -138,3 +138,20 @@ Kullanıcı isteği (29 Kas). Veri zaten gün bazında (`dayRec(d)`). Bugün "Bu
 
 ## Sonraki adım (bu sürümde değil)
 - Yeni Özet ekranından Play/App Store ekran görüntülerini yenilemek. Play mağaza girişi A/B testi ~1 Ara.
+
+## Uygulama oturumunun soruları ve kararlar (29 Kas)
+1. FAB kalsın (3×3 menü hızlı eylemlerden fazlası).
+2. Özet kartları:
+   - Koç, hatırlatıcı ve güvenlik kartları tek yuvada, prompt'taki öncelik sırasıyla.
+   - Haftalık özet ve duraklama da koç kartı olarak bu yuvaya girer.
+   - Kalem uyarısı İğneler'e taşınır. İstisna: kalem bitmişse (0 doz) ve iğneye ≤2 gün kalmışsa tek yuvaya güvenlikten hemen sonra gelen öncelikle girer.
+   - Adım ve rozet kartları → "Bugün" kartı ve "Sıradaki rozet" kutusu.
+   - Takviye ekle kartı kalkar: takviye yoksa "Bugün" kartında satır gizli, ekleme "+" menüsünden.
+   - Hero stil seçimi (3 nokta) kalkar.
+   - Koruma döneminde hero "KORUMA DÖNEMİ · N. GÜN" ve aralık çubuğunu gösterir.
+3. Güncelleme anında zaten hak edilmiş erken rozetler sessizce verilir; kutlama yalnızca sonradan kazanılanlarda.
+4. Widget: iğne kullanana "Bugün", kullanmayana "Su" widget'ı (metin "Su ve tartı gününü ana ekranında gör"); pin için native ekleme tamam.
+5. iPhone: görev kartının 5. maddesi "Ana ekrana widget ekle" + 3 adımlık talimat + "Ekledim" işareti; 2. gün kartı da talimatla.
+6. Halka: görünen hedeflerin ortalaması, her biri en fazla %100; halkada yalnızca %.
+7. Sürüm 2.0.16 (kod 35), yayına alınmayacak; yalnızca test ve ekran görüntüsü.
+- Ek (kullanıcı isteği): Kilo/İğne grafiklerinde 1 ay / 3 ay / Tümü seçici (varsayılan son 8 çubuk); vücut kompozisyonu "Şimdi" etiketi kesilme düzeltmesi.
