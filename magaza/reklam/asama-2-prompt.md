@@ -92,6 +92,33 @@ Kurallar:
 - Butona basınca Android 8+ `requestPinAppWidget` ile widget eklensin; desteklenmiyorsa kısa talimat göstersin.
 - Görev kartındaki 5. madde de aynı akışı kullansın.
 
+## 7. "Bugün" kartında gün seçici (geçmişi görme ve geçmişe kayıt)
+Kullanıcı isteği (29 Kas). Veri zaten gün bazında (`dayRec(d)`). Bugün "Bugün" kartı ve Günlük sekmesi sabit `today()` kullanıyor; yalnızca bazı sheet'lerde `sheetDays` (Bugün/Dün/2 gün önce) var.
+
+### Görünüm
+- "Bugün" kartının üstünde **7 günlük şerit**: Pzt…Paz.
+  - Her günün altında küçük halka (o günün tamamlanma oranı).
+  - Bugün vurgulu.
+- Şeritte sola kaydırınca önceki hafta gelsin.
+- Kartın kendisinde de sola/sağa kaydırma (swipe) ve başlıkta "‹ ›" okları olsun.
+- Seçili gün bugün değilse:
+  - Başlık "Salı, 25 Kasım".
+  - Sağda "Bugüne dön" çipi.
+  - Kart hafif farklı tonda olsun (geçmişte olduğu belli olsun).
+- Gelecek günler pasif.
+- Geriye sınır: kurulum günü (`P.since`) ya da en fazla 60 gün.
+
+### Kayıt
+- Seçili günde Protein / Su / Takviye çubuğuna veya hızlı eyleme dokununca kayıt **o güne** yazılsın. Kilo ve İğne sheet'leri seçili tarihle açılsın; tarih alanları zaten var.
+- Adım salt okunur (Health Connect'ten gelir).
+- Geçmiş güne kayıt sonrası toast: "25 Kasım'a eklendi · Geri al".
+- Günlük sekmesi de aynı seçili günü kullansın: `selDay` ortak durum. Sekme değişince korunsun; uygulama yeniden açılınca bugüne dönsün.
+
+### Etkileşimler
+- İlk hafta bildirimleri: "o gün kayıt varsa kurma" kuralı seçili güne değil kaydın tarihine baksın (mevcut davranış).
+- Rozetler ve koç kartları geçmişe eklenen kayıtları da saysın; sonradan doldurmak serbest. Ama "Kaldığın yerden devam" koç kartının "aradaki günleri doldurmaya çalışma" metni kalsın.
+- `remQueue()` geçmiş kayıttan sonra da çağrılsın (bugünün bildirimleri doğru kalsın).
+
 ## Test
 - **Tarayıcı (sahte eklentiler), durumlar:**
   - Yeni kurulum (0 tartı)
@@ -103,6 +130,7 @@ Kurallar:
   - Plus / Plus değil
   - Karanlık tema
   - 360 px dar ekran
+- **Gün seçici:** dün/7 gün önce seç, su+protein+takviye ekle, Özet ve Günlük aynı günü göstersin, gelecek pasif, "Bugüne dön", geri al.
 - **Görev kartı:** 0. günden 8. güne tarih ileri alınarak; 5/5'te rozet, değerlendirme ve kartın kaybolması.
 - **Onboarding:** Kilo zorunluluğu; protein/su varsayılanları.
 - **Mevcut testler:** ilk-gun, BF, emülatör, yayın derlemesi geçmeli.
