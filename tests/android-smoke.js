@@ -50,7 +50,9 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     await tap(page, '[data-ob="next"]'); await wait(500);
     await tap(page, '[data-ob-uses="1"]'); await tap(page, '[data-ob="next"]'); await wait(500); await shot('kurulum-igne');
     await tap(page, '[data-ob="next"]'); await wait(500); await shot('kurulum-hedef');
-    await tap(page, '[data-ob="skip"]'); await wait(500);
+    // 2.0.16: yalnızca kilo zorunlu ("Şimdilik atla" yok); hedef isteğe bağlı
+    await type(page, '#obKg', '89'); await type(page, '#obGoal', '76'); await wait(300);
+    await tap(page, '[data-ob="next"]'); await wait(500);
     // 2.0.15: kurulumda hatırlatıcı adımı. Gerçek izin yolu burada denenir: izin önceden verilmez; "Hatırlatıcıları aç"
     // Android'in izin penceresini açmalı, "İzin ver"e basılınca hatırlatıcılar açılmalı (Play'deki "Bildirim izni alınamadı" bu yolda)
     const odakNe = async () => (await device.shell('dumpsys window | grep mCurrentFocus')).toString().trim();
@@ -72,14 +74,14 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     await page.waitForSelector('[data-ob="finish"]', { timeout: 15000 }).catch(() => {});
     await tap(page, '[data-ob="finish"]'); await wait(1200);
     step('İlk kurulum tamamlandı', await page.evaluate(() => !document.querySelector('#onb') && JSON.parse(localStorage.getItem('doz-defteri') || '{}').profile?.onboarded === true));
-    await shot('ozet-bos');
+    await wait(2500); await shot('ozet-bos');
     // Adım sayar: kart görünüyor mu, Health Connect var mı, izin penceresi açılıyor mu?
-    const hc = await page.evaluate(async () => ({ kart: !!document.querySelector('.stcta'), uygun: await Capacitor.Plugins.Health.isAvailable().then(r => JSON.stringify(r), e => 'hata: ' + e.message) }));
+    const hc = await page.evaluate(async () => ({ kart: !!document.querySelector('[data-hc]'), uygun: await Capacitor.Plugins.Health.isAvailable().then(r => JSON.stringify(r), e => 'hata: ' + e.message) }));
     step('Adım kartı görünüyor', hc.kart, hc.uygun);
     // 2.0.1: Health Connect'e adım gelmezse yedek olarak telefonun kendi adım sayacı
     const ps = await page.evaluate(() => Capacitor.Plugins.HafifAdim.durum().then(r => JSON.stringify(r), e => 'hata: ' + e.message));
     step('Telefon adım sayacı eklentisi yanıt veriyor', !ps.startsWith('hata'), ps);
-    await tap(page, '.stcta'); await wait(700); await shot('adim-baglan');
+    await tap(page, '[data-hc]'); await wait(700); await shot('adim-baglan');
     await tap(page, '#hcGo');
     // pencere yavaş emülatörde geç açılabilir: 15 sn'ye kadar bekle, sonra uygulamaya dönene kadar geri bas
     let izin = '';
@@ -160,14 +162,14 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     if (await su.count()) { await tap(page, '#wAdd'); await wait(900); }
     await shot('besin-su-eklendi');
     const kayit = await page.evaluate(() => { try { const d = JSON.parse(localStorage.getItem('doz-defteri')); return { tarti: d.weights.length, igne: d.shots.length, gun: Object.keys(d.daily || {}).length }; } catch (e) { return String(e); } });
-    step('Kayıt eklendi', kayit.tarti === 1 && kayit.igne === 1, JSON.stringify(kayit));
+    step('Kayıt eklendi (kurulumdaki tartı + yeni tartı)', kayit.tarti === 2 && kayit.igne === 1, JSON.stringify(kayit));
 
     // Kapat-aç: veri kalıcı mı?
     await device.shell(`am force-stop ${PKG}`); await wait(800);
     page = await launch();
     const kayit2 = await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('doz-defteri') || '{}'); return { tarti: (d.weights || []).length, igne: (d.shots || []).length }; });
     await shot('yeniden-acildi');
-    step('Uygulama kapatılıp açılınca veriler duruyor', kayit2.tarti === 1 && kayit2.igne === 1, JSON.stringify(kayit2));
+    step('Uygulama kapatılıp açılınca veriler duruyor', kayit2.tarti === 2 && kayit2.igne === 1, JSON.stringify(kayit2));
 
     // Kayıt düzenleme: tartıya dokun → değiştir
     await tap(page, '.tab[data-tab="kilo"]'); await wait(600);
@@ -175,8 +177,8 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     const baslik = await page.textContent('#sheetRoot h2');
     await type(page, '#w-kg', '87,9'); await shot('tarti-duzenle');
     await tap(page, '#sheetRoot [type="submit"]'); await wait(1200);
-    const duz = await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('doz-defteri')); return { tarti: d.weights.length, kg: d.weights[0].kg }; });
-    step('Tartı düzenlendi', baslik.includes('düzenle') && duz.tarti === 1 && duz.kg === 87.9, baslik + ' ' + JSON.stringify(duz));
+    const duz = await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('doz-defteri')); return { tarti: d.weights.length, kg: d.weights.some(x => x.kg === 87.9) ? 87.9 : d.weights.map(x => x.kg).join('/') }; });
+    step('Tartı düzenlendi', baslik.includes('düzenle') && duz.tarti === 2 && duz.kg === 87.9, baslik + ' ' + JSON.stringify(duz));
     await tap(page, '.tab[data-tab="ozet"]'); await wait(1500);
 
     // Veri dosyası (otomatik yedeğe giren kopya) yazıldı mı, web depolaması silinince geri geliyor mu?
@@ -187,7 +189,7 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     page = await launch(); await wait(1500);
     const geri = await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('doz-defteri') || '{}'); return { tarti: (d.weights || []).length, igne: (d.shots || []).length, kurulum: !!document.querySelector('#onb') }; });
     await shot('yedekten-geri-yuklendi');
-    step('Web depolaması silinince veriler dosyadan geri yüklendi', geri.tarti === 1 && geri.igne === 1 && !geri.kurulum, JSON.stringify(geri));
+    step('Web depolaması silinince veriler dosyadan geri yüklendi', geri.tarti === 2 && geri.igne === 1 && !geri.kurulum, JSON.stringify(geri));
 
     // Yan etki, kalem stoğu, ölçü, karanlık tema
     const D = () => page.evaluate(() => JSON.parse(localStorage.getItem('doz-defteri') || '{}'));
@@ -222,12 +224,13 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     await tap(page, '#gearBtn'); await wait(600);
     await tap(page, '[data-theme-set="dark"]'); await wait(800);
     const koyu = await page.evaluate(() => document.documentElement.dataset.hf);
-    await tap(page, '.tab[data-tab="ozet"]'); await wait(2000); await shot('karanlik-ozet');
+    const celKapat = async () => { await page.evaluate(() => { const b = document.querySelector('#cOk'); if (b) b.click(); }); await wait(600); };
+    await tap(page, '.tab[data-tab="ozet"]'); await wait(2000); await celKapat(); await shot('karanlik-ozet');
     // koyu temada durum çubuğu simgeleri açık renk olmalı (rapora yazılır; ekran görüntüsünden de bakılır)
     report.durum_cubugu_koyu = (await device.shell('dumpsys window | grep -iE "appearance|LIGHT_STATUS" | head -8')).toString().trim().slice(0, 900);
     step('Karanlık tema açıldı', koyu === 'dark', koyu);
     await tap(page, '#gearBtn'); await wait(600); await tap(page, '[data-theme-set="sys"]'); await wait(500);
-    await tap(page, '.tab[data-tab="ozet"]'); await wait(700);
+    await tap(page, '.tab[data-tab="ozet"]'); await wait(700); await celKapat();
 
     // Geri tuşu: alt sayfa kapanmalı
     await ekle(page, 'w'); await wait(600);
@@ -355,7 +358,7 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     // 1.9.0: adım paylaşımı, fotoğraf seçici ve Hafif ekibine gönder (e-posta)
     await page.evaluate(() => { const x = document.querySelector('#pwX'); if (x) x.click(); });
     await tap(page, '.tab[data-tab="ozet"]'); await wait(700);
-    await tap(page, '.tring[data-go="adim"]'); await wait(1200);
+    await tap(page, '[data-bk="st"]'); await wait(1200);
     await tap(page, '#stShareBtn'); await wait(2500); await shot('adim-paylas');
     const kart = await page.evaluate(() => (document.querySelector('#stImg') || {}).src || '');
     step('Adım paylaşım kartı çizildi', kart.startsWith('data:image') && kart.length > 20000, kart.length + ' bayt');
@@ -392,6 +395,30 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     await wait(3000); await shot('degerlendirme');
     const pid = (await device.shell(`pidof ${PKG}`)).toString().trim();
     step('Değerlendirme penceresi çağrısı uygulamayı çökertmedi', !!pid && !report.cokme, rv + ' · pid ' + (pid || 'YOK'));
+
+    // 2.0.16: Özet ekran görüntüleri: uzun kullanıcı ve geçmiş gün seçili
+    for (let i = 0; i < 3; i++) { const f = (await device.shell('dumpsys window | grep mCurrentFocus')).toString(); if (/hafif\/.*MainActivity/.test(f)) break; await device.shell('input keyevent 4'); await wait(1200); } // açık kalan sistem penceresini (fotoğraf seçici) kapat
+    await page.evaluate(() => {
+      const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); }, since = ago(73);
+      const kg = [95.9, 94.6, 93.4, 92.4, 91.2, 90.6, 89.4, 88.6, 87.5, 86.9, 85.6, 84.8, 84.1, 83, 82.2, 81.5, 80.9, 80.1, 79.4, 78.9];
+      const S = { profile: { onboarded: true, since, disclaimer: since, startWeight: 95.9, goalWeight: 76, heightCm: 176, proteinGoal: 200, waterGoal: 2600, stepGoal: 10000, usesShots: true, noCelebrate: true, trialEndSeen: since, rem: { on: true }, ilkHafta: since, erkenMig: since, intervalDays: 7 },
+        weights: kg.map((k, i) => ({ id: 'w' + i, date: ago(73 - Math.round(i * 73 / 19)), kg: k, t: i })), shots: [...Array(11)].map((_, i) => ({ id: 's' + i, date: ago(73 - i * 7 - 1), time: '09:00', dose: '5', site: 'Karın sol' })),
+        daily: {}, steps: {}, hc: { on: true, last: Date.now() } };
+      [100, 150, 180, 90, 120, 200, 60, 140].forEach((p, i) => { S.daily[ago(i)] = { p, w: [1600, 2600, 2200, 1800, 2700, 1200, 2000, 2500][i], log: [] }; });
+      [13461, 8000, 10500, 6000, 12000, 9000, 4000, 11000].forEach((n, i) => { S.steps[ago(i)] = n; });
+      localStorage.setItem('doz-defteri', JSON.stringify(S));
+    });
+    await page.reload(); await page.waitForSelector('#view'); await wait(5000);
+    await page.evaluate(() => window.scrollTo(0, 0)); await wait(1500);
+    await shot('ozet-uzun');
+    try { await page.screenshot({ path: `${OUT}/ozet-uzun-webview.png` }); } catch (e) {}
+    report.ozet_dom = await page.evaluate(() => { const c = document.querySelector('#bkart'), r = c.getBoundingClientRect(), x = window.innerWidth / 2, y = r.bottom + 12, e = document.elementFromPoint(x, y);
+      return { bkhd: document.querySelectorAll('.bkhd').length, kart: [Math.round(r.top), Math.round(r.bottom)], altinda: e ? (e.className || e.tagName) + ' / ' + ((e.closest('.card') || {}).className || '') : null, scrollY }; });
+    step('Özet: tek "Bugün" kartı (DOM)', report.ozet_dom.bkhd === 1, JSON.stringify(report.ozet_dom));
+    step('Özet (uzun kullanıcı) çizildi', await page.evaluate(() => !!document.querySelector('#bkart') && !!document.querySelector('.hz') && !!document.querySelector('.sqk')));
+    await page.evaluate(() => { const b = [...document.querySelectorAll('[data-gunsec]')].filter(x => !x.disabled && !x.classList.contains('td')); const t = b[b.length - 1]; if (t) t.click(); window.scrollTo(0, 0); }); await wait(3500);
+    await shot('ozet-gecmis');
+    step('Gün seçici: geçmiş gün seçildi', await page.evaluate(() => !!document.querySelector('#bkart.past') && !!document.querySelector('.bkdon')));
   } catch (e) {
     report.hatalar.push('TEST HATASI: ' + (e && e.stack || e));
     try { report.hata_odak = (await device.shell('dumpsys window | grep mCurrentFocus')).toString().trim(); } catch (_) {}

@@ -1,6 +1,9 @@
 package com.ugurbektas.hafif.widget;
 
+import android.appwidget.AppWidgetManager;
 import android.content.ClipData;
+import android.content.ComponentName;
+import android.os.Build;
 import android.content.Intent;
 import android.net.Uri;
 import androidx.core.content.FileProvider;
@@ -36,6 +39,37 @@ public class WidgetPlugin extends Plugin {
         } catch (Exception e) {
             call.reject(e.getMessage());
         }
+    }
+
+    /** Ana ekrana widget ekleme isteği (Android 8+): kind "bugun" ya da "su". Başlatıcı desteklemiyorsa supported=false döner. */
+    @PluginMethod
+    public void pin(PluginCall call) {
+        JSObject r = new JSObject();
+        try {
+            AppWidgetManager m = AppWidgetManager.getInstance(getContext());
+            boolean ok = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && m.isRequestPinAppWidgetSupported();
+            if (ok) {
+                Class<?> c = "su".equals(call.getString("kind", "bugun")) ? HafifWidgets.Su.class : HafifWidgets.Bugun.class;
+                ok = m.requestPinAppWidget(new ComponentName(getContext(), c), null, null);
+            }
+            r.put("supported", ok);
+            call.resolve(r);
+        } catch (Exception e) {
+            r.put("supported", false);
+            call.resolve(r);
+        }
+    }
+
+    /** Ana ekranda kaç Hafif widget'ı var (görev kartı "widget ekle" maddesi için). */
+    @PluginMethod
+    public void count(PluginCall call) {
+        JSObject r = new JSObject();
+        try {
+            r.put("count", HafifWidgets.count(getContext()));
+        } catch (Exception e) {
+            r.put("count", -1);
+        }
+        call.resolve(r);
     }
 
     /** Uygulamanın kendi teması (Sistem/Açık/Koyu) ile durum ve gezinme çubuğu simgelerinin rengini eşler. */

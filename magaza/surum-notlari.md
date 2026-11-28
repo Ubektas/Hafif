@@ -2,6 +2,23 @@
 
 Play en fazla 500 karakter kabul eder. Aşağıdaki bloğu olduğu gibi yapıştır.
 
+## 2.0.16 (2.0.15 mağazaya gönderilmedi; onun değişiklikleri de bu sürümde)
+
+```
+<tr-TR>
+Yeni Özet ekranı: kilon, bugünün hedefleri ve sıradaki iğnen tek bakışta.
+• Gün seçici: geçmiş bir güne su, protein ve takviye ekle
+• İlk hafta görev kartı ve yeni başlangıç rozetleri
+• Kilo ve iğne grafiklerinde Son 8 / 3 ay / Tümü
+• Ana ekrana widget'ı tek dokunuşla ekle
+• Kurulumda hatırlatıcılar, ilk haftanda küçük hatırlatmalar
+• Daha kısa kurulum; Kilo'da vücut kitle indeksi
+</tr-TR>
+```
+
+App Store (iPhone) için "Bu sürümdeki yenilikler":
+Yeni Özet ekranı: kilon, bugünün hedefleri ve sıradaki iğnen tek bakışta. Gün seçiciyle geçmiş bir güne su, protein ve takviye ekleyebilirsin. İlk hafta görev kartı, yeni başlangıç rozetleri, grafiklerde Son 8 / 3 ay / Tümü seçimi, daha kısa kurulum ve hatırlatıcılar.
+
 ## 2.0.15
 
 ```

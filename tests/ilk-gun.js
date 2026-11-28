@@ -66,7 +66,7 @@ const saat = (p, id) => p.evaluate(i => { const n = window.__pend.get(i); return
     ok('onboarding: hatırlatıcı adımı çıkıyor', ad.includes('Zamanında') && ad.includes('haber verelim') && ad.includes('Tartı, su ve takviyeler.') && ad.includes('internet gerekmez'), ad.slice(0, 120));
     await p.click('[data-ob="remon"]'); await p.waitForTimeout(400);
     ok('onboarding: izin istendi ve sonraki ekrana geçildi', (await p.evaluate(() => window.__bf.req)) === 1 && (await p.textContent('#onb')).includes('Yol haritan'));
-    await p.click('[data-ob="finish"]'); await p.waitForTimeout(1800);
+    await p.click('[data-ob="finish"]'); await p.waitForTimeout(3000);
     const L = await p.evaluate(() => [...window.__pend.keys()].filter(i => i >= 8000 && i < 8200).sort((a, b) => a - b));
     ok('kurulum günü: 8000, 8001, 8002, 8006, 8008, 8100, 8101 kurulu (8003 yok: tek tartı)', JSON.stringify(L) === '[8000,8001,8002,8006,8008,8100,8101]', L);
     ok('8000 bugün 20:00, 8001 yarın 08:00', (await saat(p, 8000)).includes('Dec 01 2026 20:00') && (await saat(p, 8001)).includes('Dec 02 2026 08:00'), [await saat(p, 8000), await saat(p, 8001)]);
@@ -92,10 +92,19 @@ const saat = (p, id) => p.evaluate(i => { const n = window.__pend.get(i); return
 
   // 3) "Şimdi değil" ve web önizlemesi
   { const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', izin: 'prompt' });
-    await p.check('#obTos'); await p.click('[data-ob="next"]'); await p.click('[data-ob-uses="0"]'); await p.click('[data-ob="next"]'); await p.click('[data-ob="skip"]');
-    ok('atla → hatırlatıcı adımı', (await p.textContent('#onb')).includes('Zamanında'));
+    await p.check('#obTos'); await p.click('[data-ob="next"]'); await p.click('[data-ob-uses="0"]'); await p.click('[data-ob="next"]');
+    ok('onboarding: "Şimdilik atla" yok, kilo girilmeden Devam pasif', !(await p.$('[data-ob="skip"]')) && await p.evaluate(() => document.querySelector('[data-ob="next"]').disabled));
+    ok('onboarding: hedef boşken "Hedefi sonra belirleyebilirsin" notu', await p.isVisible('#obGoalNote'));
+    ok('onboarding: protein ve su alanı yok', !(await p.$('#obProt')) && !(await p.$('#obWater')));
+    await p.fill('#obKg', '88'); await p.waitForTimeout(100);
+    ok('onboarding: kilo girilince Devam açılıyor', await p.evaluate(() => !document.querySelector('[data-ob="next"]').disabled));
+    await p.click('[data-ob="next"]');
+    ok('hedefsiz → hatırlatıcı adımı', (await p.textContent('#onb')).includes('Zamanında'));
     await p.click('[data-ob="next"]'); await p.waitForTimeout(200);
-    ok('"Şimdi değil" → izin sorulmadan son ekran', (await p.textContent('#onb')).includes('Her şey') && (await p.evaluate(() => window.__bf.req)) === 0); await ctx.close(); }
+    ok('"Şimdi değil" → izin sorulmadan son ekran', (await p.textContent('#onb')).includes('Her şey') && (await p.evaluate(() => window.__bf.req)) === 0);
+    await p.click('[data-ob="finish"]'); await p.waitForTimeout(500);
+    const H = await p.evaluate(() => ({ pr: window.__hf.S.profile.proteinGoal, su: window.__hf.S.profile.waterGoal }));
+    ok('varsayılan hedefler: protein 88×1,35 → 120 g, su 2.500 ml', H.pr === 120 && H.su === 2500, H); await ctx.close(); }
   { const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', native: false });
     await p.check('#obTos'); await p.click('[data-ob="next"]'); await p.click('[data-ob-uses="0"]'); await p.click('[data-ob="next"]');
     await p.fill('#obKg', '96'); await p.fill('#obGoal', '82'); await p.click('[data-ob="next"]');
