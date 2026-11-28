@@ -79,3 +79,14 @@ Sürümden önceki 2 hafta ile sonraki 2 haftayı karşılaştır (Play Console)
 - 1. ve 7. gün elde tutma
 - Kaldırma / edinme
 - Siparişler
+
+## Uygulama oturumunun soruları ve kararlar (28 Kas)
+1. Kurulum günü: yeni `P.onbAt` alanı açılmayacak, **`P.since`** kullanılacak. 6. ve 8. gün bildirimleri deneme bitişiyle örtüşür.
+2. 8101: **bugün+10 gün 19:00** (ilkinden 7 gün sonra).
+3. "Bir süredir yoksun" bildirimi **yalnızca hatırlatıcılar açıkken** kurulur ("Şimdi değil" / "Tümünü kapat" seçimine saygı; Android 12 ve altında izin varsayılan açık olduğu için bu kural önemli).
+4. `askReview`:
+   - "Yeni en düşük tartı" tetikleyicisi kalır.
+   - 60 gün kuralı kalır.
+   - "7 gün / 5 tartı" şartı kalkar.
+   - "Toplam 3 kez" sınırı **"365 günde 3 kez"** olur (Apple'ın kuralıyla aynı).
+- Sürüm: 2.0.15 (Android sürüm kodu 34).
