@@ -59,6 +59,7 @@ Bu dosya yeni oturumun başlangıç noktası. Ayrıntılı geçmiş: `google-ads
 
 ## Instagram (@hafifapp)
 - Öne çıkarma: "Hafif seninle neler yapar?" Reels, hedef internet sitesi ziyareti (iki mağazaya giden ortak bağlantı), bütçe ₺760, ~26 Kas biter. 22 Kas akşamı 941 gösterim/20 ziyaret/₺132; 23 Kas 19:54 2.579/54/₺262,66 (son 24 saatte ziyaret başı ~₺3,8). İndirme ölçülemiyor (ortak bağlantı etiketsiz) → App Store "Web Referrer", Play "üçüncü taraf/ilişkilendirilmemiş" artışından tahmin.
+- **Yeni öne çıkarma (28 Kas'ta görüldü):** "Her tartıda ilerlemeni gör" görseli (kilo takibi ekranı, −6,8 kg), hedef internet sitesi ziyareti, Advantage+ (Instagram+Facebook), **₺918 / 6 gün** (~₺153/gün), ~3 Ara biter. 28 Kas 21:15: ₺71,21, 547 görüntüleme, 97 3-sn oynatma, 14 bağlantı tıklaması, **11 ziyaret, ₺6,47/ziyaret** (önceki Reels ~₺3,8; Meta ölçümü değişti: artık yalnızca sayfası yüklenen tıklama), 15 profil ziyareti, 0 takip. Ziyaret→indirme ~%10–20 varsayımıyla ~₺30–65/indirme (Google Android ₺3,6–4,5). Karar ~30 Kas: ziyaret başı >₺5 sürer ve App Store Web Referrer artmazsa durdur, kalan parayı Google'a.
 - Reklam güvenli videolar: `magaza/video/hafif-reklam-2-1080x1920.mp4` (26 sn, yeni tasarım, kapak `hafif-reklam-2-kapak.png`), `hafif-reklam-1080x1920.mp4` (32 sn, 2.0 ekranları). Kaynak: `magaza/kaynak/video/sahne-reklam*.html`, `video.js --dikey --sahne=… --ad=…`.
 
 ## Abonelik (en kritik veri)
