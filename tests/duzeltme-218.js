@@ -99,6 +99,12 @@ const ozetSira = p => p.evaluate(() => [...document.querySelector('#view section
     await p.clock.setSystemTime(new Date('2026-12-13T08:00:00'));
     await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.waitForTimeout(200);
     ok('açık pencere (kilo girişi) varken yeniden çizip kapatmıyor', !!(await p.$('#fW')));
+    // sayfadaki bir kutuya yazarken (pencere değil) yeniden çizip yazılanı silmesin
+    await p.evaluate(() => { window.__hf.closeSheet(); window.__hf.setTab('ayar'); window.__hf.render(); });
+    const kutu = await p.evaluate(() => { const i = document.querySelector('#view input:not([type=hidden]):not([type=checkbox])'); if (!i) return null; i.focus(); i.value = '42'; return i.id || i.name || 'input'; });
+    await p.clock.setSystemTime(new Date('2026-12-14T08:00:00'));
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.waitForTimeout(200);
+    ok('Ayarlarda bir kutuya yazarken gün değişse de yazılan silinmiyor', kutu && (await p.evaluate(() => document.activeElement && document.activeElement.value)) === '42', kutu);
     ok('sayfa hatası yok', !hatalar.length, hatalar); await ctx.close(); }
   await b.close();
   console.log(`\n${gecen} geçti, ${kalan} kaldı`);

@@ -1525,7 +1525,7 @@ function themeCard(){const t=S.profile.theme||"sys";
     <div class="seg3" role="radiogroup" aria-label="Görünüm">${[["sys","Sistem"],["light","Açık"],["dark","Koyu"]].map(([k,n])=>`<button type="button" role="radio" data-theme-set="${k}" aria-checked="${k===t}">${n}</button>`).join("")}</div></div>`}
 /* gün değişimi: uygulama arka planda ya da açık kalırken gece yarısı geçerse ekran eski günü "Bugün" diye göstermesin */
 let renderGun=null,gunT=0;
-function gunKontrol(){if(renderGun&&today()!==renderGun){if(selDay&&selDay>=today())selDay=null;if(!$("#sheetRoot").firstChild&&!$("#onb"))render()}}
+function gunKontrol(){if(renderGun&&today()!==renderGun){if(selDay&&selDay>=today())selDay=null;const ae=document.activeElement;if(!$("#sheetRoot").firstChild&&!$("#onb")&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)))render()}}
 function gunZamanla(){clearTimeout(gunT);const s=new Date();s.setHours(24,0,5,0);gunT=setTimeout(()=>{gunKontrol();gunZamanla()},Math.min(s-Date.now(),36e5))}
 function render(){
   renderGun=today();if(!gunT)gunZamanla();

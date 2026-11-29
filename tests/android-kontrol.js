@@ -86,7 +86,7 @@ const gunEkle = (s, n) => { const x = new Date(s + 'T12:00:00'); x.setDate(x.get
       const bk = await bekleyen(page);
       await shot('bf-1aralik-ozet');
       step('A2 · 1 Ara 00:05: Özet\'te bant ve "Black Friday" yazısı yok', !sonra.bant && !sonra.bfMetin, JSON.stringify(sonra));
-      step('A3 · 1 Ara 00:05: 9950/9951 bekleyenlerde yok', !bk.includes(9950) && !bk.includes(9951), JSON.stringify(bk));
+      step('A3 · 1 Ara 00:05: 9950 (27 Kas) yok; 9951 yalnızca "çalmış" kaydı olarak kalabilir (eklenti çalmış bildirimi yeniden kurmaz)', !bk.includes(9950), JSON.stringify(bk));
       await page.evaluate(() => { const b = document.createElement('button'); b.setAttribute('data-plus', ''); document.body.appendChild(b); b.click(); b.remove(); }); await wait(1500);
       const pw = await page.evaluate(() => { const p = document.querySelector('#paywall'); return p ? { acik: true, etiket: !!p.querySelector('.bfetk'), cizili: !!p.querySelector('.bfold'), m299: p.innerText.includes('299,99'), m40: /%\s?40|40\s?%/.test(p.innerText), planlar: [...p.querySelectorAll('[data-pw]')].map(x => x.innerText.replace(/\s+/g, ' ').trim()) } : { acik: false }; });
       await shot('bf-1aralik-odeme');
@@ -180,7 +180,7 @@ const gunEkle = (s, n) => { const x = new Date(s + 'T12:00:00'); x.setDate(x.get
       if (remAdim) await tap(page, '[data-ob="remon"]');
       await wait(2500);
       await page.waitForSelector('[data-ob="finish"]', { timeout: 15000 }).catch(() => {});
-      await tap(page, '[data-ob="finish"]'); await wait(5000);
+      await tap(page, '[data-ob="finish"]'); await wait(9000);
       await page.evaluate(() => { const b = document.querySelector('#cOk'); if (b) b.click(); }); await wait(800);
       const L = await bekleyen(page);
       const S0 = await page.evaluate(() => JSON.parse(localStorage.getItem('doz-defteri')).profile);
@@ -199,13 +199,19 @@ const gunEkle = (s, n) => { const x = new Date(s + 'T12:00:00'); x.setDate(x.get
         await sh('cmd statusbar expand-notifications'); await wait(1500); await shot('bildirim-' + sad);
         if (sad !== 'gun6-plus') { await sh('cmd statusbar collapse'); await wait(800); }
       }
-      // 6. gün bildirimine gerçekten dokun
-      await sh('uiautomator dump /sdcard/ui.xml'); const ui = await sh('cat /sdcard/ui.xml');
-      const m = /text="Plus denemen yarın bitiyor"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui);
+      // 6. gün bildirimine gerçekten dokun: Android bildirimleri grupladıysa önce grubu aç, sonra tek bildirime dokun
+      const dok = async () => { await sh('uiautomator dump /sdcard/ui.xml'); return sh('cat /sdcard/ui.xml'); };
+      let ui = await dok();
+      const ac = /resource-id="android:id\/expand_button"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui);
+      if (ac) { await sh(`input tap ${(+ac[1] + +ac[3]) >> 1} ${(+ac[2] + +ac[4]) >> 1}`); await wait(1500); ui = await dok(); await shot('bildirim-grup-acildi'); }
+      const tum = [...ui.matchAll(/text="Plus denemen yarın bitiyor"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)];
+      const m = tum[tum.length - 1] || null;
       if (m) { await sh(`input tap ${(+m[1] + +m[3]) >> 1} ${(+m[2] + +m[4]) >> 1}`); await wait(4000); }
       const wv = await device.webView({ pkg: PKG }, { timeout: 30000 }); page = await wv.page(); await wait(1500);
       const pw = await page.evaluate(() => { const p = document.querySelector('#paywall'); return p ? p.innerText.replace(/\s+/g, ' ').slice(0, 160) : null; });
       await shot('bildirim-gun6-dokununca');
+      const ust = await page.evaluate(() => { const h = document.querySelector('.hdr small, header small, #hdrDate, .top small'); return (h ? h.textContent : document.body.innerText.slice(0, 120)).replace(/\s+/g, ' '); });
+      step('C5 · 6 gün arka planda kaldıktan sonra açılınca ekran yeni günü (8 Aralık) gösteriyor', /8 Aralık/.test(ust) && !/2 Aralık/.test(ust), ust);
       step('C4 · 6. gün bildirimine dokununca ödeme ekranı "yarın bitiyor" metniyle açıldı', !!m && !!pw && pw.includes('yarın bitiyor'), JSON.stringify({ bulundu: !!m, pw }));
     } catch (e) { step('C · bildirim bölümü hata verdi', false, e.message); }
   } catch (e) { report.hatalar.push('genel: ' + e.message); }
