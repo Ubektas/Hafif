@@ -5,7 +5,7 @@ Bu dosya yeni oturumun başlangıç noktası. Ayrıntılı geçmiş: `google-ads
 ## Çalışma şekli (kullanıcı tercihleri)
 - Kullanıcı Türkçe yazar, mobilden ekran görüntüsü atar; saatini yazar. Kısa, net, tablolu yorum ister.
 - Google Ads'te **tıklama/gösterim/maliyet neredeyse anlık**; **yüklemeler tıklama saatine geriye dönük eklenir** (günün kesin rakamı ertesi gün oturur, gün içi rakam biraz düşük görünür). "2–3 saat gecikme" deme.
-- Karşılaştırma için `saatlik/` raporlarından aynı saate kadarki toplamları hesapla.
+- Karşılaştırma: **dün** ve **geçen haftanın aynı günü** ile, aynı saate kadar. Kaynak: `saatlik/` CSV (17–23 Kas) + `gun-ici.md` (kullanıcının gün içi ekranları; her yeni ekranı buraya ekle).
 - Kesin günlük rakamları ertesi gün `google-ads.md`'ye işle, commit + push.
 - Uygulamada analitik/SDK yok; "veri toplama yok" ilkesi. Sağlık reklam kuralları: Google onaylıyor ("iğne" başlıkları onaylı), Meta'da ilaç adı/önce-sonra yok.
 

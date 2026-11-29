@@ -1,0 +1,18 @@
+# Gün içi anlık rakamlar (Google Ads "Bugün" ekranı, kullanıcının ekran görüntülerinden)
+
+Karşılaştırma kuralı (29 Kas, kullanıcı isteği): her gün içi rakamı **dün** ve **geçen haftanın aynı günü** ile karşılaştır. Saatlik CSV (`saatlik/`) varsa onu, yoksa bu dosyadaki anlık rakamları kullan (ara saatler doğrusal tahmin, "~" ile belirt).
+
+| Gün | Saat | Harcama | Yükleme | Yükleme başı |
+|---|---|---|---|---|
+| 27 Kas Cum | 10:30 | ~₺75 | 5 | ~₺15 |
+| 27 Kas Cum | 20:20 | ₺263,45 | 52 | ₺5,07 |
+| 27 Kas Cum | 23:00 | ₺324,29 | 72 | ₺4,50 |
+| 27 Kas Cum | kapanış | ₺334,45 | 75 | ₺4,46 |
+| 28 Kas Cmt | 08:00 | ₺31,57 | 10 | ₺3,16 |
+| 28 Kas Cmt | 10:00 | ₺66,91 | 17 | ₺3,94 |
+| 28 Kas Cmt | 15:50 | ₺196,06 | 48 | ₺4,08 |
+| 28 Kas Cmt | 18:06 | ₺228,90 | 59 | ₺3,88 |
+| 28 Kas Cmt | 21:00 | ₺275,75 | 76 | ₺3,63 |
+| 28 Kas Cmt | kapanış | ₺322,93 | 86 | ₺3,76 |
+| 29 Kas Paz | 12:30 | ₺65,13 | 16 | ₺4,07 |
+| 29 Kas Paz | 13:35 | ₺87,84 | 25 | ₺3,51 |
