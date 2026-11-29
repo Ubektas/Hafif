@@ -1,6 +1,28 @@
 --- artifact.html
 +++ artifact.html
-@@ -2108,8 +2108,8 @@
+@@ -288,6 +288,8 @@
+ .hzf .sharebtn{width:34px;height:34px;border-radius:12px}
+ .hzgir{margin-top:12px;border:0;border-radius:14px;background:var(--mint);color:#0B3B33;font:700 15px var(--f-body);padding:12px 18px;cursor:pointer}
+ .bkart{padding:14px 16px 16px;--hk:var(--accent);--hk-bg:var(--sunk);transition:background .25s}
++/* gün değişince kartın eski hâli bazı Android WebView'lerde ekranda iz bırakıyordu (emülatörde kanıtlandı): kart kendi katmanında çizilsin */
++#bkart{contain:paint;transform:translateZ(0)}
+ .bkart.past{background:color-mix(in oklab,var(--accent-soft) 45%,var(--surface))}
+ .bkhd{display:flex;align-items:center;gap:4px}.bkhd h2{flex:0 1 auto;margin:0 2px;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .bkok{width:30px;height:30px;border:0;border-radius:10px;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:none}.bkok svg{width:18px;height:18px}.bkok:disabled{opacity:.25;cursor:default}
+@@ -1540,7 +1542,12 @@
+ function themeCard(){const t=S.profile.theme||"sys";
+   return `<div class="card" style="display:flex;flex-direction:column;gap:10px"><div><h2>Görünüm</h2><span class="muted" style="font-size:12.5px">Koyu tema gece gözünü yormaz.</span></div>
+     <div class="seg3" role="radiogroup" aria-label="Görünüm">${[["sys","Sistem"],["light","Açık"],["dark","Koyu"]].map(([k,n])=>`<button type="button" role="radio" data-theme-set="${k}" aria-checked="${k===t}">${n}</button>`).join("")}</div></div>`}
++/* gün değişimi: uygulama arka planda ya da açık kalırken gece yarısı geçerse ekran eski günü "Bugün" diye göstermesin */
++let renderGun=null,gunT=0;
++function gunKontrol(){if(renderGun&&today()!==renderGun){if(selDay&&selDay>=today())selDay=null;if(!$("#sheetRoot").firstChild&&!$("#onb"))render()}}
++function gunZamanla(){clearTimeout(gunT);const s=new Date();s.setHours(24,0,5,0);gunT=setTimeout(()=>{gunKontrol();gunZamanla()},Math.min(s-Date.now(),36e5))}
+ function render(){
++  renderGun=today();if(!gunT)gunZamanla();
+   applyTheme();
+   /* eski sekme adları (bildirim, widget, koç) ve "besin:su" gibi adresler Günlük'ün ilgili bölümüne gider */
+   let jump=null;{const m=/^(besin|takviye)(?::(\w+))?$/.exec(tab);if(m){jump=m[1]==="takviye"?"secSupp":{su:"secSu",protein:"todayCard",takviye:"secSupp",yemek:"mealSec"}[m[2]]||null;tab="besin"}}
+@@ -2108,8 +2115,8 @@
    inp.addEventListener("input",()=>{amt=Math.round(num(inp.value)||0);fit();root.querySelectorAll("[data-wv]").forEach(b=>b.setAttribute("aria-checked",+b.dataset.wv===amt))});
    $("#fWa").addEventListener("submit",e=>{e.preventDefault();const a=Math.round(num(inp.value)||0);
      if(a<10||a>3000){toast("Miktarı ml olarak yaz, ör. 250");return}
@@ -11,7 +33,7 @@
  }
  /* + düğmesi: hızlı ekleme paneli */
  /* + menüsü ikonları: Noto Emoji (tek renk) çizimleri, gezinme ikonlarıyla aynı tarz; uygulamaya gömülü, her telefonda aynı görünür */
-@@ -2434,7 +2434,7 @@
+@@ -2434,7 +2441,7 @@
    const root=$("#sheetRoot");
    root.querySelector(".scrim").addEventListener("click",e=>{if(e.target.classList.contains("scrim"))closeSheet()});
    root.querySelector("[data-x]").addEventListener("click",closeSheet);
@@ -20,7 +42,7 @@
    root.querySelectorAll("[data-sfood]").forEach(b=>b.addEventListener("click",()=>{const f=FOODS.find(x=>x.k===b.dataset.sfood);
      if(f.pick){openPick(f);return}done(f.g,f.k)}));
    let pf=null;
-@@ -2688,18 +2688,19 @@
+@@ -2688,18 +2695,19 @@
  }
  function addProtein(g,food){
    if(!(g>0&&g<=300)){toast("Protein miktarını gram olarak yaz");return}
@@ -45,7 +67,7 @@
    countUp($("#wVal"),from,to,650+amt*2.2);
    $("#wBar").style.width=Math.min(100,to/wGoal()*100)+"%";$("#wGoalTxt").textContent=wGoalTxt(to);
    const btn=$("#wAdd");if(btn&&btn.animate)btn.animate([{transform:"scale(.96)"},{transform:"none"}],{duration:220});
-@@ -2707,6 +2708,8 @@
+@@ -2707,6 +2715,8 @@
  }
  function bindPDel(){const m=$("#pMore");if(m)m.addEventListener("click",()=>{pAll=!pAll;$("#pList").innerHTML=pListHtml();bindPDel()});document.querySelectorAll("[data-pdel]").forEach(b=>b.addEventListener("click",()=>{const r=ensureDay(GD()),i=r.log.findIndex(x=>x[1]==="p"&&String(x[0])===b.dataset.pdel);if(i<0)return;
    r.p=Math.max(0,r.p-r.log[i][2]);r.log.splice(i,1);save();render();toast("Silindi")}))}
@@ -54,3 +76,12 @@
  function undoLast(){
    const r=ensureDay(GD()); const last=r.log.pop(); if(!last)return;
    if(last[1]==="p")r.p=Math.max(0,r.p-last[2]); else r.w=Math.max(0,r.w-last[2]);
+@@ -5099,7 +5109,7 @@
+   S.hc.last=Date.now(); hcBusy=false; save();
+   if(changed||tab==="adim"){if(!$("#sheetRoot").firstChild&&!$("#onb")&&(tab==="ozet"||tab==="adim"||tab==="kilo"))render()}
+ }
+-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){syncHealth();remQueue();bfBildirim();wPending()}});
++document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){gunKontrol();gunZamanla();syncHealth();remQueue();bfBildirim();wPending()}});
+ (function wpIlk(){if(loaded)wPending();else setTimeout(wpIlk,800)})();
+ 
+ /* ---------- hatırlatıcılar (yalnızca Android; telefon kendisi zamanlar) ---------- */
