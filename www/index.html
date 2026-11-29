@@ -5108,9 +5108,11 @@ function remBuild(){
   if(SHOTS()&&R.pen&&S.profile.penLeft!=null&&S.profile.penLeft<=1){const nx=pkState().next,left=S.profile.penLeft;
     add(7000,atOf(addDays(today(),1),"10:00"),left===0?"Kalemin bitti":"Kaleminde son doz kaldı",left===0?"Sıradaki iğnen için yeni kalem gerekiyor. Eczaneye uğramayı unutma.":"Bir sonraki iğneden sonra kalemin bitecek. Yeni kalemi şimdiden ayarla.","BILGI",{tab:"igne"});
     if(nx&&left===0)add(7001,atOf(addDays(nx.date,-2),"10:00"),"Yeni kalem hazır mı?",`İğnen ${fmtD(nx.date)}. Kalemin bitmişti; eczaneye uğradın mı?`,"BILGI",{tab:"igne"})}
+  /* 0. gün su bildirimi: max(20:00, kurulum + 2 saat); 21:30'u geçiyorsa kurulum 20:30'a kadar bittiyse 21:30, sonra bittiyse hiç (akşam kurulumları) */
+  function ilkGunSaat(s0){const t=S.profile.kurulumTs;if(!t||ymd(new Date(t))!==s0)return "20:00";const k=new Date(t),dk=k.getHours()*60+k.getMinutes(),a=Math.max(1200,dk+120),hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");if(a<=1290)return hm(a);return dk<=1230?"21:30":null}
   /* ilk hafta (kurulumun 0–8. günü, P.since): o gün ilgili kayıt varsa kurulmaz; 6. ve 8. gün yalnızca Plus yoksa */
   {const s0=plusSince(),gn=diffDays(s0,today());if(gn>=0&&gn<=8){const D=n=>addDays(s0,n),A=[
-    [0,"20:00","Bugün kaç bardak su içtin?","Tek dokunuşla ekle.","SU",{tab:"besin"},d=>dayRec(d).w>0],
+    [0,ilkGunSaat(s0),"Bugün kaç bardak su içtin?","Tek dokunuşla ekle.","SU",{tab:"besin"},d=>dayRec(d).w>0||!ilkGunSaat(s0)],
     [1,"08:00","Günaydın, sabah tartısı","Aç karnına, aynı saatte; eğrin ilk noktalarını alsın.","TARTI",{tab:"kilo"},d=>S.weights.some(x=>x.date===d)],
     [2,"19:00","Bugünkü proteinin ne durumda?",`Günlük hedefin ${pGoal()} g; yediklerini tek dokunuşla ekle.`,"PROT",{tab:"besin"},d=>dayRec(d).p>0],
     [3,"20:00","İlk 3 günün","Eğrin şekillenmeye başladı, bir bak.",undefined,{tab:"ozet"},()=>S.weights.length<2],
@@ -5375,7 +5377,7 @@ function openOnboard(){
 function finishOnboard(){
   obCollect();
   const P=S.profile, k=num(OB.kg), g=num(OB.goal), h=num(OB.h), age=num(OB.age), pr=num(OB.prot), wa=num(OB.water);
-  P.onboarded=true; P.usesShots=OB.uses!==false; P.disclaimer=today(); P.since=P.since||today();
+  P.onboarded=true; P.usesShots=OB.uses!==false; P.disclaimer=today(); P.since=P.since||today(); if(!P.kurulumTs)P.kurulumTs=Date.now();
   if(P.usesShots){
     P.drug=(OB.drug||"").trim()||null; P.intervalDays=P.intervalDays||7;
     const dose=OB.dose==="x"?num(OB.doseX):num(OB.dose);

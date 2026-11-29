@@ -78,6 +78,22 @@ const saat = (p, id) => p.evaluate(i => { const n = window.__pend.get(i); return
     ok('su girilince 8000 düşüyor', !(await kur(p)).includes(8000));
     ok('sayfa hatası yok', !hatalar.length, hatalar); await ctx.close(); }
 
+  // 1b) Akşam kurulumu (2.0.18): 0. gün su bildirimi = max(20:00, kurulum + 2 sa); 21:30'u geçerse kurulum 20:30'a kadarsa 21:30, sonra hiç
+  for (const [kurulum, bekle] of [['18:00', '20:00'], ['19:45', '21:30'], ['20:15', '21:30'], ['20:45', null], ['22:00', null], ['09:00', '20:00']]) {
+    const { p, ctx } = await ac(b, { zaman: T0 + 'T' + kurulum + ':00', izin: 'prompt' });
+    await p.waitForSelector('#onb'); await p.check('#obTos'); await p.click('[data-ob="next"]');
+    await p.click('[data-ob-uses="0"]'); await p.click('[data-ob="next"]');
+    await p.fill('#obKg', '96'); await p.fill('#obGoal', '82'); await p.click('[data-ob="next"]');
+    await p.click('[data-ob="remon"]'); await p.waitForTimeout(400); await p.click('[data-ob="finish"]'); await p.waitForTimeout(3000);
+    const L = await kur(p), s0 = await saat(p, 8000), s1 = await saat(p, 8001);
+    ok(`kurulum ${kurulum} → 0. gün su bildirimi ${bekle || 'kurulmuyor'}; 1. gün 08:00 aynı`, (bekle ? L.includes(8000) && s0.includes('Dec 01 2026 ' + bekle) : !L.includes(8000)) && s1.includes('Dec 02 2026 08:00'), { L, s0, s1 });
+    await ctx.close(); }
+  // eski kullanıcı / yedekten gelen: kurulum saati yoksa 20:00 (değişmedi)
+  { const { p, ctx } = await ac(b, { zaman: T0 + 'T21:00:00', S: hesap(T0) });
+    ok('kurulum saati kayıtlı değilse 0. gün 20:00 (21:00\'de geçmiş → kurulmaz, anında bildirim yok)', !(await kur(p)).includes(8000)); await ctx.close(); }
+  { const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', S: hesap(T0) });
+    ok('kurulum saati kayıtlı değilse 0. gün 20:00', (await saat(p, 8000) || '').includes('Dec 01 2026 20:00') || (await kur(p)) && (await saat(p, 8000)).includes('Dec 01 2026 20:00')); await ctx.close(); }
+
   // 2) İzin verilmezse sessizce devam; Özet'te "Hatırlatıcıları aç" kartı
   { const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', izin: 'prompt', izinCevap: 'denied' });
     await p.check('#obTos'); await p.click('[data-ob="next"]'); await p.click('[data-ob-uses="1"]'); await p.click('[data-ob="next"]'); await p.click('[data-ob="next"]');

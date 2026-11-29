@@ -2,6 +2,17 @@
 
 Play en fazla 500 karakter kabul eder. Aşağıdaki bloğu olduğu gibi yapıştır.
 
+## 2.0.18
+
+```
+<tr-TR>
+Gece yarısından sonra açılışta Özet yeni günü gösteriyor. Geri al düzeltmesi. İlk gün hatırlatması akşam kurulumlarda da geliyor.
+</tr-TR>
+```
+
+App Store (iPhone) için "Bu sürümdeki yenilikler":
+Yeni Özet ekranı: kilon, bugünün hedefleri ve sıradaki iğnen tek bakışta. Gün seçiciyle geçmiş bir güne su, protein ve takviye ekleyebilirsin. İlk hafta görev kartı, yeni başlangıç rozetleri, grafiklerde Son 8 / 3 ay / Tümü seçimi, daha kısa kurulum ve hatırlatıcılar. Gece yarısından sonra açılışta Özet yeni günü gösteriyor; Geri al düzeltmesi.
+
 ## 2.0.16 (2.0.15 mağazaya gönderilmedi; onun değişiklikleri de bu sürümde)
 
 ```
