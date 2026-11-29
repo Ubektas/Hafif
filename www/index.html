@@ -1523,7 +1523,12 @@ if(darkMQ&&darkMQ.addEventListener)darkMQ.addEventListener("change",()=>{applyTh
 function themeCard(){const t=S.profile.theme||"sys";
   return `<div class="card" style="display:flex;flex-direction:column;gap:10px"><div><h2>Görünüm</h2><span class="muted" style="font-size:12.5px">Koyu tema gece gözünü yormaz.</span></div>
     <div class="seg3" role="radiogroup" aria-label="Görünüm">${[["sys","Sistem"],["light","Açık"],["dark","Koyu"]].map(([k,n])=>`<button type="button" role="radio" data-theme-set="${k}" aria-checked="${k===t}">${n}</button>`).join("")}</div></div>`}
+/* gün değişimi: uygulama arka planda ya da açık kalırken gece yarısı geçerse ekran eski günü "Bugün" diye göstermesin */
+let renderGun=null,gunT=0;
+function gunKontrol(){if(renderGun&&today()!==renderGun){if(selDay&&selDay>=today())selDay=null;const ae=document.activeElement;if(!$("#sheetRoot").firstChild&&!$("#onb")&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)))render()}}
+function gunZamanla(){clearTimeout(gunT);const s=new Date();s.setHours(24,0,5,0);gunT=setTimeout(()=>{gunKontrol();gunZamanla()},Math.min(s-Date.now(),36e5))}
 function render(){
+  renderGun=today();if(!gunT)gunZamanla();
   applyTheme();
   /* eski sekme adları (bildirim, widget, koç) ve "besin:su" gibi adresler Günlük'ün ilgili bölümüne gider */
   let jump=null;{const m=/^(besin|takviye)(?::(\w+))?$/.exec(tab);if(m){jump=m[1]==="takviye"?"secSupp":{su:"secSu",protein:"todayCard",takviye:"secSupp",yemek:"mealSec"}[m[2]]||null;tab="besin"}}
@@ -2063,8 +2068,8 @@ function openWaterSheet(){
   inp.addEventListener("input",()=>{amt=Math.round(num(inp.value)||0);fit();root.querySelectorAll("[data-wv]").forEach(b=>b.setAttribute("aria-checked",+b.dataset.wv===amt))});
   $("#fWa").addEventListener("submit",e=>{e.preventDefault();const a=Math.round(num(inp.value)||0);
     if(a<10||a>3000){toast("Miktarı ml olarak yaz, ör. 250");return}
-    const gd=GD(),r=ensureDay(gd);r.w+=a;r.log.push([Date.now(),"w",a]);if(WAMTS.some(([v])=>v===a))setWAmt(a);save();closeSheet();
-    toast(kayitMsg(`${ml(a)} ml su eklendi`),["Geri al",()=>{const d=ensureDay(gd),i=d.log.map(x=>x[1]).lastIndexOf("w");if(i>=0){d.w=Math.max(0,d.w-d.log[i][2]);d.log.splice(i,1);save();render()}}])});
+    const gd=GD(),r=ensureDay(gd),ts=Date.now();r.w+=a;r.log.push([ts,"w",a]);if(WAMTS.some(([v])=>v===a))setWAmt(a);save();closeSheet();
+    toast(kayitMsg(`${ml(a)} ml su eklendi`),["Geri al",()=>geriAl(gd,ts)])});
 }
 /* + düğmesi: hızlı ekleme paneli */
 /* + menüsü ikonları: Noto Emoji (tek renk) çizimleri, gezinme ikonlarıyla aynı tarz; uygulamaya gömülü, her telefonda aynı görünür */
@@ -2388,7 +2393,7 @@ function openProteinSheet(){
   const root=$("#sheetRoot");
   root.querySelector(".scrim").addEventListener("click",e=>{if(e.target.classList.contains("scrim"))closeSheet()});
   root.querySelector("[data-x]").addEventListener("click",closeSheet);
-  const done=(g,k)=>{closeSheet();addProtein(g,k);toast(kayitMsg(`+${g} g protein eklendi`),["Geri al",undoLast])};
+  const done=(g,k)=>{closeSheet();const geri=addProtein(g,k);if(geri)toast(kayitMsg(`+${g} g protein eklendi`),["Geri al",geri])};
   root.querySelectorAll("[data-sfood]").forEach(b=>b.addEventListener("click",()=>{const f=FOODS.find(x=>x.k===b.dataset.sfood);
     if(f.pick){openPick(f);return}done(f.g,f.k)}));
   let pf=null;
@@ -2642,18 +2647,19 @@ function makeGlass(cv,frac){
 }
 function addProtein(g,food){
   if(!(g>0&&g<=300)){toast("Protein miktarını gram olarak yaz");return}
-  const r=ensureDay(GD()), from=r.p, ts=Date.now(); r.p+=g; r.log.push([ts,"p",g,food||null]);
+  const gd=GD(), r=ensureDay(gd), from=r.p, ts=Date.now(); r.p+=g; r.log.push([ts,"p",g,food||null]);
   holdUntil=Date.now()+1200; save();
   if($("#pBlocks")){$("#pBlocks").innerHTML=pBlocksHtml(Math.floor(from/5)*5);
   countUp($("#pVal"),from,r.p); $("#pLeft").textContent=r.p>=pGoal()?"Hedef tamam":ml(pGoal()-r.p)+" g kaldı"; $("#pPill").textContent=pPill(r.p,pGoal());
   $("#pList").innerHTML=pListHtml(); bindPDel(); refreshCommon();}
-  toast(kayitMsg(`${from<pGoal()&&r.p>=pGoal()?"Protein hedefi tamam · ":""}+${ml(g)} g protein`),["Geri al",undoLast]);
+  toast(kayitMsg(`${from<pGoal()&&r.p>=pGoal()?"Protein hedefi tamam · ":""}+${ml(g)} g protein`),["Geri al",()=>geriAl(gd,ts)]);
+  return ()=>geriAl(gd,ts);
 }
 function addWater(){
-  const r=ensureDay(GD()), from=r.w, amt=wAmt, to=from+amt;
-  r.w=to; r.log.push([Date.now(),"w",amt]); holdUntil=Date.now()+2200; save();
+  const gd=GD(), r=ensureDay(gd), from=r.w, amt=wAmt, to=from+amt, ts=Date.now();
+  r.w=to; r.log.push([ts,"w",amt]); holdUntil=Date.now()+2200; save();
   const fin=()=>{refreshCommon();$("#wLog").innerHTML=wLogHtml()};
-  toast(kayitMsg(`${from<wGoal()&&to>=wGoal()?"Su hedefi tamam · ":""}+${ml(amt)} ml su`),["Geri al",undoLast]);
+  toast(kayitMsg(`${from<wGoal()&&to>=wGoal()?"Su hedefi tamam · ":""}+${ml(amt)} ml su`),["Geri al",()=>geriAl(gd,ts)]);
   countUp($("#wVal"),from,to,650+amt*2.2);
   $("#wBar").style.width=Math.min(100,to/wGoal()*100)+"%";$("#wGoalTxt").textContent=wGoalTxt(to);
   const btn=$("#wAdd");if(btn&&btn.animate)btn.animate([{transform:"scale(.96)"},{transform:"none"}],{duration:220});
@@ -2661,6 +2667,8 @@ function addWater(){
 }
 function bindPDel(){const m=$("#pMore");if(m)m.addEventListener("click",()=>{pAll=!pAll;$("#pList").innerHTML=pListHtml();bindPDel()});document.querySelectorAll("[data-pdel]").forEach(b=>b.addEventListener("click",()=>{const r=ensureDay(GD()),i=r.log.findIndex(x=>x[1]==="p"&&String(x[0])===b.dataset.pdel);if(i<0)return;
   r.p=Math.max(0,r.p-r.log[i][2]);r.log.splice(i,1);save();render();toast("Silindi")}))}
+/* toast'taki "Geri al": eklendiği gün ve zaman damgasıyla tam o kaydı siler (o arada gün değişse ya da başka kayıt eklense de) */
+function geriAl(d,ts){const r=ensureDay(d),i=r.log.findIndex(x=>x[0]===ts);if(i<0)return;const x=r.log[i];if(x[1]==="p")r.p=Math.max(0,r.p-x[2]);else if(x[1]==="w")r.w=Math.max(0,r.w-x[2]);r.log.splice(i,1);save();render();toast("Geri alındı")}
 function undoLast(){
   const r=ensureDay(GD()); const last=r.log.pop(); if(!last)return;
   if(last[1]==="p")r.p=Math.max(0,r.p-last[2]); else r.w=Math.max(0,r.w-last[2]);
@@ -5065,7 +5073,7 @@ async function syncHealth(force){
   S.hc.last=Date.now(); hcBusy=false; save();
   if(changed||tab==="adim"){if(!$("#sheetRoot").firstChild&&!$("#onb")&&(tab==="ozet"||tab==="adim"||tab==="kilo"))render()}
 }
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){syncHealth();remQueue();bfBildirim();wPending()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){gunKontrol();gunZamanla();syncHealth();remQueue();bfBildirim();wPending()}});
 (function wpIlk(){if(loaded)wPending();else setTimeout(wpIlk,800)})();
 
 /* ---------- hatırlatıcılar (yalnızca Android; telefon kendisi zamanlar) ---------- */
@@ -5100,9 +5108,11 @@ function remBuild(){
   if(SHOTS()&&R.pen&&S.profile.penLeft!=null&&S.profile.penLeft<=1){const nx=pkState().next,left=S.profile.penLeft;
     add(7000,atOf(addDays(today(),1),"10:00"),left===0?"Kalemin bitti":"Kaleminde son doz kaldı",left===0?"Sıradaki iğnen için yeni kalem gerekiyor. Eczaneye uğramayı unutma.":"Bir sonraki iğneden sonra kalemin bitecek. Yeni kalemi şimdiden ayarla.","BILGI",{tab:"igne"});
     if(nx&&left===0)add(7001,atOf(addDays(nx.date,-2),"10:00"),"Yeni kalem hazır mı?",`İğnen ${fmtD(nx.date)}. Kalemin bitmişti; eczaneye uğradın mı?`,"BILGI",{tab:"igne"})}
+  /* 0. gün su bildirimi: max(20:00, kurulum + 2 saat); 21:30'u geçiyorsa kurulum 20:30'a kadar bittiyse 21:30, sonra bittiyse hiç (akşam kurulumları) */
+  function ilkGunSaat(s0){const t=S.profile.kurulumTs;if(!t||ymd(new Date(t))!==s0)return "20:00";const k=new Date(t),dk=k.getHours()*60+k.getMinutes(),a=Math.max(1200,dk+120),hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");if(a<=1290)return hm(a);return dk<=1230?"21:30":null}
   /* ilk hafta (kurulumun 0–8. günü, P.since): o gün ilgili kayıt varsa kurulmaz; 6. ve 8. gün yalnızca Plus yoksa */
   {const s0=plusSince(),gn=diffDays(s0,today());if(gn>=0&&gn<=8){const D=n=>addDays(s0,n),A=[
-    [0,"20:00","Bugün kaç bardak su içtin?","Tek dokunuşla ekle.","SU",{tab:"besin"},d=>dayRec(d).w>0],
+    [0,ilkGunSaat(s0),"Bugün kaç bardak su içtin?","Tek dokunuşla ekle.","SU",{tab:"besin"},d=>dayRec(d).w>0||!ilkGunSaat(s0)],
     [1,"08:00","Günaydın, sabah tartısı","Aç karnına, aynı saatte; eğrin ilk noktalarını alsın.","TARTI",{tab:"kilo"},d=>S.weights.some(x=>x.date===d)],
     [2,"19:00","Bugünkü proteinin ne durumda?",`Günlük hedefin ${pGoal()} g; yediklerini tek dokunuşla ekle.`,"PROT",{tab:"besin"},d=>dayRec(d).p>0],
     [3,"20:00","İlk 3 günün","Eğrin şekillenmeye başladı, bir bak.",undefined,{tab:"ozet"},()=>S.weights.length<2],
@@ -5367,7 +5377,7 @@ function openOnboard(){
 function finishOnboard(){
   obCollect();
   const P=S.profile, k=num(OB.kg), g=num(OB.goal), h=num(OB.h), age=num(OB.age), pr=num(OB.prot), wa=num(OB.water);
-  P.onboarded=true; P.usesShots=OB.uses!==false; P.disclaimer=today(); P.since=P.since||today();
+  P.onboarded=true; P.usesShots=OB.uses!==false; P.disclaimer=today(); P.since=P.since||today(); if(!P.kurulumTs)P.kurulumTs=Date.now();
   if(P.usesShots){
     P.drug=(OB.drug||"").trim()||null; P.intervalDays=P.intervalDays||7;
     const dose=OB.dose==="x"?num(OB.doseX):num(OB.dose);

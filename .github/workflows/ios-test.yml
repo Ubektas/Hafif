@@ -2,7 +2,7 @@ name: iOS simülatör testi
 on:
   workflow_dispatch:
   push:
-    branches: [surum-2.0, asama-2]
+    branches: [surum-2.0, asama-2, duzeltme-2.0.18]
     paths: ['ios/**', 'www/**', 'tests/ios-demo.js', '.github/workflows/ios-test.yml']
 
 permissions:
