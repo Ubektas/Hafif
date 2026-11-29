@@ -287,8 +287,6 @@ input[type=range].wr::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
 .hzf .sharebtn{width:34px;height:34px;border-radius:12px}
 .hzgir{margin-top:12px;border:0;border-radius:14px;background:var(--mint);color:#0B3B33;font:700 15px var(--f-body);padding:12px 18px;cursor:pointer}
 .bkart{padding:14px 16px 16px;--hk:var(--accent);--hk-bg:var(--sunk);transition:background .25s}
-/* gün değişince kartın eski hâli bazı Android WebView'lerde ekranda iz bırakıyordu (emülatörde kanıtlandı): kart kendi katmanında çizilsin */
-#bkart{contain:paint;transform:translateZ(0)}
 .bkart.past{background:color-mix(in oklab,var(--accent-soft) 45%,var(--surface))}
 .bkhd{display:flex;align-items:center;gap:4px}.bkhd h2{flex:0 1 auto;margin:0 2px;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bkok{width:30px;height:30px;border:0;border-radius:10px;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:none}.bkok svg{width:18px;height:18px}.bkok:disabled{opacity:.25;cursor:default}
