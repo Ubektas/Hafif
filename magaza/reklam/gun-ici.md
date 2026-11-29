@@ -16,3 +16,4 @@ Karşılaştırma kuralı (29 Kas, kullanıcı isteği): her gün içi rakamı *
 | 28 Kas Cmt | kapanış | ₺322,93 | 86 | ₺3,76 |
 | 29 Kas Paz | 12:30 | ₺65,13 | 16 | ₺4,07 |
 | 29 Kas Paz | 13:35 | ₺87,84 | 25 | ₺3,51 |
+| 29 Kas Paz | 14:20 | ₺106,24 | 29 | ₺3,66 |
