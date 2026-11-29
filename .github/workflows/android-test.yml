@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       betik:
-        description: 'smoke = tam emülatör testi; kontrol = 2.0.17 kontrol listesi (cihaz saati değiştirilerek)'
+        description: 'smoke = tam emülatör testi; kontrol = 2.0.17 kontrol listesi (cihaz saati değiştirilerek); cift = çift başlık deneyi'
         default: smoke
   push:
     branches: [main]
@@ -32,7 +32,7 @@ jobs:
         env:
           HAFIF_TEST_MINIFY: '1'
       - name: Yayın derlemesi (izin testi için; WebView hata ayıklaması yalnızca bu derlemede açılır)
-        if: ${{ inputs.betik != 'kontrol' }}
+        if: ${{ inputs.betik != 'kontrol' && inputs.betik != 'cift' }}
         run: |
           f=app/src/main/assets/capacitor.config.json
           cp $f /tmp/cap-orj.json
@@ -58,7 +58,7 @@ jobs:
           emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-            if [ "${{ inputs.betik }}" = "kontrol" ]; then OUT=test-sonuclari node tests/android-kontrol.js; else OUT=test-sonuclari node tests/android-smoke.js; adb uninstall com.ugurbektas.hafif || true; adb install android/app/build/outputs/apk/release/app-release.apk; OUT=test-sonuclari node tests/android-izin.js; fi
+            if [ "${{ inputs.betik }}" = "cift" ]; then OUT=test-sonuclari node tests/android-cift.js; elif [ "${{ inputs.betik }}" = "kontrol" ]; then OUT=test-sonuclari node tests/android-kontrol.js; else OUT=test-sonuclari node tests/android-smoke.js; adb uninstall com.ugurbektas.hafif || true; adb install android/app/build/outputs/apk/release/app-release.apk; OUT=test-sonuclari node tests/android-izin.js; fi
       - name: Sonuçları test-sonuclari dalına kaydet
         if: always()
         run: |
