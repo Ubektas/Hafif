@@ -144,7 +144,7 @@ Yeni Özet ekranı: kilon, bugünün hedefleri ve sıradaki iğnen tek bakışta
   - kaldırma / edinme %34
   - abone
   
-  Android karşılaştırması 29 Kasım 09:35 öncesi ile sonrası arasında yapılmalı. Play'deki toplam yükleme o gün 398'di.
+  Android karşılaştırması 29 Kasım 09:35 öncesi ile sonrası arasında yapılmalı. (Düzeltme: önceki sürümde burada "toplam yükleme 398" yazıyordu; 398, Üretim sürümü sayfasındaki "Uygulama yüklemeleri" kutusu, büyük ihtimalle şu an yüklü cihaz sayısı. Toplam edinme için TPG kullanılmalı, 27 Kasım: 642.)
 - **Mağaza görselleri ve reklamlar:** Play ve App Store'daki ekran görüntüleri ile reklam görselleri eski Özet ekranını gösteriyor. Yeni Özet (kilo kartı + Bugün halkası) ana görsel için uygun. Bu klasördeki görseller kaynak olarak kullanılabilir; temiz mağaza görseli gerekirse uygulama oturumundan örnek veriyle üretilebilir.
 - **Black Friday:** Reklam metinlerinde 30 Kasım'dan sonra Black Friday ifadesi kalmamalı. iOS reklamlarında hiç kullanılmamalı.
 

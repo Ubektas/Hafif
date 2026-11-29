@@ -1,0 +1,56 @@
+--- artifact.html
++++ artifact.html
+@@ -2108,8 +2108,8 @@
+   inp.addEventListener("input",()=>{amt=Math.round(num(inp.value)||0);fit();root.querySelectorAll("[data-wv]").forEach(b=>b.setAttribute("aria-checked",+b.dataset.wv===amt))});
+   $("#fWa").addEventListener("submit",e=>{e.preventDefault();const a=Math.round(num(inp.value)||0);
+     if(a<10||a>3000){toast("Miktarı ml olarak yaz, ör. 250");return}
+-    const gd=GD(),r=ensureDay(gd);r.w+=a;r.log.push([Date.now(),"w",a]);if(WAMTS.some(([v])=>v===a))setWAmt(a);save();closeSheet();
+-    toast(kayitMsg(`${ml(a)} ml su eklendi`),["Geri al",()=>{const d=ensureDay(gd),i=d.log.map(x=>x[1]).lastIndexOf("w");if(i>=0){d.w=Math.max(0,d.w-d.log[i][2]);d.log.splice(i,1);save();render()}}])});
++    const gd=GD(),r=ensureDay(gd),ts=Date.now();r.w+=a;r.log.push([ts,"w",a]);if(WAMTS.some(([v])=>v===a))setWAmt(a);save();closeSheet();
++    toast(kayitMsg(`${ml(a)} ml su eklendi`),["Geri al",()=>geriAl(gd,ts)])});
+ }
+ /* + düğmesi: hızlı ekleme paneli */
+ /* + menüsü ikonları: Noto Emoji (tek renk) çizimleri, gezinme ikonlarıyla aynı tarz; uygulamaya gömülü, her telefonda aynı görünür */
+@@ -2434,7 +2434,7 @@
+   const root=$("#sheetRoot");
+   root.querySelector(".scrim").addEventListener("click",e=>{if(e.target.classList.contains("scrim"))closeSheet()});
+   root.querySelector("[data-x]").addEventListener("click",closeSheet);
+-  const done=(g,k)=>{closeSheet();addProtein(g,k);toast(kayitMsg(`+${g} g protein eklendi`),["Geri al",undoLast])};
++  const done=(g,k)=>{closeSheet();const geri=addProtein(g,k);if(geri)toast(kayitMsg(`+${g} g protein eklendi`),["Geri al",geri])};
+   root.querySelectorAll("[data-sfood]").forEach(b=>b.addEventListener("click",()=>{const f=FOODS.find(x=>x.k===b.dataset.sfood);
+     if(f.pick){openPick(f);return}done(f.g,f.k)}));
+   let pf=null;
+@@ -2688,18 +2688,19 @@
+ }
+ function addProtein(g,food){
+   if(!(g>0&&g<=300)){toast("Protein miktarını gram olarak yaz");return}
+-  const r=ensureDay(GD()), from=r.p, ts=Date.now(); r.p+=g; r.log.push([ts,"p",g,food||null]);
++  const gd=GD(), r=ensureDay(gd), from=r.p, ts=Date.now(); r.p+=g; r.log.push([ts,"p",g,food||null]);
+   holdUntil=Date.now()+1200; save();
+   if($("#pBlocks")){$("#pBlocks").innerHTML=pBlocksHtml(Math.floor(from/5)*5);
+   countUp($("#pVal"),from,r.p); $("#pLeft").textContent=r.p>=pGoal()?"Hedef tamam":ml(pGoal()-r.p)+" g kaldı"; $("#pPill").textContent=pPill(r.p,pGoal());
+   $("#pList").innerHTML=pListHtml(); bindPDel(); refreshCommon();}
+-  toast(kayitMsg(`${from<pGoal()&&r.p>=pGoal()?"Protein hedefi tamam · ":""}+${ml(g)} g protein`),["Geri al",undoLast]);
++  toast(kayitMsg(`${from<pGoal()&&r.p>=pGoal()?"Protein hedefi tamam · ":""}+${ml(g)} g protein`),["Geri al",()=>geriAl(gd,ts)]);
++  return ()=>geriAl(gd,ts);
+ }
+ function addWater(){
+-  const r=ensureDay(GD()), from=r.w, amt=wAmt, to=from+amt;
+-  r.w=to; r.log.push([Date.now(),"w",amt]); holdUntil=Date.now()+2200; save();
++  const gd=GD(), r=ensureDay(gd), from=r.w, amt=wAmt, to=from+amt, ts=Date.now();
++  r.w=to; r.log.push([ts,"w",amt]); holdUntil=Date.now()+2200; save();
+   const fin=()=>{refreshCommon();$("#wLog").innerHTML=wLogHtml()};
+-  toast(kayitMsg(`${from<wGoal()&&to>=wGoal()?"Su hedefi tamam · ":""}+${ml(amt)} ml su`),["Geri al",undoLast]);
++  toast(kayitMsg(`${from<wGoal()&&to>=wGoal()?"Su hedefi tamam · ":""}+${ml(amt)} ml su`),["Geri al",()=>geriAl(gd,ts)]);
+   countUp($("#wVal"),from,to,650+amt*2.2);
+   $("#wBar").style.width=Math.min(100,to/wGoal()*100)+"%";$("#wGoalTxt").textContent=wGoalTxt(to);
+   const btn=$("#wAdd");if(btn&&btn.animate)btn.animate([{transform:"scale(.96)"},{transform:"none"}],{duration:220});
+@@ -2707,6 +2708,8 @@
+ }
+ function bindPDel(){const m=$("#pMore");if(m)m.addEventListener("click",()=>{pAll=!pAll;$("#pList").innerHTML=pListHtml();bindPDel()});document.querySelectorAll("[data-pdel]").forEach(b=>b.addEventListener("click",()=>{const r=ensureDay(GD()),i=r.log.findIndex(x=>x[1]==="p"&&String(x[0])===b.dataset.pdel);if(i<0)return;
+   r.p=Math.max(0,r.p-r.log[i][2]);r.log.splice(i,1);save();render();toast("Silindi")}))}
++/* toast'taki "Geri al": eklendiği gün ve zaman damgasıyla tam o kaydı siler (o arada gün değişse ya da başka kayıt eklense de) */
++function geriAl(d,ts){const r=ensureDay(d),i=r.log.findIndex(x=>x[0]===ts);if(i<0)return;const x=r.log[i];if(x[1]==="p")r.p=Math.max(0,r.p-x[2]);else if(x[1]==="w")r.w=Math.max(0,r.w-x[2]);r.log.splice(i,1);save();render();toast("Geri alındı")}
+ function undoLast(){
+   const r=ensureDay(GD()); const last=r.log.pop(); if(!last)return;
+   if(last[1]==="p")r.p=Math.max(0,r.p-last[2]); else r.w=Math.max(0,r.w-last[2]);
