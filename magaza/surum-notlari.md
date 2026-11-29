@@ -6,7 +6,10 @@ Play en fazla 500 karakter kabul eder. Aşağıdaki bloğu olduğu gibi yapışt
 
 ```
 <tr-TR>
-Gece yarısından sonra açılışta Özet yeni günü gösteriyor. Geri al düzeltmesi. İlk gün hatırlatması akşam kurulumlarda da geliyor.
+Küçük ama önemli düzeltmeler:
+• Uygulamayı ertesi gün açtığında Özet artık hemen yeni günü gösteriyor; dünün değerleri "bugün" gibi görünmüyor.
+• Bir kaydı ekledikten sonra "Geri al"a basınca artık tam o kayıt siliniyor; başka bir güne geçmiş olsan bile.
+• Hafif'i akşam kurduysan, ilk gün su hatırlatması da o akşam geliyor.
 </tr-TR>
 ```
 
