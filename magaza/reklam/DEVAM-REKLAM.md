@@ -55,6 +55,7 @@ Bu dosya yeni oturumun başlangıç noktası. Ayrıntılı geçmiş: `google-ads
 - Etki ölçümü (1–2 hafta): Play Console "Google Play keşfetme" (önce ~2/gün), App Store Connect Sources "App Store Search" (önce 3–10/gün), Apple Ads TTR (önce %2,8).
 - Apple öne çıkarma adaylığı gönderildi (yayın tarihi 1 Ocak 2027, Türkiye). Fikir: Ocak için "30 günlük protein ve su" In-App Event.
 - YouTube/Play tanıtım videosu kapağı değişti (`magaza/video/hafif-youtube-kapak-1280x720.png`).
+- **30 Kas: Play Ödeme profili "Vergi bilgilerinizi güncelleyin"** (ilk gerçek satıştan sonra): Türkiye vergi bilgileri (Vergi durumu Bireysel, KDV No isteğe bağlı) + İrlanda vergi bilgileri (stopaj). Doldurulmazsa ödeme sonraki döngüye geçmez. Öneri: mali müşavire GVK 20/B (mobil uygulama geliştiriciliği istisnası, ayrı banka hesabı, %15 stopaj) sorulsun.
 - Play "Satıcı statünüzü beyan edin" (DSA) uyarısı duruyor → **Tacirim**, apphafif@gmail.com; yapılmadıysa yapılmalı.
 - App Store Small Business Program başvurusu yapıldı (22 Kas); onay bekleniyor (%30→%15).
 - App Store Connect "Age Ratings: Location Sharing and Dating" soruları: Hayır/Hayır (15 Oca 2027'ye kadar).
