@@ -10,7 +10,7 @@ Bu dosya yeni oturumun başlangıç noktası. Ayrıntılı geçmiş: `google-ads
 - Uygulamada analitik/SDK yok; "veri toplama yok" ilkesi. Sağlık reklam kuralları: Google onaylıyor ("iğne" başlıkları onaylı), Meta'da ilaç adı/önce-sonra yok.
 
 ## Android – Google Ads "Hafif - Yükleme - TR" (ana kanal)
-- Uygulama kampanyası, Türkiye/Türkçe, **günlük ₺300**, teklif **Yükleme hacmi + Hedef EBM (tCPI) ₺10** (19 Kas'tan beri). "Uygun (Sınırlı)": kişiselleştirilmiş reklamlarda sağlık kısıtı (kalıcı, normal).
+- Uygulama kampanyası, Türkiye/Türkçe, **günlük ₺400 (1 Ara'dan; önce ₺300)**, teklif **Yükleme hacmi + Hedef EBM (tCPI) ₺10** (19 Kas'tan beri). "Uygun (Sınırlı)": kişiselleştirilmiş reklamlarda sağlık kısıtı (kalıcı, normal).
 - Kesin günler:
 
 | Gün | Harcama | Yükleme | Yükleme başı |
@@ -41,6 +41,7 @@ Toplam 17–30 Kas: ₺4.336,28 / 776 yükleme / ₺5,59. 8.000 TL promosyonuna 
 - Play Console 26 Kas sabahı TPG: edinme 23 Kas **57**; kullanıcı kaybı (kaldırma) 24 Kas **31** (22 Kas ~39 tepe, 23 Kas ~18); toplam yükleme 23 Kas **346**; etkin cihaz 21 Kas **152**; aylık etkin kullanıcı 18 Kas 50 (gecikmeli). Günlük kayıp edinmenin ~%40–50'si → net ~+30/gün.
 - Play Console: 22 Kas'a kadar **314 cihaz edinme**; 20 Kas'ta 58 edinme (43 ücretli/doğrudan, 13 ilişkilendirilmemiş, 2 Play keşfetme). İlk açılış/etkin cihaz metrikleri örneklem ve 1–2 hafta gecikmeli.
 - **Kullanıcının bütçe planı (30 Kas):** Google faturası 1 Ara'da (~₺300) ya da ₺5.000 eşiğinde kesiliyor. 1 Ara faturası artırılmayacak; maaş 5 Ara. 8.000 TL'ye ulaşana kadar harcama promosyon kredisiyle geri döneceği için Aralık'ta deneme yapılabilir. **Karar: 1 Ara'da Google iOS Uygulama kampanyası (yükleme) testi, ₺300/gün, 2–3 gün sonra değerlendir**; kurulumda Firebase/SDK şartı çıkarsa dur. Android ₺300'de kalıyor (₺360 artışı ertelendi). Tahmin: toplam ₺600/gün ile 8.000 TL ~6–7 Ara'da dolar; ₺5.000 eşik çekimi ~8–10 Ara (maaştan sonra).
+- **1 Ara: Android günlük bütçe ₺300 → ₺400** (tCPI ₺10 aynı). Koruma: 3 gün üst üste yükleme başı >₺7 ise ₺300'e dön. Play yıllık fiyatı 499,99'a geri alma talimatı verildi (teyit bekleniyor).
 - **1 Ara 00:17: Google iOS Uygulama kampanyası denemesi DURDURULDU (kurulmadı).** Kurulumda "Bu uygulamayla ilişkili indirme dönüşümü işlemi yok"; Uygulamadaki dönüşümler → Ayarla seçenekleri yalnızca Google Analytics (Firebase, pasif), Google Play (yalnız Android), Üçüncü taraf uygulama analizi (MMP SDK). **iOS için SDK'sız yükleme ölçümü yok** → test yapılmadı; iPhone kanalı Apple Ads. Kullanıcıya önerilen: iOS için ayrılan ₺300'ün bir kısmı Android'e (₺300 → ₺400).
 - **⚠️ Reklamveren doğrulaması (30 Kas bildirimi): 26 Ara 2026'ya kadar tamamlanmalı**, yoksa reklamlar duraklatılabilir/sınırlanabilir. Google Ads → Faturalandırma/Ayarlar → Reklamveren doğrulaması (kimlik belgesi; birkaç gün sürebilir).
 - 30 Kas öneri: "Bütçe sınırlı, haftada +551 dönüşüm, +₺4,21, +₺6.960/hafta" (optimizasyon puanı %83,5). Uygulanmadı: abone verisi yokken bütçeyi 4 katına çıkarmak riskli; plan ₺360 → ₺430 → ₺500 kademeli.

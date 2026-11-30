@@ -113,3 +113,5 @@ Sabah 06–11 harcamanın yarısını alıyor ama en pahalı dilim (08:00 ₺20,
 
 - Play Store: https://play.google.com/store/apps/details?id=com.ugurbektas.hafif
 - IARC Global Rating ID: `68cef814-1afb-8393-8060-3fc39bf5e943` (16 Kas 2026)
+
+- 1 Ara 2026: günlük bütçe ₺300 → ₺400 (iOS testi yapılamadığı için o pay Android'e). Koruma: 3 gün üst üste YBM >₺7 → ₺300.
