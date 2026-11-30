@@ -36,6 +36,8 @@ Bu dosya yeni oturumun başlangıç noktası. Ayrıntılı geçmiş: `google-ads
 - Play Console 26 Kas akşamı TPG: edinme 24 Kas **66**; kayıp 24 Kas 31; toplam yükleme 24 Kas 407; MAU 19 Kas 65; DAU 19 Kas 16; **mağaza girişi ziyaretçisi 23 Kas 330, dönüşüm %16,4** (28 gün ort. %22,7; 18–23 Kas ~%12–27, düşük taraf); kilitlenme ve gelir: veri yok. Öneri: Black Friday sonrası Play mağaza girişi denemesi (A/B: ekran görüntüleri / kısa açıklama).
 - Play Console 26 Kas sabahı TPG: edinme 23 Kas **57**; kullanıcı kaybı (kaldırma) 24 Kas **31** (22 Kas ~39 tepe, 23 Kas ~18); toplam yükleme 23 Kas **346**; etkin cihaz 21 Kas **152**; aylık etkin kullanıcı 18 Kas 50 (gecikmeli). Günlük kayıp edinmenin ~%40–50'si → net ~+30/gün.
 - Play Console: 22 Kas'a kadar **314 cihaz edinme**; 20 Kas'ta 58 edinme (43 ücretli/doğrudan, 13 ilişkilendirilmemiş, 2 Play keşfetme). İlk açılış/etkin cihaz metrikleri örneklem ve 1–2 hafta gecikmeli.
+- **⚠️ Reklamveren doğrulaması (30 Kas bildirimi): 26 Ara 2026'ya kadar tamamlanmalı**, yoksa reklamlar duraklatılabilir/sınırlanabilir. Google Ads → Faturalandırma/Ayarlar → Reklamveren doğrulaması (kimlik belgesi; birkaç gün sürebilir).
+- 30 Kas öneri: "Bütçe sınırlı, haftada +551 dönüşüm, +₺4,21, +₺6.960/hafta" (optimizasyon puanı %83,5). Uygulanmadı: abone verisi yokken bütçeyi 4 katına çıkarmak riskli; plan ₺360 → ₺430 → ₺500 kademeli.
 - Ödeme: otomatik, eşik ₺500 (Google yükseltti). Kart Mastercard ••7634 (internet/yurt dışı açık kalmalı).
 - **Promosyon:** 15 Ocak 2027'ye kadar 8.000 TL + KDV harcanırsa 8.000 TL kredi (₺300/gün ile Aralık ortası dolar; ₺135/gün altına inme).
 - Kural: tek yavaş sabaha göre ayar değiştirme. Akşam 21:00'de ≤35 yükleme ve >₺10 birkaç gün sürerse tCPI ₺11–12.
