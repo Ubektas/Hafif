@@ -27,6 +27,8 @@ Bu dosya yeni oturumun başlangıç noktası. Ayrıntılı geçmiş: `google-ads
 | 26 Kas Per | ₺339,47 | 70 | ₺4,85 |
 | 27 Kas Cum (Black Friday) | ₺334,45 (gün kapanışı) | **75** | **₺4,46** |
 | 28 Kas Cmt | ₺322,93 | **86** | **₺3,76** |
+| 29 Kas Paz | ? (kesin eksik; 17:18'de 50/₺3,67) | ? | ? |
+| 30 Kas Pzt (Cyber Monday) | ₺293,45 | 56 | ₺5,24 |
 
 - 17:00'ye kadar karşılaştırma (saatlik rapor): 17 Kas ₺188/14, 20 Kas ₺178/23, 21 Kas ₺170/24, 22 Kas ₺181/27, 23 Kas ₺170/23, **24 Kas ₺157/24**.
 - Saat dilimi (17–23 Kas): gece ₺8,7 · sabah 06–11 ₺9,6 (en pahalı; 07–08 ₺16–27) · öğleden sonra ₺7,2 · **akşam 17–23 ₺5,9, yüklemelerin %42'si**. tCPI ile harcama akşama kaydı.
