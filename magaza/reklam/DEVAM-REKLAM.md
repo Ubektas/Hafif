@@ -65,7 +65,7 @@ Bu dosya yeni oturumun başlangıç noktası. Ayrıntılı geçmiş: `google-ads
 - Reklam güvenli videolar: `magaza/video/hafif-reklam-2-1080x1920.mp4` (26 sn, yeni tasarım, kapak `hafif-reklam-2-kapak.png`), `hafif-reklam-1080x1920.mp4` (32 sn, 2.0 ekranları). Kaynak: `magaza/kaynak/video/sahne-reklam*.html`, `video.js --dikey --sahne=… --ad=…`.
 
 ## Abonelik (en kritik veri)
-- **30 Kas 11:38: Play'de ilk gerçek (Test olmayan) sipariş** GPA.3328-8581-3170-06825, Hafif Plus **aylık 99,99 ₺**, kullanıcının arkadaşı (canlı ödeme akışı testi). Siparişler'e 1 dakikadan kısa sürede yansıdı → **canlı Play ödeme akışı çalışıyor**. Gerçek abone sayılmaz. Karar: iade + abonelik iptali (Play Console → Siparişler) ya da arkadaşın kendisinin iptali.
+- **30 Kas 11:38: Play'de ilk gerçek (Test olmayan) sipariş** GPA.3328-8581-3170-06825, Hafif Plus **aylık 99,99 ₺**, kullanıcının arkadaşı (canlı ödeme akışı testi). Siparişler'e 1 dakikadan kısa sürede yansıdı → **canlı Play ödeme akışı çalışıyor**; ödemede sorun yok, Plus ve widget hemen açıldı; BF yıllık 299,99 ₺ canlıda görünüyor. Gerçek abone sayılmaz. Karar: iade + abonelik iptali (Play Console → Siparişler) ya da arkadaşın kendisinin iptali.
 - Yabancı ücretli abone **henüz 0** (19 Kas App Store satışı kullanıcının arkadaşı).
 - 7 gün ücretsiz Plus uygulama içinde (mağaza denemesi değil) → mağazalar denemeyi saymaz.
 - İlk reklam kullanıcılarının denemesi **24 Kas'tan** itibaren bitiyor. Takip: Play Console → Siparişler ("Test:" yazmayanlar), App Store Connect → Subscriptions/Paid Plans.
