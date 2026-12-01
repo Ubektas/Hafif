@@ -26,3 +26,4 @@ Karşılaştırma kuralı (29 Kas, kullanıcı isteği): her gün içi rakamı *
 | 30 Kas Pzt (Cyber Monday) | 20:43 | ~₺234,52 | 44 | ₺5,33 |
 | 1 Ara Sal (bütçe ₺400) | 17:53 | ₺252,60 | 51 | ₺4,95 |
 | 1 Ara Sal (bütçe ₺400) | 18:50 | ~₺298,52 | 68 | ₺4,39 |
+| 1 Ara Sal (bütçe ₺400) | 19:56 | ~₺326,80 | 76 | ₺4,30 |
