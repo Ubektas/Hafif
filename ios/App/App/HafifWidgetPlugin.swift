@@ -12,6 +12,7 @@ public class HafifWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "refresh", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "pending", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "bars", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "ortam", returnType: CAPPluginReturnPromise),
     ]
 
     @objc func refresh(_ call: CAPPluginCall) {
@@ -31,6 +32,15 @@ public class HafifWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         let L = a.array(forKey: HafifBekleyen.anahtar) as? [[String: Any]] ?? []
         a.removeObject(forKey: HafifBekleyen.anahtar)
         call.resolve(["items": L])
+    }
+
+    /// Anonim sayım için: Debug (test/simülatör) derlemesi mi? App Store / TestFlight derlemesinde false.
+    @objc func ortam(_ call: CAPPluginCall) {
+        #if DEBUG
+        call.resolve(["debug": true])
+        #else
+        call.resolve(["debug": false])
+        #endif
     }
 
     /// Android'de durum çubuğu rengi; iPhone'da gerek yok.

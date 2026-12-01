@@ -3,6 +3,7 @@ const { _android: android } = require('playwright');
 const fs = require('fs');
 const PKG = 'com.ugurbektas.hafif';
 const OUT = process.env.OUT || 'test-sonuclari';
+const SAYAC = process.env.SAYAC || 'http://127.0.0.1:8787', SAYAC_ANAHTAR = 'ci-okuma-anahtari-0123456789';
 fs.mkdirSync(OUT, { recursive: true });
 const report = { adimlar: [], hatalar: [], konsol: [] };
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -23,6 +24,10 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     page.on('pageerror', e => report.hatalar.push(e.message));
     page.on('response', r => { if (r.status() >= 400) report.konsol.push('HTTP ' + r.status() + ' ' + r.url()); });
     await page.waitForSelector('#view', { timeout: 30000 });
+    // Anonim sayım: uygulamanın isteği yerel test sunucusuna (GitHub Actions'ta wrangler dev) yönlendirilir; gerçek sunucuya gitmez
+    if (SAYAC) { await page.route('https://sayac.test/v1/o', async r => { try { const res = await fetch(SAYAC + '/v1/o', { method: 'POST', body: r.request().postData(), headers: { 'content-type': 'text/plain' } });
+        report.sayac_istek = (report.sayac_istek || 0) + 1; await r.fulfill({ status: res.status, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' }, body: await res.text() }); } catch (e) { await r.abort(); } });
+      await page.evaluate(() => localStorage.setItem('hf-sayac-url', 'https://sayac.test/v1/o')); }
     await wait(1500);
     return page;
   };
@@ -395,6 +400,20 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     await wait(3000); await shot('degerlendirme');
     const pid = (await device.shell(`pidof ${PKG}`)).toString().trim();
     step('Değerlendirme penceresi çağrısı uygulamayı çökertmedi', !!pid && !report.cokme, rv + ' · pid ' + (pid || 'YOK'));
+
+    // 2.0.19: anonim sayım uçtan uca: uygulama arka plana geçince bekleyen olaylar yerel sunucuya gider, rapor ucundan okunur
+    try {
+      await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+      await wait(3000);
+      await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true }); });
+      const rp = await (await fetch(SAYAC + '/v1/rapor?token=' + SAYAC_ANAHTAR)).json();
+      fs.writeFileSync(`${OUT}/sayac-rapor.json`, JSON.stringify(rp, null, 1));
+      const olay = new Set(rp.satirlar.map(x => x.olay)), say = o => rp.satirlar.filter(x => x.olay === o).reduce((a, x) => a + x.adet, 0);
+      const kuyruk = await page.evaluate(() => JSON.parse(localStorage.getItem('hf-say-q') || '[]').length);
+      step('Anonim sayım: olaylar yerel sunucuya ulaştı (p=test, 2.0.19)', rp.satirlar.length > 0 && rp.satirlar.every(x => x.p === 'test' && x.v === '2.0.19') && ['kurulum_basladi', 'kurulum_bitti', 'hatirlatici_adimi', 'acilis', 'kayit'].every(o => olay.has(o)),
+        JSON.stringify({ olaylar: [...olay], kayit: say('kayit'), istek: report.sayac_istek, kuyruk }));
+      step('Anonim sayım: sunucudaki satırlarda yalnızca izinli alanlar (sağlık değeri yok)', rp.satirlar.every(x => /^[a-z_]+=[A-Za-z0-9_]+(&[a-z_]+=[A-Za-z0-9_]+)*$|^$/.test(x.ek) && !/\d{2,}[.,]\d/.test(x.ek)), rp.satirlar.map(x => x.ek).join(' | ').slice(0, 300));
+    } catch (e) { step('Anonim sayım uçtan uca', false, e.message); }
 
     // 2.0.16: Özet ekran görüntüleri: uzun kullanıcı ve geçmiş gün seçili
     for (let i = 0; i < 3; i++) { const f = (await device.shell('dumpsys window | grep mCurrentFocus')).toString(); if (/hafif\/.*MainActivity/.test(f)) break; await device.shell('input keyevent 4'); await wait(1200); } // açık kalan sistem penceresini (fotoğraf seçici) kapat

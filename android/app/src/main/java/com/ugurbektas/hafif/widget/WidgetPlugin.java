@@ -20,6 +20,14 @@ import java.io.File;
 /** Uygulama veri dosyasını (files/widget.json) yazdıktan sonra widget'ları yeniler. */
 @CapacitorPlugin(name = "HafifWidget")
 public class WidgetPlugin extends Plugin {
+    /** Anonim sayım için: hata ayıklama (test) derlemesi mi? Mağaza derlemesinde false. Başka bilgi döndürmez. */
+    @PluginMethod
+    public void ortam(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("debug", (getContext().getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0);
+        call.resolve(r);
+    }
+
     @PluginMethod
     public void refresh(PluginCall call) {
         try {

@@ -37,6 +37,20 @@ jobs:
           xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ../../xcodebuild.log | grep -E "error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)" | tail -80
+      - name: Yerel sayım sunucusu (HTTPS, yalnızca test; gerçek Cloudflare'e veri gitmez)
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          mkdir -p /tmp/sayac && cd /tmp/sayac
+          openssl req -x509 -newkey rsa:2048 -nodes -days 3 -subj "/CN=Hafif Test CA" -keyout ca.key -out ca.pem -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign"
+          openssl req -newkey rsa:2048 -nodes -subj "/CN=localhost" -keyout sv.key -out sv.csr
+          printf "subjectAltName=DNS:localhost,IP:127.0.0.1\nextendedKeyUsage=serverAuth\nbasicConstraints=CA:FALSE" > ext.cnf
+          openssl x509 -req -in sv.csr -CA ca.pem -CAkey ca.key -CAcreateserial -days 3 -out sv.pem -extfile ext.cnf
+          cd "$GITHUB_WORKSPACE/sunucu/sayac"
+          npx --yes wrangler@4 d1 execute hafif-sayac --local --file=schema.sql
+          nohup npx --yes wrangler@4 dev --local --ip 127.0.0.1 --port 8787 --local-protocol https --https-key-path /tmp/sayac/sv.key --https-cert-path /tmp/sayac/sv.pem --var OKUMA_ANAHTARI:ci-okuma-anahtari-0123456789 > /tmp/sayac/wrangler.log 2>&1 &
+          for i in $(seq 1 90); do c=$(curl -sk -o /dev/null -w '%{http_code}' -X POST https://localhost:8787/v1/o -d '{"o":[]}' || true); [ "$c" = "200" ] && break; sleep 2; done
+          echo "sunucu yanıtı: $c"; [ "$c" = "200" ] || { tail -40 /tmp/sayac/wrangler.log; exit 1; }
       - name: Simülatörde aç, ekran görüntüleri al
         run: |
           mkdir -p ios-sonuclari
@@ -44,6 +58,7 @@ jobs:
           [ -z "$LINE" ] && LINE=$(xcrun simctl list devices available | grep -E "iPhone 1[5-7]( Pro)?( Max)? \(" | head -1)
           DEV=$(echo "$LINE" | grep -oE '[0-9A-F-]{36}'); echo "$LINE" > ios-sonuclari/cihaz.txt; echo "Cihaz: $LINE"
           xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl keychain "$DEV" add-root-cert /tmp/sayac/ca.pem   # yerel test sunucusunun sertifikasına yalnızca bu simülatörde güven
           xcrun simctl status_bar "$DEV" override --time "09:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
           xcrun simctl install "$DEV" ios/App/build/Build/Products/Debug-iphonesimulator/App.app
           xcrun simctl launch "$DEV" com.ugurbektas.hafif
@@ -60,6 +75,20 @@ jobs:
           done
           xcrun simctl spawn "$DEV" log show --last 4m --predicate 'process == "App"' --style compact 2>/dev/null | tail -200 > ios-sonuclari/log.txt || true
           echo "DEV=$DEV" >> "$GITHUB_ENV"
+      - name: Anonim sayım uçtan uca (uygulama → yerel sunucu → rapor)
+        run: |
+          sleep 3
+          curl -sk "https://localhost:8787/v1/rapor?token=ci-okuma-anahtari-0123456789" > ios-sonuclari/sayac-rapor.json || true
+          curl -sk "https://localhost:8787/v1/rapor?token=ci-okuma-anahtari-0123456789&bicim=csv" > ios-sonuclari/sayac-rapor.csv || true
+          cat ios-sonuclari/sayac-rapor.csv | head -40
+          python3 - <<'PY'
+          import json,sys
+          d=json.load(open('ios-sonuclari/sayac-rapor.json'))['satirlar']
+          olaylar={r['olay'] for r in d}
+          print('satır:',len(d),'olaylar:',sorted(olaylar))
+          ok=len(d)>0 and all(r['p']=='test' and r['v']=='2.0.19' for r in d) and 'acilis' in olaylar
+          if not ok: print('::error::iPhone simülatöründen sunucuya beklenen olaylar ulaşmadı'); sys.exit(1)
+          PY
       - name: Widget boyut kontrolü (her widget, bütün iPhone boylarında)
         run: |
           xcrun simctl terminate "$DEV" com.ugurbektas.hafif || true
