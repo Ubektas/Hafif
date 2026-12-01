@@ -1,7 +1,7 @@
 /* Yalnızca iOS simülatör testinde sayfaya eklenir (GitHub Actions): ilk açılışta örnek verilerle dolu bir hesap hazırlar.
    Uygulamanın kendisinde yoktur; mağaza görüntüleri ve ekran testleri içindir. Sayılar örnektir. */
 (function () {
-  try { localStorage.setItem('hf-sayac-url', 'https://localhost:8787/v1/o'); } catch (e) {} /* anonim sayım: yalnızca bu test derlemesinde yerel sunucu */
+  try { localStorage.setItem('hf-sayac-url', 'https://127.0.0.1:8787/v1/o'); } catch (e) {} /* anonim sayım: yalnızca bu test derlemesinde yerel sunucu */
   try {
     if (localStorage.getItem('doz-defteri')) return;
     var ago = function (n) { var d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };

@@ -49,7 +49,8 @@ jobs:
           cd "$GITHUB_WORKSPACE/sunucu/sayac"
           npx --yes wrangler@4 d1 execute hafif-sayac --local --file=schema.sql
           nohup npx --yes wrangler@4 dev --local --ip 127.0.0.1 --port 8787 --local-protocol https --https-key-path /tmp/sayac/sv.key --https-cert-path /tmp/sayac/sv.pem --var OKUMA_ANAHTARI:ci-okuma-anahtari-0123456789 > /tmp/sayac/wrangler.log 2>&1 &
-          for i in $(seq 1 90); do c=$(curl -sk -o /dev/null -w '%{http_code}' -X POST https://localhost:8787/v1/o -d '{"o":[]}' || true); [ "$c" = "200" ] && break; sleep 2; done
+          for i in $(seq 1 90); do c=$(curl -sk -o /dev/null -w '%{http_code}' -X POST https://127.0.0.1:8787/v1/o -d '{"o":[]}' || true); [ "$c" = "200" ] && break; sleep 2; done
+          curl -s --cacert /tmp/sayac/ca.pem -o /dev/null -w 'CA ile doğrulanmış bağlantı: %{http_code}\n' -X POST https://127.0.0.1:8787/v1/o -d '{"o":[]}'
           echo "sunucu yanıtı: $c"; [ "$c" = "200" ] || { tail -40 /tmp/sayac/wrangler.log; exit 1; }
       - name: Simülatörde aç, ekran görüntüleri al
         run: |
@@ -78,8 +79,10 @@ jobs:
       - name: Anonim sayım uçtan uca (uygulama → yerel sunucu → rapor)
         run: |
           sleep 3
-          curl -sk "https://localhost:8787/v1/rapor?token=ci-okuma-anahtari-0123456789" > ios-sonuclari/sayac-rapor.json || true
-          curl -sk "https://localhost:8787/v1/rapor?token=ci-okuma-anahtari-0123456789&bicim=csv" > ios-sonuclari/sayac-rapor.csv || true
+          curl -sk "https://127.0.0.1:8787/v1/rapor?token=ci-okuma-anahtari-0123456789" > ios-sonuclari/sayac-rapor.json || true
+          curl -sk "https://127.0.0.1:8787/v1/rapor?token=ci-okuma-anahtari-0123456789&bicim=csv" > ios-sonuclari/sayac-rapor.csv || true
+          cp /tmp/sayac/wrangler.log ios-sonuclari/sayac-sunucu.log || true
+          grep -E "POST|OPTIONS" ios-sonuclari/sayac-sunucu.log | tail -20 || true
           cat ios-sonuclari/sayac-rapor.csv | head -40
           python3 - <<'PY'
           import json,sys

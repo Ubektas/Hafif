@@ -78,6 +78,10 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     }
     await page.waitForSelector('[data-ob="finish"]', { timeout: 15000 }).catch(() => {});
     await tap(page, '[data-ob="finish"]'); await wait(1200);
+    // 2.0.19: kurulum olayları, uygulama öne gelince (keepalive'sız gönderim) yerel sunucuya ulaşmalı
+    try { await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }); await wait(3000);
+      const rk = await (await fetch(SAYAC + '/v1/rapor?token=' + SAYAC_ANAHTAR)).json(), ok2 = o => rk.satirlar.some(x => x.olay === o);
+      step('Anonim sayım: kurulum olayları sunucuda (kurulum_basladi, hatirlatici_adimi, kurulum_bitti)', ok2('kurulum_basladi') && ok2('hatirlatici_adimi') && ok2('kurulum_bitti'), JSON.stringify(rk.satirlar.map(x => x.olay + (x.ek ? ':' + x.ek : '')))); } catch (e) { step('Anonim sayım: kurulum olayları sunucuda', false, e.message); }
     step('İlk kurulum tamamlandı', await page.evaluate(() => !document.querySelector('#onb') && JSON.parse(localStorage.getItem('doz-defteri') || '{}').profile?.onboarded === true));
     await wait(2500); await shot('ozet-bos');
     // Adım sayar: kart görünüyor mu, Health Connect var mı, izin penceresi açılıyor mu?
