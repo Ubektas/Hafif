@@ -79,6 +79,7 @@ Toplam 17–30 Kas: ₺4.336,28 / 776 yükleme / ₺5,59. 8.000 TL promosyonuna 
 ## Abonelik (en kritik veri)
 - **30 Kas 11:38: Play'de ilk gerçek (Test olmayan) sipariş** GPA.3328-8581-3170-06825, Hafif Plus **aylık 99,99 ₺**, kullanıcının arkadaşı (canlı ödeme akışı testi). Siparişler'e 1 dakikadan kısa sürede yansıdı → **canlı Play ödeme akışı çalışıyor**; ödemede sorun yok, Plus ve widget hemen açıldı; BF yıllık 299,99 ₺ canlıda görünüyor. Gerçek abone sayılmaz. Karar: iade + abonelik iptali (Play Console → Siparişler) ya da arkadaşın kendisinin iptali.
 - **1 Ara 09:24: ikinci arkadaş siparişi** GPA.3323-0757-3018-33734, aylık 99,99 ₺ — gerçek abone değil. Play'de arkadaş siparişleri: 30 Kas 11:38 ve 1 Ara 09:24 (ikisi aylık). Siparişler Play Console'dan silinemez; gelir raporlarında görünür → abone sayarken bu iki sipariş hariç.
+- **30 Kas iOS: arkadaş satın alması** (In-App 1, Sales $1,97, Proceeds $1,09 → Apple payı ~%30 görünüyor; Small Business Program (%15) henüz onaylanmamış olabilir, kontrol et). Units 5, Updates 46 (2.0.18 dağıtımı). **iOS canlı satın alma akışı çalışıyor.** Arkadaş siparişleri toplam: Play 30 Kas + 1 Ara, iOS 19 Kas + 30 Kas → hepsi hariç.
 - Yabancı ücretli abone **henüz 0** (19 Kas App Store satışı kullanıcının arkadaşı).
 - 7 gün ücretsiz Plus uygulama içinde (mağaza denemesi değil) → mağazalar denemeyi saymaz.
 - İlk reklam kullanıcılarının denemesi **24 Kas'tan** itibaren bitiyor. Takip: Play Console → Siparişler ("Test:" yazmayanlar), App Store Connect → Subscriptions/Paid Plans.
