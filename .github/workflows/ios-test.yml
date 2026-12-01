@@ -42,15 +42,35 @@ jobs:
           WRANGLER_SEND_METRICS: 'false'
         run: |
           mkdir -p /tmp/sayac && cd /tmp/sayac
-          openssl req -x509 -newkey rsa:2048 -nodes -days 3 -subj "/CN=Hafif Test CA" -keyout ca.key -out ca.pem -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign"
-          openssl req -newkey rsa:2048 -nodes -subj "/CN=localhost" -keyout sv.key -out sv.csr
-          printf "subjectAltName=DNS:localhost,IP:127.0.0.1\nextendedKeyUsage=serverAuth\nbasicConstraints=CA:FALSE" > ext.cnf
-          openssl x509 -req -in sv.csr -CA ca.pem -CAkey ca.key -CAcreateserial -days 3 -out sv.pem -extfile ext.cnf
+          OSSL="$(brew --prefix openssl@3 2>/dev/null)/bin/openssl"; [ -x "$OSSL" ] || OSSL=openssl; "$OSSL" version
+          cat > ssl.cnf <<'CNF'
+          [ req ]
+          distinguished_name = dn
+          prompt = no
+          [ dn ]
+          CN = Hafif Test
+          [ ca ]
+          basicConstraints = critical,CA:TRUE
+          keyUsage = critical,keyCertSign,cRLSign
+          subjectKeyIdentifier = hash
+          [ sv ]
+          basicConstraints = critical,CA:FALSE
+          keyUsage = critical,digitalSignature,keyEncipherment
+          extendedKeyUsage = serverAuth
+          subjectAltName = DNS:localhost,IP:127.0.0.1
+          authorityKeyIdentifier = keyid
+          CNF
+          sed -i '' 's/^          //' ssl.cnf
+          "$OSSL" req -x509 -new -nodes -sha256 -days 3 -newkey rsa:2048 -keyout ca.key -out ca.pem -config ssl.cnf -extensions ca -subj "/CN=Hafif Test CA"
+          "$OSSL" req -new -nodes -sha256 -newkey rsa:2048 -keyout sv.key -out sv.csr -config ssl.cnf -subj "/CN=localhost"
+          "$OSSL" x509 -req -sha256 -days 3 -in sv.csr -CA ca.pem -CAkey ca.key -CAcreateserial -out sv.pem -extfile ssl.cnf -extensions sv
+          "$OSSL" verify -CAfile ca.pem -purpose sslserver sv.pem
           cd "$GITHUB_WORKSPACE/sunucu/sayac"
           npx --yes wrangler@4 d1 execute hafif-sayac --local --file=schema.sql
           nohup npx --yes wrangler@4 dev --local --ip 127.0.0.1 --port 8787 --local-protocol https --https-key-path /tmp/sayac/sv.key --https-cert-path /tmp/sayac/sv.pem --var OKUMA_ANAHTARI:ci-okuma-anahtari-0123456789 > /tmp/sayac/wrangler.log 2>&1 &
           for i in $(seq 1 90); do c=$(curl -sk -o /dev/null -w '%{http_code}' -X POST https://127.0.0.1:8787/v1/o -d '{"o":[]}' || true); [ "$c" = "200" ] && break; sleep 2; done
-          curl -s --cacert /tmp/sayac/ca.pem -o /dev/null -w 'CA ile doğrulanmış bağlantı: %{http_code}\n' -X POST https://127.0.0.1:8787/v1/o -d '{"o":[]}'
+          v=$(curl -s --cacert /tmp/sayac/ca.pem -o /dev/null -w '%{http_code}' -X POST https://127.0.0.1:8787/v1/o -d '{"o":[]}' || true); echo "CA ile doğrulanmış bağlantı: $v"
+          if [ "$v" != "200" ]; then echo | openssl s_client -connect 127.0.0.1:8787 2>/dev/null | openssl x509 -noout -subject -issuer -ext subjectAltName,basicConstraints,extendedKeyUsage; tail -30 /tmp/sayac/wrangler.log; exit 1; fi
           echo "sunucu yanıtı: $c"; [ "$c" = "200" ] || { tail -40 /tmp/sayac/wrangler.log; exit 1; }
       - name: Simülatörde aç, ekran görüntüleri al
         run: |
