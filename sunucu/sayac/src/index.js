@@ -60,7 +60,7 @@ const APP_ID = '6830226671', PAKET = 'com.ugurbektas.hafif', INDIR = 'https://ub
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|facebot|preview|whatsapp|telegram|slack|discord|skype|embedly|quora|pinterest|vkshare|w3c_validator|headless|curl|wget|python|java\/|go-http|okhttp\/[0-9.]+$/i;
 export function cihazTuru(ua) { return /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : 'diger'; }
 export function hedefAdres(kaynak, cihaz, pt) {
-  if (cihaz === 'ios') return `https://apps.apple.com/app/id${APP_ID}?${pt ? 'pt=' + encodeURIComponent(pt) + '&' : ''}ct=${kaynak}&mt=8`;
+  if (cihaz === 'ios') return `https://apps.apple.com/app/apple-store/id${APP_ID}?${pt ? 'pt=' + encodeURIComponent(pt) + '&' : ''}ct=${kaynak}&mt=8`;
   if (cihaz === 'android') return `https://play.google.com/store/apps/details?id=${PAKET}&referrer=${encodeURIComponent('utm_source=' + kaynak + '&utm_medium=link')}`;
   return INDIR;
 }

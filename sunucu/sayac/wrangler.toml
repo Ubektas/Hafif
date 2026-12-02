@@ -19,7 +19,7 @@ database_id = "00000000-0000-0000-0000-000000000000"
 # Apple kampanya bağlantısı için "provider token" (App Store Connect → Analytics → Campaigns; gizli değildir).
 # Boşsa iPhone yönlendirmesi pt'siz çalışır (App Store'a gider ama Campaigns raporunda kaynak görünmez).
 [vars]
-APPLE_PT = ""
+APPLE_PT = "129732609"
 
 # 13 aydan eski sayaçlar her gün 03:17 UTC'de silinir.
 [triggers]
