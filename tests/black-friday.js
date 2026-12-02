@@ -17,7 +17,7 @@ const ok = (ad, kosul, detay) => { kosul ? gecen++ : kalan++; console.log(kosul 
 // Örnek hesap: kurulum bitmiş, 7 günlük ücretsiz dönemi bitmiş (since 30 gün önce)
 const hesap = gun => {
   const d = n => { const x = new Date(gun); x.setDate(x.getDate() - n); return x.toISOString().slice(0, 10); };
-  return { profile: { startWeight: 96, goalWeight: 82, heightCm: 176, intervalDays: 7, onboarded: true, disclaimer: d(30), since: d(30), proteinGoal: 110, waterGoal: 2500, stepGoal: 7500, theme: 'sys', noCelebrate: true, trialEndSeen: d(20), remHide: 1 },
+  return { profile: { sayimNotu: 1, startWeight: 96, goalWeight: 82, heightCm: 176, intervalDays: 7, onboarded: true, disclaimer: d(30), since: d(30), proteinGoal: 110, waterGoal: 2500, stepGoal: 7500, theme: 'sys', noCelebrate: true, trialEndSeen: d(20), remHide: 1 },
     weights: [{ id: 'w1', date: d(20), kg: 95, t: 1 }, { id: 'w2', date: d(1), kg: 91, t: 2 }], shots: [], daily: {}, steps: {} };
 };
 

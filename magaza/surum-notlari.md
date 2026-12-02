@@ -2,6 +2,22 @@
 
 Play en fazla 500 karakter kabul eder. Aşağıdaki bloğu olduğu gibi yapıştır.
 
+## 2.0.19
+
+```
+<tr-TR>
+• Ayarlar'a "Bizi Instagram'da takip et" eklendi.
+• Uygulamayı geliştirmek için hangi özelliklerin kullanıldığını anonim olarak sayıyoruz. Sağlık verin ve kimliğin gönderilmez; Ayarlar → Gizlilik'ten kapatabilirsin.
+• Hatırlatma bildirimleri günde en fazla 2 (iğne, su, protein ve takviye hatırlatıcıların bu sınırın dışında).
+</tr-TR>
+```
+
+App Store (iPhone) için "Bu sürümdeki yenilikler" (App Store'da 2.0.18 yayına girdiyse yalnızca son üç madde):
+Yeni Özet ekranı: kilon, bugünün hedefleri ve sıradaki iğnen tek bakışta. Gün seçiciyle geçmiş bir güne su, protein ve takviye ekleyebilirsin. İlk hafta görev kartı, yeni başlangıç rozetleri, grafiklerde Son 8 / 3 ay / Tümü seçimi, daha kısa kurulum ve hatırlatıcılar.
+• Ayarlar'a "Bizi Instagram'da takip et" eklendi.
+• Hangi özelliklerin kullanıldığını anonim olarak sayıyoruz; sağlık verin ve kimliğin gönderilmez, Ayarlar → Gizlilik'ten kapatabilirsin.
+• Hatırlatma bildirimleri günde en fazla 2 (iğne, su, protein ve takviye hatırlatıcıları hariç).
+
 ## 2.0.18
 
 ```

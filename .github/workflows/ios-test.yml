@@ -37,6 +37,41 @@ jobs:
           xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ../../xcodebuild.log | grep -E "error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)" | tail -80
+      - name: Yerel sayım sunucusu (HTTPS, yalnızca test; gerçek Cloudflare'e veri gitmez)
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          mkdir -p /tmp/sayac && cd /tmp/sayac
+          OSSL="$(brew --prefix openssl@3 2>/dev/null)/bin/openssl"; [ -x "$OSSL" ] || OSSL=openssl; "$OSSL" version
+          cat > ssl.cnf <<'CNF'
+          [ req ]
+          distinguished_name = dn
+          prompt = no
+          [ dn ]
+          CN = Hafif Test
+          [ ca ]
+          basicConstraints = critical,CA:TRUE
+          keyUsage = critical,keyCertSign,cRLSign
+          subjectKeyIdentifier = hash
+          [ sv ]
+          basicConstraints = critical,CA:FALSE
+          keyUsage = critical,digitalSignature,keyEncipherment
+          extendedKeyUsage = serverAuth
+          subjectAltName = DNS:localhost,IP:127.0.0.1
+          authorityKeyIdentifier = keyid
+          CNF
+          sed -i '' 's/^          //' ssl.cnf
+          "$OSSL" req -x509 -new -nodes -sha256 -days 3 -newkey rsa:2048 -keyout ca.key -out ca.pem -config ssl.cnf -extensions ca -subj "/CN=Hafif Test CA"
+          "$OSSL" req -new -nodes -sha256 -newkey rsa:2048 -keyout sv.key -out sv.csr -config ssl.cnf -subj "/CN=localhost"
+          "$OSSL" x509 -req -sha256 -days 3 -in sv.csr -CA ca.pem -CAkey ca.key -CAcreateserial -out sv.pem -extfile ssl.cnf -extensions sv
+          "$OSSL" verify -CAfile ca.pem -purpose sslserver sv.pem
+          cd "$GITHUB_WORKSPACE/sunucu/sayac"
+          npx --yes wrangler@4 d1 execute hafif-sayac --local --file=schema.sql
+          nohup npx --yes wrangler@4 dev --local --ip 127.0.0.1 --port 8787 --local-protocol https --https-key-path /tmp/sayac/sv.key --https-cert-path /tmp/sayac/sv.pem --var OKUMA_ANAHTARI:ci-okuma-anahtari-0123456789 > /tmp/sayac/wrangler.log 2>&1 &
+          for i in $(seq 1 90); do c=$(curl -sk -o /dev/null -w '%{http_code}' -X POST https://127.0.0.1:8787/v1/o -d '{"o":[]}' || true); [ "$c" = "200" ] && break; sleep 2; done
+          v=$(curl -s --cacert /tmp/sayac/ca.pem -o /dev/null -w '%{http_code}' -X POST https://127.0.0.1:8787/v1/o -d '{"o":[]}' || true); echo "CA ile doğrulanmış bağlantı: $v"
+          if [ "$v" != "200" ]; then echo | openssl s_client -connect 127.0.0.1:8787 2>/dev/null | openssl x509 -noout -subject -issuer -ext subjectAltName,basicConstraints,extendedKeyUsage; tail -30 /tmp/sayac/wrangler.log; exit 1; fi
+          echo "sunucu yanıtı: $c"; [ "$c" = "200" ] || { tail -40 /tmp/sayac/wrangler.log; exit 1; }
       - name: Simülatörde aç, ekran görüntüleri al
         run: |
           mkdir -p ios-sonuclari
@@ -44,6 +79,7 @@ jobs:
           [ -z "$LINE" ] && LINE=$(xcrun simctl list devices available | grep -E "iPhone 1[5-7]( Pro)?( Max)? \(" | head -1)
           DEV=$(echo "$LINE" | grep -oE '[0-9A-F-]{36}'); echo "$LINE" > ios-sonuclari/cihaz.txt; echo "Cihaz: $LINE"
           xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl keychain "$DEV" add-root-cert /tmp/sayac/ca.pem   # yerel test sunucusunun sertifikasına yalnızca bu simülatörde güven
           xcrun simctl status_bar "$DEV" override --time "09:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
           xcrun simctl install "$DEV" ios/App/build/Build/Products/Debug-iphonesimulator/App.app
           xcrun simctl launch "$DEV" com.ugurbektas.hafif
@@ -60,6 +96,22 @@ jobs:
           done
           xcrun simctl spawn "$DEV" log show --last 4m --predicate 'process == "App"' --style compact 2>/dev/null | tail -200 > ios-sonuclari/log.txt || true
           echo "DEV=$DEV" >> "$GITHUB_ENV"
+      - name: Anonim sayım uçtan uca (uygulama → yerel sunucu → rapor)
+        run: |
+          sleep 3
+          curl -sk "https://127.0.0.1:8787/v1/rapor?token=ci-okuma-anahtari-0123456789" > ios-sonuclari/sayac-rapor.json || true
+          curl -sk "https://127.0.0.1:8787/v1/rapor?token=ci-okuma-anahtari-0123456789&bicim=csv" > ios-sonuclari/sayac-rapor.csv || true
+          cp /tmp/sayac/wrangler.log ios-sonuclari/sayac-sunucu.log || true
+          grep -E "POST|OPTIONS" ios-sonuclari/sayac-sunucu.log | tail -20 || true
+          cat ios-sonuclari/sayac-rapor.csv | head -40
+          python3 - <<'PY'
+          import json,sys
+          d=json.load(open('ios-sonuclari/sayac-rapor.json'))['satirlar']
+          olaylar={r['olay'] for r in d}
+          print('satır:',len(d),'olaylar:',sorted(olaylar))
+          ok=len(d)>0 and all(r['p']=='test' and r['v']=='2.0.19' for r in d) and 'acilis' in olaylar
+          if not ok: print('::error::iPhone simülatöründen sunucuya beklenen olaylar ulaşmadı'); sys.exit(1)
+          PY
       - name: Widget boyut kontrolü (her widget, bütün iPhone boylarında)
         run: |
           xcrun simctl terminate "$DEV" com.ugurbektas.hafif || true

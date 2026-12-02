@@ -42,6 +42,15 @@ jobs:
         working-directory: android
         env:
           HAFIF_TEST_RELEASE: '1'
+      - name: Yerel sayım sunucusu (yalnızca test; gerçek Cloudflare'e veri gitmez)
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          cd sunucu/sayac
+          npx --yes wrangler@4 d1 execute hafif-sayac --local --file=schema.sql
+          nohup npx --yes wrangler@4 dev --local --ip 127.0.0.1 --port 8787 --var OKUMA_ANAHTARI:ci-okuma-anahtari-0123456789 > /tmp/wrangler.log 2>&1 &
+          for i in $(seq 1 90); do c=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8787/v1/o -d '{"o":[]}' || true); [ "$c" = "200" ] && break; sleep 2; done
+          echo "sunucu yanıtı: $c"; [ "$c" = "200" ] || { tail -40 /tmp/wrangler.log; exit 1; }
       - name: KVM'yi aç
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

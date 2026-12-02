@@ -1,0 +1,1 @@
+{ "name": "hafif-sayac", "private": true, "type": "module", "scripts": { "test": "node --test test/" } }

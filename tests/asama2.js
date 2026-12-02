@@ -27,7 +27,7 @@ function sahte({ ios, health, pinOk, wcount, abone, izin }) {
 }
 function uzun(o = {}) {
   const since = gun(T, -73), kg = [95.9, 94.6, 93.4, 92.4, 91.2, 90.6, 89.4, 88.6, 87.5, 86.9, 85.6, 84.8, 84.1, 83, 82.2, 81.5, 80.9, 80.1, 79.4, 78.9];
-  const S = { profile: Object.assign({ onboarded: true, since, disclaimer: since, startWeight: 95.9, goalWeight: 76, heightCm: 176, proteinGoal: 200, waterGoal: 2600, stepGoal: 10000, usesShots: true, noCelebrate: true, trialEndSeen: since, rem: { on: true }, ilkHafta: since, erkenMig: since, intervalDays: 7, remHide: 1 }, o.profile || {}),
+  const S = { profile: Object.assign({ sayimNotu: 1, onboarded: true, since, disclaimer: since, startWeight: 95.9, goalWeight: 76, heightCm: 176, proteinGoal: 200, waterGoal: 2600, stepGoal: 10000, usesShots: true, noCelebrate: true, trialEndSeen: since, rem: { on: true }, ilkHafta: since, erkenMig: since, intervalDays: 7, remHide: 1 }, o.profile || {}),
     weights: kg.map((k, i) => ({ id: 'w' + i, date: gun(T, -73 + Math.round(i * 73 / 19)), kg: k, t: i })), shots: o.shots !== undefined ? o.shots : [...Array(11)].map((_, i) => ({ id: 's' + i, date: gun(T, -72 + i * 7), time: '09:00', dose: '5', site: 'Karın sol' })),
     daily: {}, steps: {}, hc: o.hc === false ? { on: false } : { on: true, last: 1 } };
   [100, 150, 180, 90, 120, 200, 60, 140].forEach((p, i) => { S.daily[gun(T, -i)] = { p, w: [1600, 2600, 2200, 1800, 2700, 1200, 2000, 2500][i], log: [] }; });
@@ -35,7 +35,7 @@ function uzun(o = {}) {
   if (o.supps !== false) { S.supps = [{ id: 'a', name: 'D vitamini', slot: 'sabah', days: [0, 1, 2, 3, 4, 5, 6], from: since }, { id: 'b', name: 'Omega', slot: 'aksam', days: [0, 1, 2, 3, 4, 5, 6], from: since }]; S.suppLog = { [T]: { a: 1 } }; }
   return S;
 }
-const ilk = (o = {}) => ({ profile: Object.assign({ onboarded: true, since: T, disclaimer: T, startWeight: 95.9, goalWeight: 76, proteinGoal: 130, waterGoal: 2500, noCelebrate: true, usesShots: true, intervalDays: 7 }, o.profile || {}), weights: o.weights !== undefined ? o.weights : [{ id: 'w0', date: T, kg: 95.9, t: 1 }], shots: [], daily: {}, steps: {} });
+const ilk = (o = {}) => ({ profile: Object.assign({ sayimNotu: 1, onboarded: true, since: T, disclaimer: T, startWeight: 95.9, goalWeight: 76, proteinGoal: 130, waterGoal: 2500, noCelebrate: true, usesShots: true, intervalDays: 7 }, o.profile || {}), weights: o.weights !== undefined ? o.weights : [{ id: 'w0', date: T, kg: 95.9, t: 1 }], shots: [], daily: {}, steps: {} });
 
 async function ac(b, { S, zaman = T + 'T20:41:00', w = 390, koyu, ...o }) {
   const ctx = await b.newContext({ viewport: { width: w, height: 844 }, colorScheme: koyu ? 'dark' : 'light' }); const p = await ctx.newPage();

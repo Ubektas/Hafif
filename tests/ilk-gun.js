@@ -154,6 +154,16 @@ const saat = (p, id) => p.evaluate(i => { const n = window.__pend.get(i); return
   { const { p, ctx } = await ac(b, { zaman: gun(T0, 2) + 'T10:00:00', S: hesap(T0, { profile: { rem: { on: false } } }) });
     ok('hatırlatıcılar kapalı: 8000–8101 kurulmuyor', (await kur(p)).length === 0); await ctx.close(); }
 
+  // 4b) Dürtme bildirimleri günde en fazla 2 (2.0.19): 6. gün (pazartesi) Plus + tartı günü + Haftan hazır çakışıyor → Plus ve tartı kalır
+  { const { p, ctx } = await ac(b, { zaman: gun(T0, 6) + 'T07:00:00', S: hesap(T0, { profile: { rem: { on: true, water: true, prot: true } } }) });
+    const tum = await p.evaluate(() => { window.__hf.remSchedule(); return new Promise(r => setTimeout(() => r([...window.__pend.values()].map(n => ({ id: n.id, at: new Date(n.schedule.at).toISOString().slice(0, 16) }))), 300)); });
+    const bugun = tum.filter(x => x.at.startsWith('2026-12-07') || x.at.startsWith('2026-12-06T2'));
+    const ids = bugun.map(x => x.id);
+    ok('6. gün: 8006 (Plus) ve tartı günü (5000+) kuruldu, "Haftan hazır" (5300+) düştü', ids.includes(8006) && ids.some(i => i >= 5000 && i < 5300) && !ids.some(i => i >= 5300 && i < 5400), ids);
+    ok('iğne/su/protein hatırlatıcıları sınıra girmiyor (su 3000+, protein 4000+ duruyor)', ids.some(i => i >= 3000 && i < 4000) && ids.some(i => i >= 4000 && i < 5000), ids);
+    const gunler = {}; for (const x of tum) { const d = new Date(x.at + 'Z'); const g = x.at.slice(0, 10); if ((x.id >= 8000 && x.id <= 8008) || (x.id >= 5000 && x.id < 5400) || x.id === 8100 || x.id === 8101) gunler[g] = (gunler[g] || 0) + 1; }
+    ok('hiçbir günde 2\'den fazla dürtme bildirimi yok', Object.values(gunler).every(n => n <= 2), gunler); await ctx.close(); }
+
   // 5) Değerlendirme penceresi
   const kayit3 = { weights: iki, daily: { [T0]: { p: 30, w: 500, log: [] } } };
   { const { p, ctx } = await ac(b, { zaman: gun(T0, 3) + 'T10:00:00', S: hesap(T0, kayit3) });

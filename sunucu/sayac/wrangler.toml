@@ -1,0 +1,28 @@
+# Hafif anonim sayım sunucusu. Kurulum: sunucu/sayac/KURULUM.md
+name = "hafif-sayac"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# Kayıt (log) yok: Workers Logs ve gözlem kapalı; kodda console.* yok.
+[observability]
+enabled = false
+[observability.logs]
+enabled = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hafif-sayac"
+# "wrangler d1 create hafif-sayac" komutunun verdiği kimlik buraya yazılır (gizli değildir).
+database_id = "e51399db-9f69-4faf-a59b-96615d3da95b"
+
+# Apple kampanya bağlantısı için "provider token" (App Store Connect → Analytics → Campaigns; gizli değildir).
+# Boşsa iPhone yönlendirmesi pt'siz çalışır (App Store'a gider ama Campaigns raporunda kaynak görünmez).
+[vars]
+APPLE_PT = "129732609"
+
+# 13 aydan eski sayaçlar her gün 03:17 UTC'de silinir.
+[triggers]
+crons = ["17 3 * * *"]
+
+# Okuma anahtarı (OKUMA_ANAHTARI) burada DEĞİL: "wrangler secret put OKUMA_ANAHTARI" ile eklenir.
