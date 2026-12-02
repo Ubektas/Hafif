@@ -47,8 +47,13 @@ const uzun = (bugun, o = {}) => {
       await pg.evaluate(S => { localStorage.setItem('doz-defteri', JSON.stringify(S)); localStorage.setItem('hf-cel', JSON.stringify(['erad', 'er7', 'erig', 'erih'])); }, uzun(bugun));
       await sh(`run-as ${PKG} rm -f files/hafif-veri.json`); await pg.reload(); await pg.waitForSelector('#view', { state: 'attached' }); await wait(3500);
       for (const [t, ad] of [['ozet', '1-ozet'], ['besin', '2-gunluk'], ['kilo', '3-kilo'], ['igne', '4-igneler']]) {
-        await pg.evaluate(t => { document.querySelector(`.tab[data-tab="${t}"]`).click(); scrollTo(0, 0); }, t); await wait(1500);
-        await shot(`${yon}-${ad}`); await olc(pg, `${yon}-${ad}`);
+        await pg.evaluate(t => { document.querySelector(`.tab[data-tab="${t}"]`).click(); scrollTo(0, 0); }, t);
+        // geçiş animasyonu: 1,5 sn'de ve bitince ne kadar görünür (emülatör yavaşsa soluk kalabilir)
+        const op = () => pg.evaluate(() => { const c = [...document.querySelectorAll('#view section > *')]; return c.map(e => +(+getComputedStyle(e).opacity).toFixed(2)); });
+        await wait(1500); const o15 = await op(); await shot(`${yon}-${ad}-1sn5`);
+        let son = o15, sure = 1.5; for (let i = 0; i < 20 && son.some(x => x < 1); i++) { await wait(500); sure += .5; son = await op(); }
+        rapor.olcum.push({ ad: `${yon}-${ad} saydamlık`, o15, son, sure }); yaz();
+        await wait(500); await shot(`${yon}-${ad}`); await olc(pg, `${yon}-${ad}`);
       }
       // ücretsiz dönem bitti → ödeme ekranı
       await pg.evaluate(() => { const S = JSON.parse(localStorage.getItem('doz-defteri')); S.profile.since = '2020-01-01'; delete S.profile.trialEndSeen; localStorage.setItem('doz-defteri', JSON.stringify(S)); });
