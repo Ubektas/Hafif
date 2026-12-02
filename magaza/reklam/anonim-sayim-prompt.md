@@ -128,3 +128,34 @@ Reklam oturumu, `/v1/rapor`'dan haftalık bir pano hazırlayacak:
 - Kohort elde tutma
 - Özellik kullanımı
 - Bildirim dokunuşları
+
+## EK (2 Ara): Kaynak ölçümü (Instagram ve diğer bağlantılar)
+Amaç: Instagram (ve ileride içerik üreticisi / TikTok) bağlantılarından kaç tıklama ve kaç kurulum geldiğini, yine kimlik toplamadan görmek.
+
+### 1. Yönlendirme bağlantısı (Worker)
+- `GET /git/<kaynak>`. `<kaynak>` izinli listeden olmalı: `instagram`, `instagram-ios`, `instagram-android`, `bio`, `uretici-1` … `uretici-10`, `tiktok`, `web`. Listede yoksa `diger` sayılır.
+- Sayaç: `tiklama` olayı, alanlar `kaynak` ve `cihaz` (`ios` / `android` / `diger`; User-Agent'tan, **User-Agent saklanmaz**). IP saklanmaz.
+- Yönlendirme (302):
+  - **iPhone/iPad** → `https://apps.apple.com/app/id6830226671?pt=<provider token>&ct=<kaynak>`. `pt` kullanıcıdan alınacak: App Store Connect → Analytics → Campaigns.
+  - **Android** → `https://play.google.com/store/apps/details?id=com.ugurbektas.hafif&referrer=utm_source%3D<kaynak>%26utm_medium%3Dlink`
+  - **Diğer (masaüstü)** → `https://ubektas.github.io/...` mevcut ortak sayfa.
+- Bağlantı örneği: `https://hafif-sayac.<hesap>.workers.dev/git/instagram`
+
+### 2. Android kurulum kaynağı (Play Install Referrer)
+- Google'ın küçük **Play Install Referrer** kütüphanesi (`com.android.installreferrer`) ile ilk açılışta yükleme kaynağı okunur. Analiz SDK'sı değil; yalnızca Play'in verdiği referrer metnini okur.
+- `kurulum_bitti` olayına `kaynak` alanı eklenir. Değer sabit listeden:
+  - `utm_source` izinli listedeyse o değer.
+  - `gclid` veya `utm_source=google-play` + `utm_medium=organic` değilse ve Google Ads referrer'ı ise → `google_ads`.
+  - Boş veya `organic` → `organik`.
+  - Diğer her şey → `diger`.
+- **Referrer metninin kendisi, gclid ve diğer parametreler gönderilmez, saklanmaz;** yalnızca sınıflandırılmış değer.
+- iOS'ta karşılığı yok; iPhone kurulumları App Store Connect → Campaigns (`ct`) raporundan okunur.
+
+### 3. Test
+- `/git/instagram`: iPhone User-Agent'ı App Store'a (`ct=instagram`), Android'i Play'e (`utm_source=instagram`) yönlendiriyor mu? Sayaç artıyor mu?
+- Referrer sınıflandırması birim testi: örnek referrer metinleri → beklenen `kaynak` değeri.
+- Gönderilen olaylarda ham referrer veya gclid geçmediğini tarayan test.
+
+### 4. Gizlilik metinlerine ek
+- Gizlilik politikasına bir cümle: "Bağlantılarımıza tıklandığında hangi kaynaktan (ör. Instagram) gelindiği ve cihaz türü sayılır; kişisel bilgi saklanmaz."
+- Play Veri güvenliği formunda değişiklik yok (uygulama etkileşimleri, anonim).
