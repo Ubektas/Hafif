@@ -159,3 +159,9 @@ Amaç: Instagram (ve ileride içerik üreticisi / TikTok) bağlantılarından ka
 ### 4. Gizlilik metinlerine ek
 - Gizlilik politikasına bir cümle: "Bağlantılarımıza tıklandığında hangi kaynaktan (ör. Instagram) gelindiği ve cihaz türü sayılır; kişisel bilgi saklanmaz."
 - Play Veri güvenliği formunda değişiklik yok (uygulama etkileşimleri, anonim).
+
+## EK 2 (2 Ara): Ayarlar'a "Instagram'da takip et" satırı
+- Ayarlar'da "Hafif'i değerlendir ⭐" satırının hemen altına: **"Bizi Instagram'da takip et"**, alt metin "@hafifapp".
+- Dokununca `https://www.instagram.com/hafifapp/` dış tarayıcıda/sistemde açılsın. Instagram yüklüyse uygulama açılır (iOS universal link, Android app link); yoksa web sayfası.
+- Simge: sade çizgi Instagram benzeri (marka logosu kopyalanmadan) ya da mevcut "paylaş/bağlantı" simgesi.
+- Anonim sayımda `ozellik` olayına `ad: instagram` değeri eklensin.
