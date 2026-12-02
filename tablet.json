@@ -1,0 +1,312 @@
+{
+  "olcum": [
+    {
+      "ad": "yatay-kurulum",
+      "css": "1280×744",
+      "dpr": 2,
+      "wrap": 560,
+      "sekmeler": 560,
+      "sheet": null,
+      "paywall": null,
+      "kurulum": 480,
+      "govdeYazi": "15.5px",
+      "baslik": "17px"
+    },
+    {
+      "ad": "yatay-1-ozet saydamlık",
+      "o15": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "son": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sure": 1.5
+    },
+    {
+      "ad": "yatay-1-ozet",
+      "css": "1280×744",
+      "dpr": 2,
+      "wrap": 560,
+      "sekmeler": 560,
+      "sheet": null,
+      "paywall": null,
+      "kurulum": null,
+      "govdeYazi": "15.5px",
+      "baslik": "18px"
+    },
+    {
+      "ad": "yatay-2-gunluk saydamlık",
+      "o15": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "son": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sure": 1.5
+    },
+    {
+      "ad": "yatay-2-gunluk",
+      "css": "1280×744",
+      "dpr": 2,
+      "wrap": 560,
+      "sekmeler": 560,
+      "sheet": null,
+      "paywall": null,
+      "kurulum": null,
+      "govdeYazi": "15.5px",
+      "baslik": "17.5px"
+    },
+    {
+      "ad": "yatay-3-kilo saydamlık",
+      "o15": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "son": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sure": 1.5
+    },
+    {
+      "ad": "yatay-3-kilo",
+      "css": "1280×744",
+      "dpr": 2,
+      "wrap": 560,
+      "sekmeler": 560,
+      "sheet": null,
+      "paywall": null,
+      "kurulum": null,
+      "govdeYazi": "15.5px",
+      "baslik": "17.5px"
+    },
+    {
+      "ad": "yatay-4-igneler saydamlık",
+      "o15": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "son": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sure": 1.5
+    },
+    {
+      "ad": "yatay-4-igneler",
+      "css": "1280×744",
+      "dpr": 2,
+      "wrap": 560,
+      "sekmeler": 560,
+      "sheet": null,
+      "paywall": null,
+      "kurulum": null,
+      "govdeYazi": "15.5px",
+      "baslik": "17.5px"
+    },
+    {
+      "ad": "yatay-odeme",
+      "css": "1280×744",
+      "dpr": 2,
+      "wrap": 560,
+      "sekmeler": 560,
+      "sheet": null,
+      "paywall": 1280,
+      "kurulum": null,
+      "govdeYazi": "15.5px",
+      "baslik": "18px"
+    },
+    {
+      "ad": "dikey-kurulum",
+      "css": "800×1224",
+      "dpr": 2,
+      "wrap": 560,
+      "sekmeler": 560,
+      "sheet": null,
+      "paywall": null,
+      "kurulum": 480,
+      "govdeYazi": "15.5px",
+      "baslik": "17px"
+    },
+    {
+      "ad": "dikey-1-ozet saydamlık",
+      "o15": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "son": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sure": 1.5
+    },
+    {
+      "ad": "dikey-1-ozet",
+      "css": "800×1224",
+      "dpr": 2,
+      "wrap": 560,
+      "sekmeler": 560,
+      "sheet": null,
+      "paywall": null,
+      "kurulum": null,
+      "govdeYazi": "15.5px",
+      "baslik": "18px"
+    },
+    {
+      "ad": "dikey-2-gunluk saydamlık",
+      "o15": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "son": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sure": 1.5
+    },
+    {
+      "ad": "dikey-2-gunluk",
+      "css": "800×1224",
+      "dpr": 2,
+      "wrap": 560,
+      "sekmeler": 560,
+      "sheet": null,
+      "paywall": null,
+      "kurulum": null,
+      "govdeYazi": "15.5px",
+      "baslik": "17.5px"
+    },
+    {
+      "ad": "dikey-3-kilo saydamlık",
+      "o15": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "son": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sure": 1.5
+    },
+    {
+      "ad": "dikey-3-kilo",
+      "css": "800×1224",
+      "dpr": 2,
+      "wrap": 560,
+      "sekmeler": 560,
+      "sheet": null,
+      "paywall": null,
+      "kurulum": null,
+      "govdeYazi": "15.5px",
+      "baslik": "17.5px"
+    },
+    {
+      "ad": "dikey-4-igneler saydamlık",
+      "o15": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "son": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sure": 1.5
+    },
+    {
+      "ad": "dikey-4-igneler",
+      "css": "800×1224",
+      "dpr": 2,
+      "wrap": 560,
+      "sekmeler": 560,
+      "sheet": null,
+      "paywall": null,
+      "kurulum": null,
+      "govdeYazi": "15.5px",
+      "baslik": "17.5px"
+    },
+    {
+      "ad": "dikey-odeme",
+      "css": "800×1224",
+      "dpr": 2,
+      "wrap": 560,
+      "sekmeler": 560,
+      "sheet": null,
+      "paywall": 800,
+      "kurulum": null,
+      "govdeYazi": "15.5px",
+      "baslik": "18px"
+    }
+  ],
+  "hatalar": [],
+  "not": [
+    "ekran: Physical size: 2560x1600 · Physical density: 320"
+  ]
+}
