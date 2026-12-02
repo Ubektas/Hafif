@@ -26,6 +26,8 @@ Başlangıç: 16 Kasım 2026, ~21:47.
 | 29 Kas (Paz) | ₺300, tCPI ₺10 | ₺314,20 | 287 | **84** | **₺3,74** | Kesin; 12.600 gösterim, TO %2,28, TBM ₺1,09. Geçen pazar (22 Kas) 50/₺6,89. Sabah yavaş (12:30 16), öğleden sonra-akşam güçlü (17:18 50) |
 | 30 Kas (Pzt, Cyber Monday) | ₺300, tCPI ₺10 | ₺293,45 | 292 | **56** | **₺5,24** | Kesin; 13.900 gösterim, TO %2,10, TBM ₺1,00 (en düşük). Tıklama→yükleme %19 (normal ~%33): sabah çok zayıf (12:15 9/₺6,55, 15:10 12/₺7,20), akşam güçlü (18:30 28, 20:43 44). Geçen pazartesi (23 Kas) 50/₺6,67 |
 | **Toplam (17–30 Kas)** | | **₺4.336,28** | | **776** | **₺5,59** | Promosyon: 8.000 TL'ye ~₺3.664 kaldı |
+| 1 Ara (Sal) | **₺400**, tCPI ₺10 | ₺394,15 | 368 | **95** | **₺4,15** | Kesin; **yeni rekor**, bütçe artışının 1. günü. 19.900 gösterim, TO %1,85, TBM ₺1,07; tıklama→yükleme %26. Gün içi: 17:53 51, 18:50 68, 19:56 76, 21:45 90. Geçen salı (24 Kas) 62/₺5,90 |
+| **Toplam (17 Kas–1 Ara)** | | **₺4.730,43** | | **871** | **₺5,43** | Promosyon: 8.000 TL'ye ~₺3.270 kaldı (₺400/gün → ~9–10 Ara) |
 
 Not: Google Ads rakamları birkaç gün içinde düzeltilebilir (geçersiz trafik ayıklaması, geç gelen dönüşümler).
 Günlük satırlar `saatlik/` raporlarından (`node magaza/reklam/analiz.js`). Tıklama sayısı saatlik raporda yok.

@@ -29,8 +29,9 @@ Bu dosya yeni oturumun başlangıç noktası. Ayrıntılı geçmiş: `google-ads
 | 28 Kas Cmt | ₺322,93 | **86** | **₺3,76** |
 | 29 Kas Paz | ₺314,20 | **84** | **₺3,74** |
 | 30 Kas Pzt (Cyber Monday) | ₺293,45 | 56 | ₺5,24 |
+| **1 Ara Sal (₺400 bütçe)** | ₺394,15 | **95** | **₺4,15** |
 
-Toplam 17–30 Kas: ₺4.336,28 / 776 yükleme / ₺5,59. 8.000 TL promosyonuna ~₺3.664 kaldı.
+Toplam 17 Kas–1 Ara: ₺4.730,43 / 871 yükleme / ₺5,43. 8.000 TL promosyonuna ~₺3.270 kaldı (~9–10 Ara).
 
 - 17:00'ye kadar karşılaştırma (saatlik rapor): 17 Kas ₺188/14, 20 Kas ₺178/23, 21 Kas ₺170/24, 22 Kas ₺181/27, 23 Kas ₺170/23, **24 Kas ₺157/24**.
 - Saat dilimi (17–23 Kas): gece ₺8,7 · sabah 06–11 ₺9,6 (en pahalı; 07–08 ₺16–27) · öğleden sonra ₺7,2 · **akşam 17–23 ₺5,9, yüklemelerin %42'si**. tCPI ile harcama akşama kaydı.
