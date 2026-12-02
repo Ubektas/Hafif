@@ -1,0 +1,264 @@
+{
+ "satirlar": [
+  {
+   "gun": "2026-12-02",
+   "olay": "acilis",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "",
+   "adet": 3
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "deneme_bitti",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "60+",
+   "h": "2020-W01",
+   "ek": "",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "hatirlatici_adimi",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "sonuc=acildi",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "ilk_hafta",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "madde=hatirlatici",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "ilk_hafta",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "madde=tarti",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "gecmis=hayir&tur=egzersiz",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "gecmis=hayir&tur=foto",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "gecmis=hayir&tur=igne",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "gecmis=hayir&tur=istah",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "gecmis=hayir&tur=kilo",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "gecmis=hayir&tur=ogun",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "gecmis=hayir&tur=olcu",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "gecmis=hayir&tur=su",
+   "adet": 4
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "gecmis=hayir&tur=yan_etki",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "60+",
+   "h": "2020-W01",
+   "ek": "gecmis=hayir&tur=kilo",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "kurulum_basladi",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "kurulum_bitti",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "hedef=var&igne=evet&yedekten=hayir",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "odeme_ekrani",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "60+",
+   "h": "2020-W01",
+   "ek": "kaynak=kilit",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "odeme_ekrani",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "60+",
+   "h": "2020-W01",
+   "ek": "kaynak=trialEnd",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "ozellik",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "ad=paylas",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "ozellik",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "ad=pdf_rapor",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "ozellik",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "ad=tema",
+   "adet": 4
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "ozellik",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "ad=yedek_al",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "rozet",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "tur=erken",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "rozet",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "tur=kilo",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-02",
+   "olay": "rozet",
+   "p": "test",
+   "v": "2.0.19",
+   "g": "0",
+   "h": "2026-W49",
+   "ek": "tur=seri",
+   "adet": 2
+  }
+ ]
+}
