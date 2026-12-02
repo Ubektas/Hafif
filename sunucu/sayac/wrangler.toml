@@ -14,7 +14,7 @@ enabled = false
 binding = "DB"
 database_name = "hafif-sayac"
 # "wrangler d1 create hafif-sayac" komutunun verdiği kimlik buraya yazılır (gizli değildir).
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "e51399db-9f69-4faf-a59b-96615d3da95b"
 
 # Apple kampanya bağlantısı için "provider token" (App Store Connect → Analytics → Campaigns; gizli değildir).
 # Boşsa iPhone yönlendirmesi pt'siz çalışır (App Store'a gider ama Campaigns raporunda kaynak görünmez).
