@@ -25,7 +25,7 @@
  let chain=Promise.resolve(), timer=null, lastSent=null, holdUntil=0;
 +/* anonim sayım: değişkenler burada (save/render bunlara erken erişebilir); işlevler aşağıda remBuild'in üstünde */
 +const SAY_SURUM="2.0.19";
-+const SAY_URL=""; /* mağaza derlemesinde Cloudflare adresi: https://hafif-sayac.<hesap>.workers.dev/v1/o (boşsa hiçbir şey gönderilmez) */
++const SAY_URL="https://hafif-sayac.ub-ugurbektas.workers.dev/v1/o"; /* yalnızca mağaza derlemesi (yerli eklenti debug:false dediğinde) buraya gönderir */
 +const SAY_Q="hf-say-q",SAY_A="hf-say-acilis",SAY_MAX=200,SAY_GUN=7*864e5;
 +let sayP=null,saySira=0,sayMesgul=false,sayOnceki=null,sayGunSecildi=false,sayKaynakDeger=null;
 +/* bağlantı kaynakları: sunucudaki KAYNAKLAR ile aynı (sunucu/sayac/src/izinler.js) */
@@ -249,7 +249,7 @@
    }catch(e){m.textContent="Bağlanılamadı: "+(e&&e.message||"bilinmeyen hata")}
  }
  async function psEnable(){
-@@ -5117,6 +5147,78 @@
+@@ -5117,6 +5147,79 @@
  const remOn=()=>!!(S.profile.rem&&S.profile.rem.on);
  const BELL=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>`;
  const atOf=(d,hm)=>{const x=toD(d);const[h,m]=String(hm||"09:00").split(":").map(Number);x.setHours(h||0,m||0,0,0);return x};
@@ -267,7 +267,8 @@
 +  q.push({k:Date.now()+"-"+(++saySira),t:Date.now(),o:Object.assign({e,v:SAY_SURUM,g:sayGunKova(),h:sayIsoHafta(plusSince())},ek||{})});
 +  while(q.length>SAY_MAX)q.shift();sayYaz(q)}catch(_){}}
 +async function sayOrtam(){if(sayP)return sayP;if(!NATIVE())return sayP="test";
-+  try{const W=window.Capacitor.Plugins.HafifWidget,r=W&&W.ortam?await W.ortam():null;sayP=r&&r.debug?"test":(IOS()?"ios":"android")}catch(_){sayP=IOS()?"ios":"android"}return sayP}
++  /* gerçek sunucuya yalnızca eklenti açıkça "mağaza derlemesi" (debug:false) derse gönderilir; emin olunamayan her durum "test" (gönderim yok) */
++  try{const W=window.Capacitor.Plugins.HafifWidget,r=W&&W.ortam?await W.ortam():null;sayP=r&&r.debug===false?(IOS()?"ios":"android"):"test"}catch(_){sayP="test"}return sayP}
 +function sayAdres(){if(sayP==="test"){try{return localStorage.getItem("hf-sayac-url")||""}catch(_){return ""}}return SAY_URL}
 +/* toplu gönderim: açılışta ve arka plana geçerken; arayüzü bekletmez, hata gösterilmez */
 +async function sayGonder(arka){
@@ -328,7 +329,7 @@
  function remBuild(){
    const R=rem(),L=[],now=Date.now()+60000,add=(id,at,title,body,type,extra)=>{if(at.getTime()>now)L.push({id,title,body,schedule:{at,allowWhileIdle:true},isExactNotification:false,actionTypeId:type,extra:extra||{}})};
    if(SHOTS()&&(R.shot||R.shotEve)){const P=pkState();const nx=P.next;
-@@ -5159,7 +5261,13 @@
+@@ -5159,7 +5262,13 @@
    if(R.backup&&S.weights.length+S.shots.length>0){const le=S.profile.lastExport,f=[...S.weights,...S.shots].map(x=>x.date).sort()[0];
      const due=le?addDays(le,30):addDays(f,14);let d=due>today()?due:today();for(let i=0;i<7&&toD(d).getDay()!==0;i++)d=addDays(d,1);
      const g=le?diffDays(le,d):null;add(6000,atOf(d,"20:00"),"Yedeğini al",g!=null?`Son yedek dosyan ${g} gün önce. Bir dakikada yeni bir yedek al.`:"Verilerini güvenceye al: Ayarlar'dan bir dakikada yedek dosyası al.","YEDEK",{tab:"ayar"})}
@@ -343,7 +344,7 @@
  }
  let remT=null,remBusy=false,remTypes=false,REMST=null,remSig="";
  /* Black Friday bildirimleri: sabit ID (9950, 9951; hatırlatıcılar 9000'in altını yeniden kurar, dokunmaz). Zaten bekleyen tekrar kurulmaz,
-@@ -5256,6 +5364,7 @@
+@@ -5256,6 +5365,7 @@
    const t=v.querySelector("[data-rem-time]");if(t)t.addEventListener("change",e=>upd("weighTime",e.target.value||"07:30"));
  }
  function remAction(a){
@@ -351,7 +352,7 @@
    const id=a.actionId,n=a.notification||{},x=n.extra||{};
    const go=t=>{tab=t;ANIM=true;closeSheet();window.scrollTo(0,0)};
    if(id==="ertele"){const N=LN();if(N)N.schedule({notifications:[{id:9000+Math.floor(Math.random()*900),title:n.title,body:n.body,actionTypeId:n.actionTypeId,extra:x,schedule:{at:new Date(Date.now()+36e5),allowWhileIdle:true},isExactNotification:false}]});toast("1 saat sonra tekrar hatırlatılacak");return}
-@@ -5309,7 +5418,7 @@
+@@ -5309,7 +5419,7 @@
      </div>
      <div class="obgrow"></div>
      <label class="obtos"><input type="checkbox" id="obTos" ${OB.tos?"checked":""}><span>Hafif kişisel bir takip aracıdır; <b>tıbbi tavsiye vermez</b>. İlacımı, dozumu ve hedeflerimi doktorumla belirlerim.</span></label>
@@ -360,7 +361,7 @@
      <button type="button" class="btn" data-ob="next" ${OB.tos?"":"disabled"}>Başlayalım</button>
      <label class="oblink" id="obRestoreL" style="${OB.tos?"":"opacity:.4;pointer-events:none"}">Yedek dosyam var, geri yükle<input type="file" id="obFile" accept=".json,application/json" hidden></label>
      <p class="obhint" id="obMsg" role="status" style="margin-top:8px"></p>`;
-@@ -5388,7 +5497,7 @@
+@@ -5388,7 +5498,7 @@
  }
  function obGo(d){obCollect();const st=obSteps(),i=st.indexOf(OB.step);const n=st[Math.max(0,Math.min(st.length-1,i+d))];if(n===OB.step)return;OB.step=n;renderOnb(d)}
  function obBack(){obGo(-1)}
@@ -369,7 +370,7 @@
    OB={step:1,uses:null,dose:"2,5",doseX:"",nth:null,nthX:"",day:null,last:"",time:"09:00",drug:"",kg:"",goal:"",h:"",age:"",sex:null,prot:"",water:"",remAdim:!!(LN()&&!remOn())};
    const o=document.createElement("div");o.id="onb";o.className="onb";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Hafif'e hoş geldin");
    document.body.appendChild(o);
-@@ -5400,8 +5509,8 @@
+@@ -5400,8 +5510,8 @@
      if(b.dataset.obDay!=null){obCollect();OB.day=+b.dataset.obDay;OB.last=lastDow(OB.day);renderOnb();return}
      if(b.dataset.obSex!=null){obCollect();OB.sex=b.dataset.obSex;o.querySelectorAll("[data-ob-sex]").forEach(x=>x.classList.toggle("on",x===b));return}
      const a=b.dataset.ob;
@@ -380,7 +381,7 @@
      else if(a==="finish")finishOnboard();
    });
    o.addEventListener("change",e=>{if(e.target.id==="obTos"){OB.tos=e.target.checked;o.querySelector('[data-ob="next"]').disabled=!OB.tos;const l=$("#obRestoreL");if(l)l.style.cssText=OB.tos?"":"opacity:.4;pointer-events:none"}});
-@@ -5411,7 +5520,7 @@
+@@ -5411,7 +5521,7 @@
  function finishOnboard(){
    obCollect();
    const P=S.profile, k=num(OB.kg), g=num(OB.goal), h=num(OB.h), age=num(OB.age), pr=num(OB.prot), wa=num(OB.water);
@@ -389,7 +390,7 @@
    if(P.usesShots){
      P.drug=(OB.drug||"").trim()||null; P.intervalDays=P.intervalDays||7;
      const dose=OB.dose==="x"?num(OB.doseX):num(OB.dose);
-@@ -5427,14 +5536,15 @@
+@@ -5427,14 +5537,15 @@
    if(OB.sex)P.sex=OB.sex;
    if(pr!=null&&pr>0)P.proteinGoal=Math.round(pr);else if(k!=null&&k>=20&&k<=400&&P.proteinGoal==null)P.proteinGoal=Math.round(k*1.35/5)*5;
    if(wa!=null&&wa>0)P.waterGoal=Math.round(wa);else if(P.waterGoal==null)P.waterGoal=2500;
@@ -407,7 +408,7 @@
      catch(_){st.textContent="Bu dosya bir Hafif yedeği değil. “Yedek dosyası indir” ile alınan .json dosyasını seç."}};
    rd.readAsText(f); e.target.value="";
  }
-@@ -5527,7 +5637,7 @@
+@@ -5527,7 +5638,7 @@
        if(S.profile.startWeight==null&&S.weights.length===1)S.profile.startWeight=v;
        save(); closeSheet(); toast(low?"Kilo kaydedildi · en düşük tartın":"Kilo kaydedildi");
        /* yeni en düşük tartı: rozet kutlaması açılmadıysa değerlendirme penceresi için iyi an */
@@ -416,7 +417,7 @@
      });
    } else {
      let site=ssite;
-@@ -5546,7 +5656,7 @@
+@@ -5546,7 +5657,7 @@
        if(k!=null&&k>=20&&k<=400){S.weights.push({id:uid(),date,kg:k,note:"iğne günü",t:Date.now()});if(S.profile.startWeight==null)S.profile.startWeight=k}
        let pm="";const P=S.profile;if(P.penLeft!=null&&P.penLeft>0){P.penLeft--;pm=P.penLeft===0?" · kalemin bitti":P.penLeft===1?" · kalemde son doz kaldı":` · kalemde ${P.penLeft} doz kaldı`}
        const ilkIgne=!P.reviewShot;if(ilkIgne)P.reviewShot=today();

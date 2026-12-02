@@ -1259,7 +1259,7 @@ function localLoad(){try{const r=localStorage.getItem("doz-defteri");if(r)S=Obje
 let chain=Promise.resolve(), timer=null, lastSent=null, holdUntil=0;
 /* anonim sayım: değişkenler burada (save/render bunlara erken erişebilir); işlevler aşağıda remBuild'in üstünde */
 const SAY_SURUM="2.0.19";
-const SAY_URL=""; /* mağaza derlemesinde Cloudflare adresi: https://hafif-sayac.<hesap>.workers.dev/v1/o (boşsa hiçbir şey gönderilmez) */
+const SAY_URL="https://hafif-sayac.ub-ugurbektas.workers.dev/v1/o"; /* yalnızca mağaza derlemesi (yerli eklenti debug:false dediğinde) buraya gönderir */
 const SAY_Q="hf-say-q",SAY_A="hf-say-acilis",SAY_MAX=200,SAY_GUN=7*864e5;
 let sayP=null,saySira=0,sayMesgul=false,sayOnceki=null,sayGunSecildi=false,sayKaynakDeger=null;
 /* bağlantı kaynakları: sunucudaki KAYNAKLAR ile aynı (sunucu/sayac/src/izinler.js) */
@@ -5127,7 +5127,8 @@ function say(e,ek){try{if(!sayAcik())return;const q=sayKuyruk().filter(x=>Date.n
   q.push({k:Date.now()+"-"+(++saySira),t:Date.now(),o:Object.assign({e,v:SAY_SURUM,g:sayGunKova(),h:sayIsoHafta(plusSince())},ek||{})});
   while(q.length>SAY_MAX)q.shift();sayYaz(q)}catch(_){}}
 async function sayOrtam(){if(sayP)return sayP;if(!NATIVE())return sayP="test";
-  try{const W=window.Capacitor.Plugins.HafifWidget,r=W&&W.ortam?await W.ortam():null;sayP=r&&r.debug?"test":(IOS()?"ios":"android")}catch(_){sayP=IOS()?"ios":"android"}return sayP}
+  /* gerçek sunucuya yalnızca eklenti açıkça "mağaza derlemesi" (debug:false) derse gönderilir; emin olunamayan her durum "test" (gönderim yok) */
+  try{const W=window.Capacitor.Plugins.HafifWidget,r=W&&W.ortam?await W.ortam():null;sayP=r&&r.debug===false?(IOS()?"ios":"android"):"test"}catch(_){sayP="test"}return sayP}
 function sayAdres(){if(sayP==="test"){try{return localStorage.getItem("hf-sayac-url")||""}catch(_){return ""}}return SAY_URL}
 /* toplu gönderim: açılışta ve arka plana geçerken; arayüzü bekletmez, hata gösterilmez */
 async function sayGonder(arka){

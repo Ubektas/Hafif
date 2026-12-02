@@ -14,7 +14,7 @@ const ok = (ad, k, d) => { k ? gecen++ : kalan++; console.log(k ? '✓' : '✗',
 const gun = (z, n) => { const x = new Date(z + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
 const T0 = '2026-12-08';   // Salı
 
-function sahte({ izin, ios, abone, ref }) {
+function sahte({ izin, ios, abone, ref, magaza, ortam }) {
   window.__bf = { review: 0, istek: 0 }; const pend = new Map(); window.__pend = pend; window.__listeners = {};
   let perm = izin;
   const LN = { registerActionTypes: async () => ({}), checkPermissions: async () => ({ display: perm }),
@@ -24,7 +24,7 @@ function sahte({ izin, ios, abone, ref }) {
   window.__acilan = []; window.open = u => { window.__acilan.push(u); return null; };
   window.Capacitor = { isNativePlatform: () => true, getPlatform: () => ios ? 'ios' : 'android',
     Plugins: { LocalNotifications: LN, InAppReview: { requestReview: async () => { window.__bf.review++; } }, App: { getLaunchUrl: async () => ({}), exitApp() {}, addListener() { return { remove() {} }; } },
-      HafifWidget: { refresh: async () => {}, ortam: async () => ({ debug: true }), kaynak: async () => { window.__refOkundu = (window.__refOkundu || 0) + 1; if (ref === undefined) throw new Error('yok'); return { referrer: ref }; }, count: async () => ({ count: 0 }), pin: async () => ({ supported: false }) } },
+      HafifWidget: { refresh: async () => {}, ortam: async () => { if (ortam === 'hata') throw new Error('x'); return { debug: !magaza }; }, kaynak: async () => { window.__refOkundu = (window.__refOkundu || 0) + 1; if (ref === undefined) throw new Error('yok'); return { referrer: ref }; }, count: async () => ({ count: 0 }), pin: async () => ({ supported: false }) } },
     addListener: (p, ev, fn) => { window.__listeners[ev] = fn; return { remove() {} }; } };
   const faz = m => ({ price: (m / 1e6).toFixed(2).replace('.', ',') + ' ₺', priceMicros: m, currency: 'TRY', billingPeriod: 'P1Y', paymentMode: 'PayAsYouGo' });
   const offer = (id, m) => ({ id, pricingPhases: [faz(m)], order: async () => window.__siparis === 'iptal' ? { code: 6777006, message: 'iptal' } : window.__siparis === 'hata' ? { code: 1, message: 'x' } : undefined });
@@ -32,6 +32,7 @@ function sahte({ izin, ios, abone, ref }) {
   const z = { approved() { return z; }, verified() { return z; }, receiptUpdated() { return z; }, productUpdated() { return z; }, finished() { return z; } };
   window.CdvPurchase = { Platform: { GOOGLE_PLAY: 'g', APPLE_APPSTORE: 'a' }, ProductType: { PAID_SUBSCRIPTION: 's' }, ErrorCode: { PAYMENT_CANCELLED: 6777006 },
     store: { register() {}, when: () => z, initialize: async () => [], update: async () => {}, error() {}, get: id => id === 'hafif_plus' ? urun : null, owned: () => !!abone, restorePurchases: async () => {} } };
+  if (ortam === 'yok') delete window.Capacitor.Plugins.HafifWidget.ortam;
   try { localStorage.setItem('hf-sayac-url', 'https://sayac.test/v1/o'); } catch (_) {}
 }
 const hesap = (since, o = {}) => ({ profile: Object.assign({ startWeight: 96, goalWeight: 82, heightCm: 176, intervalDays: 7, onboarded: true, disclaimer: since, since, proteinGoal: 110, waterGoal: 2500, noCelebrate: true, trialEndSeen: since,
@@ -45,7 +46,7 @@ function d1() { db = new DatabaseSync(':memory:'); db.exec(fs.readFileSync(path.
   return { prepare: prep, batch: async L => { for (const s of L) await s.run(); return []; } }; }
 const sunucuSatir = () => db.prepare('SELECT olay, p, v, g, h, ek, adet FROM sayac ORDER BY olay, ek').all().map(x => ({ ...x }));
 
-async function ac(b, { zaman, S, izin = 'granted', ios = false, abone = false, ag = 'acik', ref }) {
+async function ac(b, { zaman, S, izin = 'granted', ios = false, abone = false, ag = 'acik', ref, magaza, ortam }) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
   const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
   const istekler = []; const durum = { ag };
@@ -55,9 +56,11 @@ async function ac(b, { zaman, S, izin = 'granted', ios = false, abone = false, a
     const r = await W.default.fetch(new Request(SUNUCU, { method: 'POST', body: govde, headers: { 'content-type': 'text/plain', 'cf-connecting-ip': '198.51.100.' + (istekler.length % 200) } }), { DB: d1.env }, {}, Date.now());
     await route.fulfill({ status: r.status, headers: Object.fromEntries(r.headers), body: await r.text() });
   });
+  // GERÇEK sunucu: testte asla gerçekten gitmez; yakalanır ve kaydedilir
+  await p.route(GERCEK_URL + '**', async route => { GERCEK.push({ url: route.request().url(), govde: route.request().postData() }); await route.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, body: '{"ok":1}' }); });
   await p.clock.setFixedTime(new Date(zaman));
   await p.addInitScript(S => { if (S && !localStorage.getItem('doz-defteri')) localStorage.setItem('doz-defteri', JSON.stringify(S)); }, S || null);
-  await p.addInitScript(sahte, { izin, ios, abone, ref });
+  await p.addInitScript(sahte, { izin, ios, abone, ref, magaza, ortam });
   await p.goto(URL_); await p.waitForSelector('#view', { state: 'attached' });
   await p.evaluate(() => document.dispatchEvent(new Event('deviceready'))); await p.waitForTimeout(1500);
   return { p, ctx, hatalar, istekler, durum };
@@ -66,7 +69,8 @@ const kuyruk = p => p.evaluate(() => JSON.parse(localStorage.getItem('hf-say-q')
 const olaylar = async p => (await kuyruk(p)).map(x => x.o);
 const gizle = p => p.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
 const goster = p => p.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
-const TUM = [], GONDERILEN = [];   // bütün testlerde kuyruğa giren olaylar: sonda tek tek izin listesine göre denetlenir
+const TUM = [], GONDERILEN = [], GERCEK = [];
+const GERCEK_URL = 'https://hafif-sayac.ub-ugurbektas.workers.dev/';   // bütün testlerde kuyruğa giren olaylar: sonda tek tek izin listesine göre denetlenir
 const topla = async p => { for (const o of await olaylar(p)) TUM.push(o); };
 
 (async () => {
@@ -295,12 +299,16 @@ const topla = async p => { for (const o of await olaylar(p)) TUM.push(o); };
   { const h = fs.readFileSync(path.join(ROOT, 'www/index.html'), 'utf8'); const m = /const SAY_KAYNAK=(\[[^\]]*\])/.exec(h);
     ok('uygulamadaki kaynak listesi sunucudakiyle aynı', m && JSON.stringify(JSON.parse(m[1])) === JSON.stringify(IZ.KAYNAKLAR), m && m[1]); }
 
-  // 10) iPhone platformu ve mağaza derlemesi (adres boş → hiçbir şey gönderilmez)
-  { d1.env = d1(); const { p, ctx, istekler } = await ac(b, { zaman: T0 + 'T10:00:00', S: hesap(gun(T0, -5)), ios: true });
-    await p.evaluate(() => { window.Capacitor.Plugins.HafifWidget.ortam = async () => ({ debug: false }); }); await p.reload(); await p.waitForSelector('#view', { state: 'attached' });
-    await p.evaluate(() => { document.dispatchEvent(new Event('deviceready')); window.Capacitor.Plugins.HafifWidget.ortam = async () => ({ debug: false }); }); await p.waitForTimeout(1000);
-    await p.evaluate(() => window.__hf.openPaywall('kilit')); const n0 = istekler.length; await gizle(p); await p.waitForTimeout(300);
-    ok('mağaza derlemesinde (debug değil) adres SAY_URL; şu an boş → istek yok, kuyruk duruyor', istekler.length === n0 && (await kuyruk(p)).length >= 1, { istek: istekler.length - n0 });
+  // 10) Mağaza derlemesi gerçek adrese, test ve belirsiz ortam hiçbir yere
+  { const n0 = GERCEK.length; for (const [o, ad] of [[{ ortam: 'yok' }, 'eklentide ortam() yok'], [{ ortam: 'hata' }, 'ortam() hata verdi'], [{}, 'test derlemesi (debug)']]) {
+      const { p, ctx } = await ac(b, Object.assign({ zaman: T0 + 'T10:00:00', S: hesap(gun(T0, -5)), ag: 'kapali' }, o));
+      await p.evaluate(() => { localStorage.removeItem('hf-sayac-url'); window.__hf.openPaywall('kilit'); }); await gizle(p); await p.waitForTimeout(400);
+      ok(`${ad}: gerçek sunucuya istek yok`, GERCEK.length === n0, GERCEK.slice(n0)); await ctx.close(); } }
+  for (const ios of [false, true]) { const n0 = GERCEK.length; const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', S: hesap(gun(T0, -5)), ios, magaza: true });
+    await p.evaluate(() => window.__hf.openPaywall('kilit')); await gizle(p); await p.waitForTimeout(500);
+    const G = GERCEK.slice(n0), ol = G.flatMap(x => JSON.parse(x.govde).o);
+    ok(`mağaza derlemesi (${ios ? 'iPhone' : 'Android'}): yalnızca https://hafif-sayac.ub-ugurbektas.workers.dev/v1/o adresine, p=${ios ? 'ios' : 'android'}; kuyruk boşaldı`,
+      G.length >= 1 && G.every(x => x.url === GERCEK_URL + 'v1/o') && ol.length > 0 && ol.every(o => o.p === (ios ? 'ios' : 'android')) && (await kuyruk(p)).length === 0, { n: G.length, p: [...new Set(ol.map(o => o.p))] });
     await ctx.close(); }
 
   // 11) Bütün testlerde kuyruğa giren her olay sunucunun izin listesinden geçiyor; sayı yalnızca g (0–30)
