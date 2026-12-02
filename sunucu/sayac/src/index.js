@@ -3,7 +3,7 @@
 // - GET /v1/rapor?token=…[&bicim=csv][&from=YYYY-MM-DD] : okuma anahtarıyla sayaçlar
 // - zamanlanmış görev: 13 aydan eski sayaçları siler
 // Bu dosyada console.* kullanılmaz; wrangler.toml'da kayıtlar (observability) kapalıdır.
-import { dogrula } from './izinler.js';
+import { dogrula, KAYNAKLAR } from './izinler.js';
 
 const EN_FAZLA_OLAY = 50;
 const EN_FAZLA_GOVDE = 32 * 1024;
@@ -54,6 +54,28 @@ async function rapor(url, env) {
   return yanit(200, { satirlar: results });
 }
 
+/* Yönlendirme bağlantısı: GET /git/<kaynak>. Sayılan yalnızca "tiklama · kaynak · cihaz türü". User-Agent, IP, referrer SAKLANMAZ.
+   iPhone → App Store (Apple kampanya bağlantısı: pt + ct), Android → Play (utm_source ile referrer), diğer → indirme sayfası. */
+const APP_ID = '6830226671', PAKET = 'com.ugurbektas.hafif', INDIR = 'https://ubektas.github.io/hafif-gizlilik/indir/';
+const BOT = /bot|crawl|spider|slurp|facebookexternalhit|facebot|preview|whatsapp|telegram|slack|discord|skype|embedly|quora|pinterest|vkshare|w3c_validator|headless|curl|wget|python|java\/|go-http|okhttp\/[0-9.]+$/i;
+export function cihazTuru(ua) { return /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : 'diger'; }
+export function hedefAdres(kaynak, cihaz, pt) {
+  if (cihaz === 'ios') return `https://apps.apple.com/app/id${APP_ID}?${pt ? 'pt=' + encodeURIComponent(pt) + '&' : ''}ct=${kaynak}&mt=8`;
+  if (cihaz === 'android') return `https://play.google.com/store/apps/details?id=${PAKET}&referrer=${encodeURIComponent('utm_source=' + kaynak + '&utm_medium=link')}`;
+  return INDIR;
+}
+async function yonlendir(req, url, env, simdi) {
+  const ham = decodeURIComponent(url.pathname.slice('/git/'.length)).toLowerCase().replace(/\/+$/, '');
+  const kaynak = KAYNAKLAR.includes(ham) ? ham : 'diger';
+  const ua = req.headers.get('user-agent') || '', cihaz = cihazTuru(ua);
+  const say = req.method === 'GET' && !BOT.test(ua) && !hizAsildi(req.headers.get('cf-connecting-ip'), simdi);
+  if (say) try {
+    await env.DB.prepare("INSERT INTO sayac (gun, olay, p, v, g, h, ek, adet) VALUES (?1, 'tiklama', ?2, '-', '-', '-', ?3, 1) ON CONFLICT (gun, olay, p, v, g, h, ek) DO UPDATE SET adet = adet + 1")
+      .bind(gunTR(simdi), cihaz, 'kaynak=' + kaynak).run();
+  } catch (_) { /* sayaç yazılamasa da yönlendirme çalışır */ }
+  return new Response(null, { status: 302, headers: { location: hedefAdres(kaynak, cihaz, env.APPLE_PT || ''), 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
+}
+
 export async function temizle(env, simdi) {
   const sinir = new Date(simdi + 3 * 3600_000); sinir.setUTCMonth(sinir.getUTCMonth() - 13);
   await env.DB.prepare('DELETE FROM sayac WHERE gun < ?1').bind(sinir.toISOString().slice(0, 10)).run();
@@ -66,6 +88,7 @@ export default {
     try {
       if (url.pathname === '/v1/o' && req.method === 'POST') return await olaylar(req, env, simdi);
       if (url.pathname === '/v1/rapor' && req.method === 'GET') return await rapor(url, env);
+      if (url.pathname.startsWith('/git/') && (req.method === 'GET' || req.method === 'HEAD')) return await yonlendir(req, url, env, simdi);
       return yanit(404, { hata: 'yok' });
     } catch (_) { return yanit(500, { hata: 'sunucu' }); }
   },

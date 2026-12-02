@@ -21,6 +21,30 @@ import java.io.File;
 @CapacitorPlugin(name = "HafifWidget")
 public class WidgetPlugin extends Plugin {
     /** Anonim sayım için: hata ayıklama (test) derlemesi mi? Mağaza derlemesinde false. Başka bilgi döndürmez. */
+    /** Anonim sayım: Play kurulum kaynağı (referrer) metni. Uygulama bunu yalnızca bellekte sınıflandırır, saklamaz, göndermez. */
+    @PluginMethod
+    public void kaynak(PluginCall call) {
+        final com.android.installreferrer.api.InstallReferrerClient c;
+        try { c = com.android.installreferrer.api.InstallReferrerClient.newBuilder(getContext()).build(); }
+        catch (Exception e) { call.reject("yok"); return; }
+        try {
+            c.startConnection(new com.android.installreferrer.api.InstallReferrerStateListener() {
+                boolean bitti = false;
+                @Override public void onInstallReferrerSetupFinished(int kod) {
+                    if (bitti) return; bitti = true;
+                    try {
+                        if (kod == com.android.installreferrer.api.InstallReferrerClient.InstallReferrerResponse.OK) {
+                            String r = c.getInstallReferrer().getInstallReferrer();
+                            JSObject o = new JSObject(); o.put("referrer", r == null ? "" : r); call.resolve(o);
+                        } else call.reject("kod " + kod);
+                    } catch (Exception e) { call.reject("hata"); }
+                    finally { try { c.endConnection(); } catch (Exception ignored) {} }
+                }
+                @Override public void onInstallReferrerServiceDisconnected() { if (!bitti) { bitti = true; call.reject("baglanti"); } }
+            });
+        } catch (Exception e) { call.reject("yok"); }
+    }
+
     @PluginMethod
     public void ortam(PluginCall call) {
         JSObject r = new JSObject();

@@ -416,7 +416,7 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
       const kuyruk = await page.evaluate(() => JSON.parse(localStorage.getItem('hf-say-q') || '[]').length);
       step('Anonim sayım: olaylar yerel sunucuya ulaştı (p=test, 2.0.19)', rp.satirlar.length > 0 && rp.satirlar.every(x => x.p === 'test' && x.v === '2.0.19') && ['kurulum_basladi', 'kurulum_bitti', 'hatirlatici_adimi', 'acilis', 'kayit'].every(o => olay.has(o)),
         JSON.stringify({ olaylar: [...olay], kayit: say('kayit'), istek: report.sayac_istek, kuyruk }));
-      step('Anonim sayım: sunucudaki satırlarda yalnızca izinli alanlar (sağlık değeri yok)', rp.satirlar.every(x => /^[a-z_]+=[A-Za-z0-9_]+(&[a-z_]+=[A-Za-z0-9_]+)*$|^$/.test(x.ek) && !/\d{2,}[.,]\d/.test(x.ek)), rp.satirlar.map(x => x.ek).join(' | ').slice(0, 300));
+      step('Anonim sayım: sunucudaki satırlarda yalnızca izinli alanlar (sağlık değeri yok)', rp.satirlar.every(x => /^[a-z_]+=[A-Za-z0-9_-]+(&[a-z_]+=[A-Za-z0-9_-]+)*$|^$/.test(x.ek) && !/\d{2,}[.,]\d/.test(x.ek)), rp.satirlar.map(x => x.ek).join(' | ').slice(0, 300));
     } catch (e) { step('Anonim sayım uçtan uca', false, e.message); }
 
     // 2.0.16: Özet ekran görüntüleri: uzun kullanıcı ve geçmiş gün seçili

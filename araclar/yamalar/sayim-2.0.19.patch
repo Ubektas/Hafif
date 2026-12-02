@@ -19,7 +19,7 @@
  .remcta .mi{width:48px;height:48px;border-radius:15px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}.remcta .mi svg{width:26px;height:26px}
  .remcta b{font:700 15.5px var(--f-display)}.remcta small{display:block;font-size:12.5px;color:var(--muted)}
  .remx{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:4px 6px}
-@@ -1269,7 +1274,17 @@
+@@ -1269,7 +1274,19 @@
  /* ---------- storage ---------- */
  function localLoad(){try{const r=localStorage.getItem("doz-defteri");if(r)S=Object.assign(JSON.parse(JSON.stringify(DEFAULT)),JSON.parse(r))}catch(e){}}
  let chain=Promise.resolve(), timer=null, lastSent=null, holdUntil=0;
@@ -27,7 +27,9 @@
 +const SAY_SURUM="2.0.19";
 +const SAY_URL=""; /* mağaza derlemesinde Cloudflare adresi: https://hafif-sayac.<hesap>.workers.dev/v1/o (boşsa hiçbir şey gönderilmez) */
 +const SAY_Q="hf-say-q",SAY_A="hf-say-acilis",SAY_MAX=200,SAY_GUN=7*864e5;
-+let sayP=null,saySira=0,sayMesgul=false,sayOnceki=null,sayGunSecildi=false;
++let sayP=null,saySira=0,sayMesgul=false,sayOnceki=null,sayGunSecildi=false,sayKaynakDeger=null;
++/* bağlantı kaynakları: sunucudaki KAYNAKLAR ile aynı (sunucu/sayac/src/izinler.js) */
++const SAY_KAYNAK=["instagram","instagram-ios","instagram-android","bio","uretici-1","uretici-2","uretici-3","uretici-4","uretici-5","uretici-6","uretici-7","uretici-8","uretici-9","uretici-10","tiktok","web"];
 +const sayAcik=()=>S.profile.sayim!==false;
 +const SAY_BILDIRIM=id=>id>=8000&&id<=8008?"ilk_hafta_"+(id-8000):id===8100||id===8101?"donus":id>=1000&&id<2000?"igne":id>=2000&&id<3000?"takviye":id>=3000&&id<4000?"su":id>=4000&&id<5000?"protein":id>=5000&&id<5300?"tarti":id>=5300&&id<5400?"haftalik":id>=6000&&id<7000?"yedek":id>=7000&&id<8000?"kalem":id===9950||id===9951?"bf":null;
 +const SAY_TUR_GRUP={IGNE:"igne",SUPP:"takviye",SU:"su",PROT:"protein",TARTI:"tarti",YEDEK:"yedek"};
@@ -37,7 +39,7 @@
    updTiles();
    clearTimeout(timer);
    timer=setTimeout(()=>{
-@@ -1373,7 +1388,7 @@
+@@ -1373,7 +1390,7 @@
  function plusSince(){const P=S.profile;if(!P.since)P.since=P.disclaimer||today();return P.since}
  const trialLeft=()=>Math.max(0,TRIAL_DAYS-diffDays(plusSince(),today()));
  function PLUS(){return NATIVE()?(plusOwned||trialLeft()>0):!S.profile.pvFree}
@@ -46,7 +48,7 @@
  const IAP=()=>window.CdvPurchase&&window.CdvPurchase.store||null;
  const bfGoster=()=>bfAktif()&&!plusOwned;
  const BF_I=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>`;
-@@ -1424,7 +1439,7 @@
+@@ -1424,7 +1441,7 @@
  function bindPw(){document.querySelectorAll("[data-pw]").forEach(b=>b.addEventListener("click",()=>{pwSel=b.dataset.pw;pwRefresh()}))}
  function closePaywall(){const w=$("#paywall");if(w)w.remove()}
  function openPaywall(src){
@@ -55,7 +57,7 @@
    {const st=IAP();if(st&&st.update&&!pwOffer(pwSel))st.update().catch(()=>{})} /* uygulama açıkken ürünler yayına girdiyse yeniden çek */
    const d=document.createElement("div");d.id="paywall";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Hafif Plus");
    const c=pwCta();
-@@ -1449,13 +1464,15 @@
+@@ -1449,13 +1466,15 @@
    $("#pwBuy").addEventListener("click",async()=>{const m=$("#pwMsg");m.textContent="";
      if(!NATIVE()){toast("Satın alma Android uygulamasında yapılır");return}
      const o=pwOffer(pwSel);if(!o){m.textContent=`Abonelik seçenekleri şu an ${IOS()?"App Store'dan":"Google Play'den"} yüklenemedi. Biraz sonra tekrar dene. (${iapDetail()})`;const st=IAP();if(st&&st.update)st.update().catch(()=>{});return}
@@ -73,7 +75,7 @@
    if(IOS()){window.open(STORE_IOS,"_blank");return}
    if(!NATIVE()){window.open(STORE_WEB,"_blank");return}
    /* Play Store uygulaması market:// bağlantısını açar; açılmazsa (uygulama arka plana geçmezse) web sayfası */
-@@ -1464,6 +1481,7 @@
+@@ -1464,6 +1483,7 @@
    setTimeout(()=>{document.removeEventListener("visibilitychange",vz);if(!gitti)window.open(STORE_WEB,"_blank")},1500)}
  document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
    if(t.closest("[data-rateapp]")){rateApp();return}
@@ -81,7 +83,7 @@
    if(t.closest("[data-bfx]")){e.stopPropagation();try{localStorage.setItem("hf-bf-x",today())}catch(_){}const b=t.closest(".bfband");if(b)b.remove();return}
    if(t.closest("[data-bf]"))openPaywall("bf")});
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-plus]");if(b){e.stopPropagation();e.preventDefault();openPaywall("kilit")}},true);
-@@ -1545,6 +1563,7 @@
+@@ -1545,6 +1565,7 @@
  function gunKontrol(){if(renderGun&&today()!==renderGun){if(selDay&&selDay>=today())selDay=null;const ae=document.activeElement;if(!$("#sheetRoot").firstChild&&!$("#onb")&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)))render()}}
  function gunZamanla(){clearTimeout(gunT);const s=new Date();s.setHours(24,0,5,0);gunT=setTimeout(()=>{gunKontrol();gunZamanla()},Math.min(s-Date.now(),36e5))}
  function render(){
@@ -89,7 +91,7 @@
    renderGun=today();if(!gunT)gunZamanla();
    applyTheme();
    /* eski sekme adları (bildirim, widget, koç) ve "besin:su" gibi adresler Günlük'ün ilgili bölümüne gider */
-@@ -1841,7 +1860,9 @@
+@@ -1841,7 +1862,9 @@
  function ilkHaftaKart(){
    const P=S.profile;if(P.ilkHafta||P.ilkHaftaX)return "";const g=diffDays(plusSince(),today());if(g<0||g>7)return "";
    const M=ihMaddeler(),n=M.filter(x=>x[2]).length;
@@ -100,7 +102,7 @@
    return `<div class="card ihk"><div class="ihh"><h2>İlk haftan · ${n}/${M.length}</h2><button type="button" class="coach-x" data-ihx aria-label="Gizle">×</button></div>
      <div class="ihb"><i style="width:${n/M.length*100}%"></i></div>
      <div class="ihl">${M.map(([k,t,ok])=>`<button type="button" class="ihm${ok?" ok":""}" data-ih="${k}" ${ok?"disabled":""}><i>${ok?OK_I:""}</i><span>${t}</span>${ok?"":SAG_I}</button>`).join("")}</div></div>`;
-@@ -1849,7 +1870,7 @@
+@@ -1849,7 +1872,7 @@
  /* widget: Android'de ana ekrana sabitleme isteği, olmazsa (ve iPhone'da) kısa talimat */
  async function widgetEkle(){
    const W=WGP();
@@ -109,7 +111,7 @@
    widgetTalimat();
  }
  function widgetTalimat(){
-@@ -1860,9 +1881,9 @@
+@@ -1860,9 +1883,9 @@
      <button class="btn" type="button" id="wgEk">Ekledim</button></div></div>`;
    const root=$("#sheetRoot");root.querySelector(".scrim").addEventListener("click",e=>{if(e.target.classList.contains("scrim"))closeSheet()});
    root.querySelector("[data-x]").addEventListener("click",closeSheet);
@@ -121,7 +123,7 @@
  function widgetKart(){
    const P=S.profile,g=diffDays(plusSince(),today());if(P.widgetVar||P.wgKartX||g<2||g>7||PV())return "";
    return `<div class="card wgk"><span class="mi">${UI_I(UIC.telefon,20)}</span><span class="wgt2"><b>${SHOTS()?"Su ve iğne gününü":"Su ve tartı gününü"} ana ekranında gör</b><small>Uygulamayı açmadan su ekle</small></span><button type="button" class="btn" data-wgekle>Ekle</button><button type="button" class="coach-x" data-wgx aria-label="Gizle">×</button></div>`;
-@@ -1872,6 +1893,7 @@
+@@ -1872,6 +1895,7 @@
    const c=coachPick();if(c&&c.safe)return coachHtml(c);
    const P=S.profile,ls=sortedS().pop();
    if(SHOTS()&&P.penLeft===0&&ls&&diffDays(today(),addDays(ls.date,P.intervalDays||7))<=2)return penWarn();
@@ -129,7 +131,7 @@
    for(const f of [bfBand,remCta,widgetKart,weekCard]){const h=f();if(h)return h}
    return c?coachHtml(c):"";
  }
-@@ -1918,7 +1940,7 @@
+@@ -1918,7 +1942,7 @@
    const h=t.closest("[data-hedef]");if(h&&!h.disabled){e.stopPropagation();openHedefSheet(h.dataset.hedef);return}
    const bk=t.closest("[data-bk]");if(bk){const k=bk.dataset.bk;if(k==="p")openProteinSheet();else if(k==="w")openWaterSheet();else if(k==="sp"){tab="takviye";ANIM=true;render()}else if(k==="st"){tab="adim";ANIM=true;render();scrollTo(0,0)}return}
    const hz=t.closest("[data-hz]");if(hz){const k=hz.dataset.hz;if(k==="weight"||k==="shot")openSheet(k);else if(k==="prot")openProteinSheet();else if(k==="water")openWaterSheet();else if(k==="supp"){tab="takviye";ANIM=true;render()}return}
@@ -138,7 +140,7 @@
    const ih=t.closest("[data-ih]");if(ih){const k=ih.dataset.ih;if(k==="w")openSheet("weight");else if(k==="shot")openSheet("shot");else if(k==="su")openWaterSheet();else if(k==="p")openProteinSheet();else if(k==="rem")remEnable();else if(k==="wg")widgetEkle();return}
    if(t.closest("[data-wgekle]")){widgetEkle();return}
    if(t.closest("[data-wgx]")){S.profile.wgKartX=today();save();render();return}
-@@ -3058,6 +3080,7 @@
+@@ -3058,6 +3082,7 @@
      const im=document.querySelector(`[data-tpl="${k}"] img`); if(im) im.src=t.toDataURL("image/png");}
  }
  function openShare(){
@@ -146,7 +148,7 @@
    if(!shareOpt.tpl)shareOpt.tpl="zumrut";
    const one=sortedW().length<2;
    const sw=(k,l,d)=>`<label class="sw"><span><b>${l}</b><small>${d}</small></span><input type="checkbox" id="sh-${k}" ${shareOpt[k]?"checked":""}><i></i></label>`;
-@@ -3204,6 +3227,7 @@
+@@ -3204,6 +3229,7 @@
  async function renderStPreview(){const img=$("#stImg");if(!img)return;img.style.opacity=.4;stCanvas=await drawStShare();img.src=stCanvas.toDataURL("image/png");img.style.opacity=1;
    for(const [k] of ST_TPLS){const cv=k===stShareOpt.tpl?stCanvas:await drawStShare(k);const t=document.createElement("canvas");t.width=216;t.height=270;t.getContext("2d").drawImage(cv,0,0,216,270);const im=document.querySelector(`[data-sttpl="${k}"] img`);if(im)im.src=t.toDataURL("image/png")}}
  function openStShare(){
@@ -154,7 +156,7 @@
    const sw=(k,l,d)=>`<label class="sw"><span><b>${l}</b><small>${d}</small></span><input type="checkbox" id="st-${k}" ${stShareOpt[k]?"checked":""}><i></i></label>`;
    $("#sheetRoot").innerHTML=`<div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="Adımlarını paylaş"><div class="grab"></div>
      <header><h2>Adımlarını paylaş</h2><button class="del" data-x>Kapat</button></header>
-@@ -3471,16 +3495,17 @@
+@@ -3471,16 +3497,17 @@
  }
  /* Mağazanın kendi değerlendirme penceresi: mutlu anlarda (rozet sevinci, yeni en düşük tartı, kurulumun 3. günü ve ≥3 kayıt, ilk iğne kaydı, PDF rapor), 60 günde bir, 365 günde en fazla 3 kez */
  const IAR=()=>window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.InAppReview||null;
@@ -174,7 +176,7 @@
  function badgeTitle(m){
    const HT={pr:n=>n===1?"Protein hedefini ilk kez tutturdun":`${n} gün protein hedefini tutturdun`,su:n=>n===1?"Su hedefine ilk kez ulaştın":`${n} gün su hedefine ulaştın`,
      ad:n=>n===1?"Adım hedefine ilk kez ulaştın":`${n} gün adım hedefine ulaştın`,ta:n=>`${n} gün tartıldın`,ig:n=>`${n}. iğneni kaydettin`,tk:n=>n===1?"Tüm takviyelerini ilk kez eksiksiz aldın":`${n} gün tüm takviyelerini aldın`};
-@@ -3589,7 +3614,7 @@
+@@ -3589,7 +3616,7 @@
    if(thumbs)for(const [k] of RZ_TPLS){const cv=k===rzOpt.tpl?rzCanvas:await drawRz(m,k);const t=document.createElement("canvas");t.width=152;t.height=190;
      const x=t.getContext("2d"),sc=Math.max(152/cv.width,190/cv.height);x.drawImage(cv,(152-cv.width*sc)/2,(190-cv.height*sc)/2,cv.width*sc,cv.height*sc);
      const im=document.querySelector(`[data-rztpl="${k}"] img`);if(im)im.src=t.toDataURL("image/jpeg",.85)}}
@@ -183,7 +185,7 @@
    const kilo=!m.kind;
    $("#sheetRoot").innerHTML=`<div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="Rozetini paylaş"><div class="grab"></div>
      <header><h2>Rozetini paylaş</h2><button class="del" data-x>Kapat</button></header>
-@@ -3613,6 +3638,7 @@
+@@ -3613,6 +3640,7 @@
    await renderRz(m,true);
  }
  function showCelebration(m){
@@ -191,7 +193,7 @@
    const title=badgeTitle(m);
    const d=document.createElement("div");d.id="celeb";d.className="celeb";
    d.innerHTML=`<canvas id="confetti"></canvas><div class="cbox" role="dialog" aria-modal="true" aria-label="Tebrikler"><div class="cmedal">${medal(m,96)}</div><span class="eyebrow" style="color:var(--accent)">Yeni rozet</span><h2 style="font-size:24px;text-align:center">${title}</h2>
-@@ -3620,7 +3646,7 @@
+@@ -3620,7 +3648,7 @@
      <div style="display:flex;gap:8px;width:100%"><button class="btn ghost" id="cShare" style="flex:1">Paylaş</button><button class="btn" id="cOk" style="flex:1.4">Harika</button></div></div>`;
    document.body.appendChild(d);
    const close=()=>{d.remove()};
@@ -200,7 +202,7 @@
    d.addEventListener("click",e=>{if(e.target===d||e.target.id==="confetti")close()});
    const box=d.querySelector(".cbox");if(box.animate)box.animate([{transform:"scale(.6)",opacity:0},{transform:"scale(1.04)",opacity:1,offset:.7},{transform:"none"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
    if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-@@ -3660,7 +3686,7 @@
+@@ -3660,7 +3688,7 @@
    const st=$("#dataMsg");st.textContent="";
    try{const out={app:"Hafif",version:1,exported:new Date().toISOString(),data:S};
      if((S.photos||[]).length&&S.profile.bkFoto!==false){st.textContent="Fotoğraflar hazırlanıyor…";out.photos=await photosOut()}
@@ -209,7 +211,7 @@
  }
  let pendingRestore=null,pendingPhotos=null;
  /* yedekteki fotoğraflar: anahtar → data URL */
-@@ -3675,7 +3701,7 @@
+@@ -3675,7 +3703,7 @@
      catch(_){st.textContent="Bu dosya bir Hafif yedeği değil. “Yedek dosyası indir” ile alınan .json dosyasını seç."}};
    rd.readAsText(f);e.target.value="";
  }
@@ -218,7 +220,7 @@
  function bkLine(){
    const le=S.profile.lastExport,g=le?diffDays(le,today()):null,old=S.weights.length+S.shots.length>0&&(g==null||g>30);
    const txt=g==null?"henüz yedek almadın":g===0?"son yedek bugün":`son yedek ${g} gün önce`;
-@@ -3776,7 +3802,7 @@
+@@ -3776,7 +3804,7 @@
    st.textContent="Rapor hazırlanıyor…";
    try{try{await document.fonts.ready}catch(_){}
      const pages=rpPages().map(cv=>{const b64=cv.toDataURL("image/jpeg",.86).split(",")[1],bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return {w:cv.width,h:cv.height,data:u}});
@@ -227,7 +229,7 @@
    }catch(e){st.textContent=dlMsg(e)}
  }
  function dataCard(){
-@@ -4950,7 +4976,9 @@
+@@ -4950,7 +4978,9 @@
    ${remCard()}
    ${themeCard()}
    ${dataCard()}
@@ -238,7 +240,7 @@
    <p class="muted" style="font-size:12.5px;margin:0">Hafif kişisel bir takip aracıdır; tıbbi bir cihaz değildir, teşhis koymaz ve tıbbi tavsiye vermez. İlaç, doz ve hedeflerin için her zaman doktoruna danış. Tahmini ilaç düzeyi ve döngü evreleri genel bir modele dayanır.</p>
    <p class="muted" style="font-size:12.5px;margin:0">${mode==="db"?"Kayıtların Claude hesabında, yalnızca senin görebileceğin bir alanda tutuluyor. iPhone'da ve bilgisayarda aynı veriyi görürsün.":"Kayıtlar şu an sadece bu cihazda. Claude uygulamasında giriş yapmış olarak açarsan hesabına taşınır."}</p></section>`;
  }
-@@ -5060,7 +5088,7 @@
+@@ -5060,7 +5090,7 @@
      if(!a||!a.available){if(IOS()){m.textContent="Bu cihazda Apple Sağlık kullanılamıyor.";return}m.textContent="Bu telefonda Health Connect bulunamadı. Play Store'dan “Health Connect” uygulamasını yükleyip tekrar dene.";try{await H.openHealthConnectSettings()}catch(_){}return}
      const r=await H.requestAuthorization({read:HC_READ});
      if(!r||!(r.readAuthorized||[]).includes("steps")){m.textContent=`Adım izni verilmedi. Bağlanmak için ${HCN()} penceresinde Adımlar'a izin ver.`;return}
@@ -247,7 +249,7 @@
    }catch(e){m.textContent="Bağlanılamadı: "+(e&&e.message||"bilinmeyen hata")}
  }
  async function psEnable(){
-@@ -5117,6 +5145,70 @@
+@@ -5117,6 +5147,78 @@
  const remOn=()=>!!(S.profile.rem&&S.profile.rem.on);
  const BELL=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>`;
  const atOf=(d,hm)=>{const x=toD(d);const[h,m]=String(hm||"09:00").split(":").map(Number);x.setHours(h||0,m||0,0,0);return x};
@@ -278,6 +280,14 @@
 +      if(!(r.ok||r.status===400))break; /* 400: sunucu reddetti, tekrar denemenin anlamı yok */
 +      const gid=new Set(parca.map(x=>x.k));sayYaz(sayKuyruk().filter(x=>!gid.has(x.k)));if(arka)break}
 +  }catch(_){}finally{sayMesgul=false}}
++/* Android kurulum kaynağı: Play referrer metni yalnızca burada sınıflandırılır; metnin kendisi, gclid ve diğer parametreler saklanmaz, gönderilmez */
++function sayKaynakSinif(ref){try{const q=new URLSearchParams(String(ref||"")),src=(q.get("utm_source")||"").toLowerCase().trim(),med=(q.get("utm_medium")||"").toLowerCase().trim();
++  if(SAY_KAYNAK.includes(src))return src;
++  if(q.has("gclid")||q.has("gbraid")||q.has("wbraid")||((src==="google-play"||src==="google")&&["cpc","paid","ppc"].includes(med)))return "google_ads";
++  if(!String(ref||"").trim()||((src==="google-play"||src==="(not set)")&&(med===""||med==="organic"||med==="(not set)")))return "organik";
++  return "diger"}catch(_){return "diger"}}
++async function sayKaynakOku(){if(!NATIVE()||IOS()||sayKaynakDeger!==null)return;try{const W=window.Capacitor.Plugins.HafifWidget;if(!W||!W.kaynak)return;
++  const r=await Promise.race([W.kaynak(),new Promise((_,red)=>setTimeout(()=>red(0),5000))]);sayKaynakDeger=sayKaynakSinif(r&&r.referrer)}catch(_){}}
 +function sayAcilis(){try{if(!loaded||!sayAcik())return;const g=today();if(localStorage.getItem(SAY_A)===g)return;localStorage.setItem(SAY_A,g);say("acilis")}catch(_){}}
 +/* kayıtlar tek yerden: her kaydetmede veri önceki hâliyle karşılaştırılır, yeni eklenen kaydın yalnızca TÜRÜ sayılır.
 +   Health Connect / Apple Sağlık'tan gelen tartılar ve yedekten geri yükleme sayılmaz. */
@@ -318,7 +328,7 @@
  function remBuild(){
    const R=rem(),L=[],now=Date.now()+60000,add=(id,at,title,body,type,extra)=>{if(at.getTime()>now)L.push({id,title,body,schedule:{at,allowWhileIdle:true},isExactNotification:false,actionTypeId:type,extra:extra||{}})};
    if(SHOTS()&&(R.shot||R.shotEve)){const P=pkState();const nx=P.next;
-@@ -5159,7 +5251,13 @@
+@@ -5159,7 +5261,13 @@
    if(R.backup&&S.weights.length+S.shots.length>0){const le=S.profile.lastExport,f=[...S.weights,...S.shots].map(x=>x.date).sort()[0];
      const due=le?addDays(le,30):addDays(f,14);let d=due>today()?due:today();for(let i=0;i<7&&toD(d).getDay()!==0;i++)d=addDays(d,1);
      const g=le?diffDays(le,d):null;add(6000,atOf(d,"20:00"),"Yedeğini al",g!=null?`Son yedek dosyan ${g} gün önce. Bir dakikada yeni bir yedek al.`:"Verilerini güvenceye al: Ayarlar'dan bir dakikada yedek dosyası al.","YEDEK",{tab:"ayar"})}
@@ -333,7 +343,7 @@
  }
  let remT=null,remBusy=false,remTypes=false,REMST=null,remSig="";
  /* Black Friday bildirimleri: sabit ID (9950, 9951; hatırlatıcılar 9000'in altını yeniden kurar, dokunmaz). Zaten bekleyen tekrar kurulmaz,
-@@ -5256,6 +5354,7 @@
+@@ -5256,6 +5364,7 @@
    const t=v.querySelector("[data-rem-time]");if(t)t.addEventListener("change",e=>upd("weighTime",e.target.value||"07:30"));
  }
  function remAction(a){
@@ -341,7 +351,7 @@
    const id=a.actionId,n=a.notification||{},x=n.extra||{};
    const go=t=>{tab=t;ANIM=true;closeSheet();window.scrollTo(0,0)};
    if(id==="ertele"){const N=LN();if(N)N.schedule({notifications:[{id:9000+Math.floor(Math.random()*900),title:n.title,body:n.body,actionTypeId:n.actionTypeId,extra:x,schedule:{at:new Date(Date.now()+36e5),allowWhileIdle:true},isExactNotification:false}]});toast("1 saat sonra tekrar hatırlatılacak");return}
-@@ -5309,7 +5408,7 @@
+@@ -5309,7 +5418,7 @@
      </div>
      <div class="obgrow"></div>
      <label class="obtos"><input type="checkbox" id="obTos" ${OB.tos?"checked":""}><span>Hafif kişisel bir takip aracıdır; <b>tıbbi tavsiye vermez</b>. İlacımı, dozumu ve hedeflerimi doktorumla belirlerim.</span></label>
@@ -350,16 +360,16 @@
      <button type="button" class="btn" data-ob="next" ${OB.tos?"":"disabled"}>Başlayalım</button>
      <label class="oblink" id="obRestoreL" style="${OB.tos?"":"opacity:.4;pointer-events:none"}">Yedek dosyam var, geri yükle<input type="file" id="obFile" accept=".json,application/json" hidden></label>
      <p class="obhint" id="obMsg" role="status" style="margin-top:8px"></p>`;
-@@ -5388,7 +5487,7 @@
+@@ -5388,7 +5497,7 @@
  }
  function obGo(d){obCollect();const st=obSteps(),i=st.indexOf(OB.step);const n=st[Math.max(0,Math.min(st.length-1,i+d))];if(n===OB.step)return;OB.step=n;renderOnb(d)}
  function obBack(){obGo(-1)}
 -function openOnboard(){
-+function openOnboard(){say("kurulum_basladi");
++function openOnboard(){say("kurulum_basladi");sayKaynakOku();
    OB={step:1,uses:null,dose:"2,5",doseX:"",nth:null,nthX:"",day:null,last:"",time:"09:00",drug:"",kg:"",goal:"",h:"",age:"",sex:null,prot:"",water:"",remAdim:!!(LN()&&!remOn())};
    const o=document.createElement("div");o.id="onb";o.className="onb";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Hafif'e hoş geldin");
    document.body.appendChild(o);
-@@ -5400,8 +5499,8 @@
+@@ -5400,8 +5509,8 @@
      if(b.dataset.obDay!=null){obCollect();OB.day=+b.dataset.obDay;OB.last=lastDow(OB.day);renderOnb();return}
      if(b.dataset.obSex!=null){obCollect();OB.sex=b.dataset.obSex;o.querySelectorAll("[data-ob-sex]").forEach(x=>x.classList.toggle("on",x===b));return}
      const a=b.dataset.ob;
@@ -370,7 +380,7 @@
      else if(a==="finish")finishOnboard();
    });
    o.addEventListener("change",e=>{if(e.target.id==="obTos"){OB.tos=e.target.checked;o.querySelector('[data-ob="next"]').disabled=!OB.tos;const l=$("#obRestoreL");if(l)l.style.cssText=OB.tos?"":"opacity:.4;pointer-events:none"}});
-@@ -5411,7 +5510,7 @@
+@@ -5411,7 +5520,7 @@
  function finishOnboard(){
    obCollect();
    const P=S.profile, k=num(OB.kg), g=num(OB.goal), h=num(OB.h), age=num(OB.age), pr=num(OB.prot), wa=num(OB.water);
@@ -379,11 +389,11 @@
    if(P.usesShots){
      P.drug=(OB.drug||"").trim()||null; P.intervalDays=P.intervalDays||7;
      const dose=OB.dose==="x"?num(OB.doseX):num(OB.dose);
-@@ -5427,14 +5526,15 @@
+@@ -5427,14 +5536,15 @@
    if(OB.sex)P.sex=OB.sex;
    if(pr!=null&&pr>0)P.proteinGoal=Math.round(pr);else if(k!=null&&k>=20&&k<=400&&P.proteinGoal==null)P.proteinGoal=Math.round(k*1.35/5)*5;
    if(wa!=null&&wa>0)P.waterGoal=Math.round(wa);else if(P.waterGoal==null)P.waterGoal=2500;
-+  say("kurulum_bitti",{igne:P.usesShots?"evet":"hayir",hedef:P.goalWeight!=null?"var":"yok",yedekten:"hayir"});
++  say("kurulum_bitti",Object.assign({igne:P.usesShots?"evet":"hayir",hedef:P.goalWeight!=null?"var":"yok",yedekten:"hayir"},sayKaynakDeger?{kaynak:sayKaynakDeger}:{}));
    save(); const o=$("#onb"); if(o)o.remove(); OB=null; tab="ozet"; ANIM=true; render(); window.scrollTo(0,0);
  }
  function obRestore(e){
@@ -393,11 +403,11 @@
 -      S=Object.assign(JSON.parse(JSON.stringify(DEFAULT)),d); S.profile=Object.assign({},S.profile,{onboarded:true,disclaimer:S.profile.disclaimer||today()});
 -      save(); photosIn(j.photos).then(()=>{if(tab==="kilo")render()}); const o=$("#onb"); if(o)o.remove(); OB=null; tab="ozet"; ANIM=true; render(); toast(`Yedek yüklendi · ${d.weights.length} tartı`)}
 +      S=Object.assign(JSON.parse(JSON.stringify(DEFAULT)),d); S.profile=Object.assign({},S.profile,{onboarded:true,disclaimer:S.profile.disclaimer||today(),sayimNotu:1});
-+      sayOnceki=null;say("kurulum_bitti",{igne:S.profile.usesShots===false?"hayir":"evet",hedef:S.profile.goalWeight!=null?"var":"yok",yedekten:"evet"});save(); photosIn(j.photos).then(()=>{if(tab==="kilo")render()}); const o=$("#onb"); if(o)o.remove(); OB=null; tab="ozet"; ANIM=true; render(); toast(`Yedek yüklendi · ${d.weights.length} tartı`)}
++      sayOnceki=null;say("kurulum_bitti",Object.assign({igne:S.profile.usesShots===false?"hayir":"evet",hedef:S.profile.goalWeight!=null?"var":"yok",yedekten:"evet"},sayKaynakDeger?{kaynak:sayKaynakDeger}:{}));save(); photosIn(j.photos).then(()=>{if(tab==="kilo")render()}); const o=$("#onb"); if(o)o.remove(); OB=null; tab="ozet"; ANIM=true; render(); toast(`Yedek yüklendi · ${d.weights.length} tartı`)}
      catch(_){st.textContent="Bu dosya bir Hafif yedeği değil. “Yedek dosyası indir” ile alınan .json dosyasını seç."}};
    rd.readAsText(f); e.target.value="";
  }
-@@ -5527,7 +5627,7 @@
+@@ -5527,7 +5637,7 @@
        if(S.profile.startWeight==null&&S.weights.length===1)S.profile.startWeight=v;
        save(); closeSheet(); toast(low?"Kilo kaydedildi · en düşük tartın":"Kilo kaydedildi");
        /* yeni en düşük tartı: rozet kutlaması açılmadıysa değerlendirme penceresi için iyi an */
@@ -406,7 +416,7 @@
      });
    } else {
      let site=ssite;
-@@ -5546,7 +5646,7 @@
+@@ -5546,7 +5656,7 @@
        if(k!=null&&k>=20&&k<=400){S.weights.push({id:uid(),date,kg:k,note:"iğne günü",t:Date.now()});if(S.profile.startWeight==null)S.profile.startWeight=k}
        let pm="";const P=S.profile;if(P.penLeft!=null&&P.penLeft>0){P.penLeft--;pm=P.penLeft===0?" · kalemin bitti":P.penLeft===1?" · kalemde son doz kaldı":` · kalemde ${P.penLeft} doz kaldı`}
        const ilkIgne=!P.reviewShot;if(ilkIgne)P.reviewShot=today();

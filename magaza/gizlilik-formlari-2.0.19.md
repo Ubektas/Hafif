@@ -37,3 +37,10 @@ Diğer bütün türler (Konum, Kişisel bilgiler, Sağlık ve fitness, Uygulama 
 `magaza/gizlilik/index.html` güncellendi ("Anonim kullanım istatistikleri" bölümü, Kısaca, saklama, paylaşım, silme, izinler; tarih 1 Aralık 2026).
 Yayını: `Ubektas/hafif-gizlilik` reposundaki `index.html` bu dosyayla değiştirilir (GitHub Pages birkaç dakikada yayınlar).
 **Uygulama 2.0.19 mağazaya gönderilmeden önce yayında olmalı.**
+
+## Kaynak ölçümü (EK)
+- **Instagram biyografisine konacak bağlantı:** `https://hafif-sayac.<alt-ad>.workers.dev/git/instagram`. iPhone'dan tıklayan App Store'a, Android'den tıklayan Play'e, bilgisayardan tıklayan indirme sayfasına gider.
+- Diğer kaynaklar için aynı bağlantının sonu değişir: `/git/bio`, `/git/tiktok`, `/git/uretici-1` … `/git/uretici-10`, `/git/web`, `/git/instagram-ios`, `/git/instagram-android`.
+- **iPhone kurulum kaynağı:** App Store Connect → Analytics → Acquisition → Campaigns raporunda "instagram" kampanyası olarak görünür. Bunun için Apple "provider token" (`pt`) değeri `wrangler.toml` → `APPLE_PT`'ye yazılır.
+- **Play Veri güvenliği formu:** değişiklik yok. Kurulum kaynağı yine "Uygulama etkileşimleri" kapsamında, anonim ve sınıflandırılmış.
+- **App Store gizlilik etiketi:** değişiklik yok (iPhone'da kurulum kaynağı okunmuyor).

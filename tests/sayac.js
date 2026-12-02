@@ -7,14 +7,14 @@ const { DatabaseSync } = require('node:sqlite');
 const ROOT = path.resolve(__dirname, '..'), KOPYA = path.join(os.tmpdir(), 'hafif-sayac-test.html'), URL_ = 'file://' + KOPYA;
 const SUNUCU = 'https://sayac.test/v1/o';
 { const h = fs.readFileSync(path.join(ROOT, 'www/index.html'), 'utf8'), son = h.lastIndexOf('})();');
-  fs.writeFileSync(KOPYA, h.slice(0, son) + 'window.__hf={render,save,closeSheet,openSheet,setSel,openPaywall,showCelebration,sayGonder,remBuild,remSchedule,askReview,doRestore,set pendingRestore(v){pendingRestore=v},get S(){return S},setTab(t){tab=t},get tab(){return tab}};\n' + h.slice(son)); }
+  fs.writeFileSync(KOPYA, h.slice(0, son) + 'window.__hf={sayKaynakSinif,render,save,closeSheet,openSheet,setSel,openPaywall,showCelebration,sayGonder,remBuild,remSchedule,askReview,doRestore,set pendingRestore(v){pendingRestore=v},get S(){return S},setTab(t){tab=t},get tab(){return tab}};\n' + h.slice(son)); }
 
 let gecen = 0, kalan = 0;
 const ok = (ad, k, d) => { k ? gecen++ : kalan++; console.log(k ? '✓' : '✗', ad, !k && d !== undefined ? '→ ' + JSON.stringify(d).slice(0, 400) : ''); };
 const gun = (z, n) => { const x = new Date(z + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
 const T0 = '2026-12-08';   // Salı
 
-function sahte({ izin, ios, abone }) {
+function sahte({ izin, ios, abone, ref }) {
   window.__bf = { review: 0, istek: 0 }; const pend = new Map(); window.__pend = pend; window.__listeners = {};
   let perm = izin;
   const LN = { registerActionTypes: async () => ({}), checkPermissions: async () => ({ display: perm }),
@@ -24,7 +24,7 @@ function sahte({ izin, ios, abone }) {
   window.__acilan = []; window.open = u => { window.__acilan.push(u); return null; };
   window.Capacitor = { isNativePlatform: () => true, getPlatform: () => ios ? 'ios' : 'android',
     Plugins: { LocalNotifications: LN, InAppReview: { requestReview: async () => { window.__bf.review++; } }, App: { getLaunchUrl: async () => ({}), exitApp() {}, addListener() { return { remove() {} }; } },
-      HafifWidget: { refresh: async () => {}, ortam: async () => ({ debug: true }), count: async () => ({ count: 0 }), pin: async () => ({ supported: false }) } },
+      HafifWidget: { refresh: async () => {}, ortam: async () => ({ debug: true }), kaynak: async () => { window.__refOkundu = (window.__refOkundu || 0) + 1; if (ref === undefined) throw new Error('yok'); return { referrer: ref }; }, count: async () => ({ count: 0 }), pin: async () => ({ supported: false }) } },
     addListener: (p, ev, fn) => { window.__listeners[ev] = fn; return { remove() {} }; } };
   const faz = m => ({ price: (m / 1e6).toFixed(2).replace('.', ',') + ' ₺', priceMicros: m, currency: 'TRY', billingPeriod: 'P1Y', paymentMode: 'PayAsYouGo' });
   const offer = (id, m) => ({ id, pricingPhases: [faz(m)], order: async () => window.__siparis === 'iptal' ? { code: 6777006, message: 'iptal' } : window.__siparis === 'hata' ? { code: 1, message: 'x' } : undefined });
@@ -45,7 +45,7 @@ function d1() { db = new DatabaseSync(':memory:'); db.exec(fs.readFileSync(path.
   return { prepare: prep, batch: async L => { for (const s of L) await s.run(); return []; } }; }
 const sunucuSatir = () => db.prepare('SELECT olay, p, v, g, h, ek, adet FROM sayac ORDER BY olay, ek').all().map(x => ({ ...x }));
 
-async function ac(b, { zaman, S, izin = 'granted', ios = false, abone = false, ag = 'acik' }) {
+async function ac(b, { zaman, S, izin = 'granted', ios = false, abone = false, ag = 'acik', ref }) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
   const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
   const istekler = []; const durum = { ag };
@@ -57,7 +57,7 @@ async function ac(b, { zaman, S, izin = 'granted', ios = false, abone = false, a
   });
   await p.clock.setFixedTime(new Date(zaman));
   await p.addInitScript(S => { if (S && !localStorage.getItem('doz-defteri')) localStorage.setItem('doz-defteri', JSON.stringify(S)); }, S || null);
-  await p.addInitScript(sahte, { izin, ios, abone });
+  await p.addInitScript(sahte, { izin, ios, abone, ref });
   await p.goto(URL_); await p.waitForSelector('#view', { state: 'attached' });
   await p.evaluate(() => document.dispatchEvent(new Event('deviceready'))); await p.waitForTimeout(1500);
   return { p, ctx, hatalar, istekler, durum };
@@ -271,6 +271,29 @@ const topla = async p => { for (const o of await olaylar(p)) TUM.push(o); };
     ok(`${ios ? 'iPhone' : 'Android'}: dokununca https://www.instagram.com/hafifapp/ sisteme açtırılıyor (yüklüyse Instagram uygulaması)`, JSON.stringify(ac2) === '["https://www.instagram.com/hafifapp/"]', ac2);
     ok(`${ios ? 'iPhone' : 'Android'}: sayım ozellik ad=instagram (değerlendirme sayılmıyor)`, O.filter(x => x.e === 'ozellik' && x.ad === 'instagram').length === 1 && !O.some(x => x.e === 'degerlendirme'), O);
     await topla(p); ok('sayfa hatası yok', !hatalar.length, hatalar); await ctx.close(); }
+
+  // 9c) Kurulum kaynağı (Android Play referrer → sınıflandırılmış değer)
+  { const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', S: hesap(gun(T0, -5)), ag: 'kapali' });
+    const ornek = [['utm_source=instagram&utm_medium=link', 'instagram'], ['utm_source=uretici-3&utm_medium=link', 'uretici-3'], ['utm_source=INSTAGRAM-IOS', 'instagram-ios'],
+      ['gclid=Cj0KCQiA_abc123&utm_source=google-play', 'google_ads'], ['utm_source=google-play&utm_medium=cpc', 'google_ads'], ['gbraid=0AAAA', 'google_ads'],
+      ['utm_source=google-play&utm_medium=organic', 'organik'], ['', 'organik'], ['utm_source=(not%20set)&utm_medium=(not%20set)', 'organik'],
+      ['utm_source=facebook&utm_medium=social', 'diger'], ['rastgele metin', 'diger'], ['utm_source=uretici-11', 'diger']];
+    const sonuc = await p.evaluate(L => L.map(([r]) => window.__hf.sayKaynakSinif(r)), ornek);
+    const yanlis = ornek.filter((x, i) => sonuc[i] !== x[1]).map((x, i) => [x[0], sonuc[ornek.indexOf(x)]]);
+    ok(`kurulum kaynağı sınıflandırması: ${ornek.length} örnek (Instagram, üretici, Google Ads/gclid, organik, diğer)`, !yanlis.length, yanlis); await ctx.close(); }
+  for (const [ref, bek] of [['utm_source=instagram&utm_medium=link', 'instagram'], ['gclid=Cj0KCQiA_GIZLI123&utm_source=google-play&utm_medium=cpc', 'google_ads'], [undefined, null]]) {
+    GONDERILEN.length = 0; const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', izin: 'granted', ref, ag: 'kapali' });
+    await p.check('#obTos'); await p.click('[data-ob="next"]'); await p.click('[data-ob-uses="0"]'); await p.click('[data-ob="next"]'); await p.fill('#obKg', '96'); await p.click('[data-ob="next"]');
+    if (await p.$('[data-ob="remon"]')) { await p.click('[data-ob="remon"]'); await p.waitForTimeout(400); }
+    await p.click('[data-ob="finish"]'); await p.waitForTimeout(600);
+    const O = await olaylar(p), kb = O.find(x => x.e === 'kurulum_bitti'), ham = JSON.stringify(await kuyruk(p)) + JSON.stringify(await p.evaluate(() => ({ ...localStorage })));
+    ok(`kurulum_bitti.kaynak = ${bek || '(yok: referrer okunamadı)'}; referrer yalnızca bir kez okundu`, kb && (bek ? kb.kaynak === bek : !('kaynak' in kb)) && (await p.evaluate(() => window.__refOkundu)) === 1, kb);
+    ok('ham referrer, gclid ve utm metni telefonda da kuyrukta da yok', !/gclid|GIZLI123|utm_source|utm_medium|Cj0KCQ/.test(ham));
+    await topla(p); await ctx.close(); }
+  { const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', ios: true, ref: 'utm_source=instagram', ag: 'kapali' }); await p.waitForTimeout(300);
+    ok('iPhone\'da kurulum kaynağı okunmuyor (Apple Campaigns raporu kullanılır)', !(await p.evaluate(() => window.__refOkundu))); await ctx.close(); }
+  { const h = fs.readFileSync(path.join(ROOT, 'www/index.html'), 'utf8'); const m = /const SAY_KAYNAK=(\[[^\]]*\])/.exec(h);
+    ok('uygulamadaki kaynak listesi sunucudakiyle aynı', m && JSON.stringify(JSON.parse(m[1])) === JSON.stringify(IZ.KAYNAKLAR), m && m[1]); }
 
   // 10) iPhone platformu ve mağaza derlemesi (adres boş → hiçbir şey gönderilmez)
   { d1.env = d1(); const { p, ctx, istekler } = await ac(b, { zaman: T0 + 'T10:00:00', S: hesap(gun(T0, -5)), ios: true });

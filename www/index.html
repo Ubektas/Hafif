@@ -1261,7 +1261,9 @@ let chain=Promise.resolve(), timer=null, lastSent=null, holdUntil=0;
 const SAY_SURUM="2.0.19";
 const SAY_URL=""; /* mağaza derlemesinde Cloudflare adresi: https://hafif-sayac.<hesap>.workers.dev/v1/o (boşsa hiçbir şey gönderilmez) */
 const SAY_Q="hf-say-q",SAY_A="hf-say-acilis",SAY_MAX=200,SAY_GUN=7*864e5;
-let sayP=null,saySira=0,sayMesgul=false,sayOnceki=null,sayGunSecildi=false;
+let sayP=null,saySira=0,sayMesgul=false,sayOnceki=null,sayGunSecildi=false,sayKaynakDeger=null;
+/* bağlantı kaynakları: sunucudaki KAYNAKLAR ile aynı (sunucu/sayac/src/izinler.js) */
+const SAY_KAYNAK=["instagram","instagram-ios","instagram-android","bio","uretici-1","uretici-2","uretici-3","uretici-4","uretici-5","uretici-6","uretici-7","uretici-8","uretici-9","uretici-10","tiktok","web"];
 const sayAcik=()=>S.profile.sayim!==false;
 const SAY_BILDIRIM=id=>id>=8000&&id<=8008?"ilk_hafta_"+(id-8000):id===8100||id===8101?"donus":id>=1000&&id<2000?"igne":id>=2000&&id<3000?"takviye":id>=3000&&id<4000?"su":id>=4000&&id<5000?"protein":id>=5000&&id<5300?"tarti":id>=5300&&id<5400?"haftalik":id>=6000&&id<7000?"yedek":id>=7000&&id<8000?"kalem":id===9950||id===9951?"bf":null;
 const SAY_TUR_GRUP={IGNE:"igne",SUPP:"takviye",SU:"su",PROT:"protein",TARTI:"tarti",YEDEK:"yedek"};
@@ -5138,6 +5140,14 @@ async function sayGonder(arka){
       if(!(r.ok||r.status===400))break; /* 400: sunucu reddetti, tekrar denemenin anlamı yok */
       const gid=new Set(parca.map(x=>x.k));sayYaz(sayKuyruk().filter(x=>!gid.has(x.k)));if(arka)break}
   }catch(_){}finally{sayMesgul=false}}
+/* Android kurulum kaynağı: Play referrer metni yalnızca burada sınıflandırılır; metnin kendisi, gclid ve diğer parametreler saklanmaz, gönderilmez */
+function sayKaynakSinif(ref){try{const q=new URLSearchParams(String(ref||"")),src=(q.get("utm_source")||"").toLowerCase().trim(),med=(q.get("utm_medium")||"").toLowerCase().trim();
+  if(SAY_KAYNAK.includes(src))return src;
+  if(q.has("gclid")||q.has("gbraid")||q.has("wbraid")||((src==="google-play"||src==="google")&&["cpc","paid","ppc"].includes(med)))return "google_ads";
+  if(!String(ref||"").trim()||((src==="google-play"||src==="(not set)")&&(med===""||med==="organic"||med==="(not set)")))return "organik";
+  return "diger"}catch(_){return "diger"}}
+async function sayKaynakOku(){if(!NATIVE()||IOS()||sayKaynakDeger!==null)return;try{const W=window.Capacitor.Plugins.HafifWidget;if(!W||!W.kaynak)return;
+  const r=await Promise.race([W.kaynak(),new Promise((_,red)=>setTimeout(()=>red(0),5000))]);sayKaynakDeger=sayKaynakSinif(r&&r.referrer)}catch(_){}}
 function sayAcilis(){try{if(!loaded||!sayAcik())return;const g=today();if(localStorage.getItem(SAY_A)===g)return;localStorage.setItem(SAY_A,g);say("acilis")}catch(_){}}
 /* kayıtlar tek yerden: her kaydetmede veri önceki hâliyle karşılaştırılır, yeni eklenen kaydın yalnızca TÜRÜ sayılır.
    Health Connect / Apple Sağlık'tan gelen tartılar ve yedekten geri yükleme sayılmaz. */
@@ -5453,7 +5463,7 @@ function renderOnb(dir){
 }
 function obGo(d){obCollect();const st=obSteps(),i=st.indexOf(OB.step);const n=st[Math.max(0,Math.min(st.length-1,i+d))];if(n===OB.step)return;OB.step=n;renderOnb(d)}
 function obBack(){obGo(-1)}
-function openOnboard(){say("kurulum_basladi");
+function openOnboard(){say("kurulum_basladi");sayKaynakOku();
   OB={step:1,uses:null,dose:"2,5",doseX:"",nth:null,nthX:"",day:null,last:"",time:"09:00",drug:"",kg:"",goal:"",h:"",age:"",sex:null,prot:"",water:"",remAdim:!!(LN()&&!remOn())};
   const o=document.createElement("div");o.id="onb";o.className="onb";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Hafif'e hoş geldin");
   document.body.appendChild(o);
@@ -5492,7 +5502,7 @@ function finishOnboard(){
   if(OB.sex)P.sex=OB.sex;
   if(pr!=null&&pr>0)P.proteinGoal=Math.round(pr);else if(k!=null&&k>=20&&k<=400&&P.proteinGoal==null)P.proteinGoal=Math.round(k*1.35/5)*5;
   if(wa!=null&&wa>0)P.waterGoal=Math.round(wa);else if(P.waterGoal==null)P.waterGoal=2500;
-  say("kurulum_bitti",{igne:P.usesShots?"evet":"hayir",hedef:P.goalWeight!=null?"var":"yok",yedekten:"hayir"});
+  say("kurulum_bitti",Object.assign({igne:P.usesShots?"evet":"hayir",hedef:P.goalWeight!=null?"var":"yok",yedekten:"hayir"},sayKaynakDeger?{kaynak:sayKaynakDeger}:{}));
   save(); const o=$("#onb"); if(o)o.remove(); OB=null; tab="ozet"; ANIM=true; render(); window.scrollTo(0,0);
 }
 function obRestore(e){
@@ -5500,7 +5510,7 @@ function obRestore(e){
   const rd=new FileReader(); rd.onload=()=>{try{const j=JSON.parse(rd.result);const d=j&&j.data?j.data:j;
       if(!d||!Array.isArray(d.weights)||!Array.isArray(d.shots))throw 0;
       S=Object.assign(JSON.parse(JSON.stringify(DEFAULT)),d); S.profile=Object.assign({},S.profile,{onboarded:true,disclaimer:S.profile.disclaimer||today(),sayimNotu:1});
-      sayOnceki=null;say("kurulum_bitti",{igne:S.profile.usesShots===false?"hayir":"evet",hedef:S.profile.goalWeight!=null?"var":"yok",yedekten:"evet"});save(); photosIn(j.photos).then(()=>{if(tab==="kilo")render()}); const o=$("#onb"); if(o)o.remove(); OB=null; tab="ozet"; ANIM=true; render(); toast(`Yedek yüklendi · ${d.weights.length} tartı`)}
+      sayOnceki=null;say("kurulum_bitti",Object.assign({igne:S.profile.usesShots===false?"hayir":"evet",hedef:S.profile.goalWeight!=null?"var":"yok",yedekten:"evet"},sayKaynakDeger?{kaynak:sayKaynakDeger}:{}));save(); photosIn(j.photos).then(()=>{if(tab==="kilo")render()}); const o=$("#onb"); if(o)o.remove(); OB=null; tab="ozet"; ANIM=true; render(); toast(`Yedek yüklendi · ${d.weights.length} tartı`)}
     catch(_){st.textContent="Bu dosya bir Hafif yedeği değil. “Yedek dosyası indir” ile alınan .json dosyasını seç."}};
   rd.readAsText(f); e.target.value="";
 }

@@ -8,12 +8,15 @@ export const HAFTA = /^20\d\d-W(0[1-9]|[1-4]\d|5[0-3])$/;      // ISO kurulum ha
 export const GUN_KOVA = ['31-60', '60+'];                       // 0–30 tam sayı, sonrası kova
 
 const EH = ['evet', 'hayir'];
+/* bağlantı kaynakları (/git/<kaynak> ve Android kurulum kaynağı): yalnızca bu adlar; başka her şey "diger" */
+export const KAYNAKLAR = ['instagram', 'instagram-ios', 'instagram-android', 'bio', ...Array.from({ length: 10 }, (_, i) => 'uretici-' + (i + 1)), 'tiktok', 'web'];
+export const KURULUM_KAYNAK = [...KAYNAKLAR, 'google_ads', 'organik', 'diger'];
 const ILK_HAFTA_GRUP = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(n => 'ilk_hafta_' + n);
 
 // olay → { alan: [izinli değerler] }; "?" ile başlayan alan isteğe bağlı
 export const OLAYLAR = {
   kurulum_basladi: {},
-  kurulum_bitti: { igne: EH, hedef: ['var', 'yok'], yedekten: EH },
+  kurulum_bitti: { igne: EH, hedef: ['var', 'yok'], yedekten: EH, '?kaynak': KURULUM_KAYNAK },   // kaynak yalnızca Android (Play kurulum kaynağı, sınıflandırılmış)
   hatirlatici_adimi: { sonuc: ['acildi', 'reddedildi', 'simdi_degil'] },
   acilis: {},
   kayit: { tur: ['kilo', 'su', 'protein', 'ogun', 'igne', 'takviye', 'olcu', 'yan_etki', 'istah', 'foto', 'not', 'egzersiz'], gecmis: EH },

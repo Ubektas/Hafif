@@ -106,3 +106,36 @@ test('CORS ön isteği ve bilinmeyen yol', async () => {
   assert.equal(r.status, 204); assert.equal(r.headers.get('access-control-allow-origin'), '*');
   assert.equal((await worker.fetch(new Request('https://x/'), {}, {}, T)).status, 404);
 });
+
+test('/git/<kaynak>: iPhone → App Store (pt, ct), Android → Play (utm_source), masaüstü → indirme sayfası; sayaç artar', async () => {
+  _hizSifirla(); const { db, DB } = d1(); const env = { DB, APPLE_PT: '123456789' };
+  const UA = { ios: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Instagram 350.0', and: 'Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 Instagram 350.0 Android', pc: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130' };
+  const git = (y, ua, ip = '198.51.100.9') => worker.fetch(new Request('https://x/git/' + y, { headers: { 'user-agent': ua, 'cf-connecting-ip': ip } }), env, {}, T);
+  const a = await git('instagram', UA.ios), b = await git('instagram', UA.and), c = await git('instagram', UA.pc);
+  assert.equal(a.status, 302); assert.equal(a.headers.get('location'), 'https://apps.apple.com/app/id6830226671?pt=123456789&ct=instagram&mt=8');
+  assert.equal(b.headers.get('location'), 'https://play.google.com/store/apps/details?id=com.ugurbektas.hafif&referrer=utm_source%3Dinstagram%26utm_medium%3Dlink');
+  assert.equal(c.headers.get('location'), 'https://ubektas.github.io/hafif-gizlilik/indir/');
+  await git('instagram', UA.ios);
+  const L = tumSatirlar(db).map(x => `${x.olay}|${x.p}|${x.ek}|${x.adet}`).sort();
+  assert.deepEqual(L, ['tiklama|android|kaynak=instagram|1', 'tiklama|diger|kaynak=instagram|1', 'tiklama|ios|kaynak=instagram|2']);
+});
+
+test('/git: listede olmayan kaynak "diger"; bağlantı önizleme botları ve HEAD sayılmaz; User-Agent ve IP saklanmaz', async () => {
+  _hizSifirla(); const { db, DB } = d1(); const env = { DB };
+  const r = await worker.fetch(new Request('https://x/git/<script>', { headers: { 'user-agent': 'Mozilla/5.0 (iPhone)' } }), env, {}, T);
+  assert.equal(r.headers.get('location'), 'https://apps.apple.com/app/id6830226671?ct=diger&mt=8', 'pt boşsa pt\'siz');
+  for (const ua of ['facebookexternalhit/1.1', 'WhatsApp/2.23', 'Mozilla/5.0 (compatible; Googlebot/2.1)', 'TelegramBot (like TwitterBot)'])
+    assert.equal((await worker.fetch(new Request('https://x/git/instagram', { headers: { 'user-agent': ua } }), env, {}, T)).status, 302);
+  await worker.fetch(new Request('https://x/git/instagram', { method: 'HEAD', headers: { 'user-agent': 'Mozilla/5.0 (iPhone)' } }), env, {}, T);
+  const L = tumSatirlar(db);
+  assert.deepEqual(L.map(x => x.ek + ':' + x.adet), ['kaynak=diger:1']);
+  assert.ok(!JSON.stringify(L).includes('Mozilla') && !JSON.stringify(L).includes('iPhone'));
+});
+
+test('kurulum_bitti.kaynak isteğe bağlı ve yalnızca listeden', async () => {
+  _hizSifirla(); const { DB } = d1();
+  const k = (ek) => gonder({ DB }, { o: [ol('kurulum_bitti', Object.assign({ igne: 'evet', hedef: 'var', yedekten: 'hayir' }, ek))] });
+  assert.equal((await k({})).status, 200);
+  for (const v of ['instagram', 'uretici-3', 'google_ads', 'organik', 'diger']) assert.equal((await k({ kaynak: v })).status, 200, v);
+  for (const v of ['gclid=Cj0KCQ', 'utm_source=instagram', 'facebook']) assert.equal((await k({ kaynak: v })).status, 400, v);
+});
