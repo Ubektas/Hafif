@@ -6,12 +6,12 @@ Play en fazla 500 karakter kabul eder. Aşağıdaki bloğu olduğu gibi yapışt
 
 ```
 <tr-TR>
-Ayarlar'a Instagram bağlantısı. Anonim kullanım sayımı (Ayarlar'dan kapatılabilir). Günde en fazla 2 hatırlatma bildirimi.
+Hata düzeltmeleri ve iyileştirmeler.
 </tr-TR>
 ```
 
 App Store (iPhone) için "Bu sürümdeki yenilikler":
-Ayarlar'a Instagram bağlantısı. Anonim kullanım sayımı (Ayarlar'dan kapatılabilir). Günde en fazla 2 hatırlatma bildirimi.
+Hata düzeltmeleri ve iyileştirmeler.
 
 ## 2.0.18
 
