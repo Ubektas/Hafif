@@ -61,6 +61,7 @@ Toplam 17 Kas–1 Ara: ₺4.730,43 / 871 yükleme / ₺5,43. 8.000 TL promosyonu
 - Geliştirici adı 24 Kas'ta **Ugur Bektas** olarak düzeldi (önce "ugut BEKTAS").
 
 ## Mağaza (ASO)
+- **2 Ara: Play telefon puanı 4,2** (5 puan: 4×5★ [2'si yazılı, arkadaş] + 1×1★ yorumsuz). Tablet ayrı: 4★ + 3★ (Tab S10 Lite, Tab S9 FE), yorumsuz. Tıklama→yükleme: 28 Kas %30, 29 Kas %29, 30 Kas %19, 1 Ara %26, 2 Ara 16:30 %15 → **görünen yıldızın düşmesiyle mağaza dönüşümü düşüyor olabilir** (hipotez; Play mağaza dönüşümü 2–3 gün gecikmeli). 2.0.20 adayları: tablet görünümü, tablette değerlendirme penceresi kapalı, "3. gün" tetikleyicisini kaldır, Ayarlar'da "Geri bildirim gönder".
 - **30 Kas 17:43: Play'de yıldız çıktı: 4,6★ · 5 yorum** · 500+ indirme (2.0.17 erken değerlendirme penceresinden sonra). Düşük puan hipotezi elendi; 30 Kas tıklama→yükleme düşüşü Cyber Monday/pazartesi kaynaklı sayılıyor.
 - **28 Kas 19:36: Play sayfasında "500+ indirme"** göründü (sonraki eşik 1.000+). Puan/yıldız henüz görünmüyor (yeterli değerlendirme yok → uygulama içi değerlendirme isteği önemli). Öne çıkan görselde "Fragman" düğmesi "kilo" kelimesinin üstüne biniyor → ~1 Ara görsel yenilenirken metni sola/üste al, ortayı boş bırak.
 - Ad iki mağazada **"Hafif: GLP-1 ve Kilo Takibi"** (Play 22 Kas, App Store 2.0.13 derleme 21 ile 23–24 Kas yayında). App Store alt başlık "İğne günü, doz, protein ve su"; anahtar kelimeler `zayıflama,diyet,adım,enjeksiyon,ölçü,vücut,koç,tartı,takviye,yan etki,hatırlatıcı,glp1`. Metinler: `magaza/aciklama.md`, `magaza/app-store.md`.

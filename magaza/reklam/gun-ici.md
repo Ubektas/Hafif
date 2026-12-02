@@ -28,3 +28,4 @@ Karşılaştırma kuralı (29 Kas, kullanıcı isteği): her gün içi rakamı *
 | 1 Ara Sal (bütçe ₺400) | 18:50 | ~₺298,52 | 68 | ₺4,39 |
 | 1 Ara Sal (bütçe ₺400) | 19:56 | ~₺326,80 | 76 | ₺4,30 |
 | 1 Ara Sal (bütçe ₺400) | 21:45 | ~₺368,10 | 90 | ₺4,09 |
+| 2 Ara Çar (bütçe ₺400) | 16:30 | ₺124,56 | 21 | ₺5,93 |
