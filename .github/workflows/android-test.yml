@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       betik:
-        description: 'smoke = tam emülatör testi; kontrol = 2.0.17 kontrol listesi (cihaz saati değiştirilerek); cift = çift başlık deneyi'
+        description: 'smoke = tam emülatör testi; kontrol = 2.0.17 kontrol listesi (cihaz saati değiştirilerek); cift = çift başlık deneyi; tablet = 11" tablet ekran görüntüleri'
         default: smoke
   push:
     branches: [main]
@@ -32,7 +32,7 @@ jobs:
         env:
           HAFIF_TEST_MINIFY: '1'
       - name: Yayın derlemesi (izin testi için; WebView hata ayıklaması yalnızca bu derlemede açılır)
-        if: ${{ inputs.betik != 'kontrol' && inputs.betik != 'cift' }}
+        if: ${{ inputs.betik != 'kontrol' && inputs.betik != 'cift' && inputs.betik != 'tablet' }}
         run: |
           f=app/src/main/assets/capacitor.config.json
           cp $f /tmp/cap-orj.json
@@ -62,12 +62,12 @@ jobs:
           api-level: 35
           target: google_apis
           arch: x86_64
-          profile: pixel_6
+          profile: ${{ inputs.betik == 'tablet' && 'pixel_tablet' || 'pixel_6' }}
           disable-animations: true
           emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-            if [ "${{ inputs.betik }}" = "cift" ]; then OUT=test-sonuclari node tests/android-cift.js; elif [ "${{ inputs.betik }}" = "kontrol" ]; then OUT=test-sonuclari node tests/android-kontrol.js; else OUT=test-sonuclari node tests/android-smoke.js; adb uninstall com.ugurbektas.hafif || true; adb install android/app/build/outputs/apk/release/app-release.apk; OUT=test-sonuclari node tests/android-izin.js; fi
+            if [ "${{ inputs.betik }}" = "tablet" ]; then OUT=test-sonuclari node tests/android-tablet.js; elif [ "${{ inputs.betik }}" = "cift" ]; then OUT=test-sonuclari node tests/android-cift.js; elif [ "${{ inputs.betik }}" = "kontrol" ]; then OUT=test-sonuclari node tests/android-kontrol.js; else OUT=test-sonuclari node tests/android-smoke.js; adb uninstall com.ugurbektas.hafif || true; adb install android/app/build/outputs/apk/release/app-release.apk; OUT=test-sonuclari node tests/android-izin.js; fi
       - name: Sonuçları test-sonuclari dalına kaydet
         if: always()
         run: |
@@ -75,7 +75,7 @@ jobs:
           git init -q -b test-sonuclari
           git -c user.name="github-actions" -c user.email="actions@github.com" add -A
           git -c user.name="github-actions" -c user.email="actions@github.com" commit -q -m "Emülatör testi ${GITHUB_SHA::7}"
-          B=test-sonuclari; [ "${{ inputs.betik }}" = "kontrol" ] && B=kontrol-sonuclari; [ "${{ inputs.betik }}" = "cift" ] && B=kontrol-sonuclari; git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:$B
+          B=test-sonuclari; [ "${{ inputs.betik }}" = "kontrol" ] && B=kontrol-sonuclari; [ "${{ inputs.betik }}" = "cift" ] && B=kontrol-sonuclari; [ "${{ inputs.betik }}" = "tablet" ] && B=tablet-sonuclari; git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:$B
       - uses: actions/upload-artifact@v5
         if: always()
         with:
