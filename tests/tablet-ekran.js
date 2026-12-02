@@ -4,7 +4,9 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.resolve(__dirname, '..'), KOPYA = path.join(os.tmpdir(), 'hafif-tablet.html');
 const CIKTI = path.resolve(process.argv[2] || 'tablet-cikti'); fs.mkdirSync(CIKTI, { recursive: true });
-{ const h = fs.readFileSync(path.join(ROOT, 'www/index.html'), 'utf8'), son = h.lastIndexOf('})();');
+{ let h = fs.readFileSync(path.join(ROOT, 'www/index.html'), 'utf8');
+  if (process.env.EKCSS) { const i = h.indexOf('</style>', 1000); h = h.slice(0, i) + fs.readFileSync(process.env.EKCSS, 'utf8') + h.slice(i); }   // önerilen CSS'i dene
+  const son = h.lastIndexOf('})();');
   fs.writeFileSync(KOPYA, h.slice(0, son) + 'window.__hf={render,openPaywall,setTab(t){tab=t}};\n' + h.slice(son)); }
 const kaynak = fs.readFileSync(path.join(__dirname, 'asama2.js'), 'utf8');
 // asama2.js'teki sahte() ve uzun() yardımcılarını aynen kullan
