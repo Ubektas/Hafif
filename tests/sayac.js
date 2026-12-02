@@ -21,7 +21,7 @@ function sahte({ izin, ios, abone }) {
     requestPermissions: async () => { if (perm === 'prompt') perm = window.__izinCevap || 'granted'; return { display: perm }; },
     getPending: async () => ({ notifications: [...pend.values()] }), schedule: async ({ notifications }) => { notifications.forEach(n => pend.set(+n.id, n)); return {}; },
     cancel: async ({ notifications }) => { notifications.forEach(n => pend.delete(+n.id)); } };
-  window.open = () => null;
+  window.__acilan = []; window.open = u => { window.__acilan.push(u); return null; };
   window.Capacitor = { isNativePlatform: () => true, getPlatform: () => ios ? 'ios' : 'android',
     Plugins: { LocalNotifications: LN, InAppReview: { requestReview: async () => { window.__bf.review++; } }, App: { getLaunchUrl: async () => ({}), exitApp() {}, addListener() { return { remove() {} }; } },
       HafifWidget: { refresh: async () => {}, ortam: async () => ({ debug: true }), count: async () => ({ count: 0 }), pin: async () => ({ supported: false }) } },
@@ -260,6 +260,17 @@ const topla = async p => { for (const o of await olaylar(p)) TUM.push(o); };
     if (await p.$('[data-ob="remon"]')) { await p.click('[data-ob="remon"]'); await p.waitForTimeout(400); }
     await p.click('[data-ob="finish"]'); await p.waitForTimeout(800); await p.evaluate(() => { const c = document.querySelector('#celeb'); if (c) c.remove(); window.__hf.render(); });
     ok('yeni kurulumda bilgi kartı çıkmıyor (notu kurulumda gördü)', !(await p.$('.sayk'))); await ctx.close(); }
+
+  // 9b) Ayarlar → "Bizi Instagram'da takip et" (2.0.19 EK 2)
+  for (const ios of [false, true]) { const { p, ctx, hatalar } = await ac(b, { zaman: T0 + 'T10:00:00', S: hesap(gun(T0, -5)), ios, ag: 'kapali' });
+    await p.evaluate(() => { localStorage.removeItem('hf-say-q'); window.__hf.setTab('ayar'); window.__hf.render(); });
+    const satir = await p.evaluate(() => { const r = document.querySelector('[data-rateapp]'), i = document.querySelector('[data-instagram]'); return { sonraki: r && r.nextElementSibling === i, metin: i && i.innerText.replace(/\s+/g, ' ').trim(), cizgi: i && getComputedStyle(i).borderTopWidth }; });
+    ok(`${ios ? 'iPhone' : 'Android'}: "Bizi Instagram'da takip et · @hafifapp" satırı "Hafif'i değerlendir"in hemen altında`, satir.sonraki && satir.metin.startsWith("Bizi Instagram'da takip et") && satir.metin.includes('@hafifapp') && satir.cizgi === '1px', satir);
+    await p.click('[data-instagram]'); await p.waitForTimeout(200);
+    const ac2 = await p.evaluate(() => window.__acilan), O = await olaylar(p);
+    ok(`${ios ? 'iPhone' : 'Android'}: dokununca https://www.instagram.com/hafifapp/ sisteme açtırılıyor (yüklüyse Instagram uygulaması)`, JSON.stringify(ac2) === '["https://www.instagram.com/hafifapp/"]', ac2);
+    ok(`${ios ? 'iPhone' : 'Android'}: sayım ozellik ad=instagram (değerlendirme sayılmıyor)`, O.filter(x => x.e === 'ozellik' && x.ad === 'instagram').length === 1 && !O.some(x => x.e === 'degerlendirme'), O);
+    await topla(p); ok('sayfa hatası yok', !hatalar.length, hatalar); await ctx.close(); }
 
   // 10) iPhone platformu ve mağaza derlemesi (adres boş → hiçbir şey gönderilmez)
   { d1.env = d1(); const { p, ctx, istekler } = await ac(b, { zaman: T0 + 'T10:00:00', S: hesap(gun(T0, -5)), ios: true });

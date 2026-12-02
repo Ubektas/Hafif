@@ -569,6 +569,7 @@ section{gap:16px}
 .setf{display:flex;flex-direction:column;gap:10px}.setf .fsec{margin-top:8px}.setf .fsec::after{display:none}
 .sgroup{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 .sgroup .rateapp{width:100%;border:0;border-top:0!important;background:none;font:inherit;cursor:pointer;text-align:left}
+.sgroup .instaapp{border-top:1px solid var(--line)!important}.instaapp b{font-weight:500}
 .sgroup .setr,.sgsub .setr{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--fg);font-weight:500;min-height:52px}
 .sgroup>.setr:first-child,.sgroup>.sgsub:first-child>.setr:first-child{border-top:0}
 .setr>span:first-child{min-width:0;display:flex;flex-direction:column;gap:2px}.setr small{font-size:12.5px;color:var(--muted);font-weight:400}
@@ -1264,7 +1265,7 @@ let sayP=null,saySira=0,sayMesgul=false,sayOnceki=null,sayGunSecildi=false;
 const sayAcik=()=>S.profile.sayim!==false;
 const SAY_BILDIRIM=id=>id>=8000&&id<=8008?"ilk_hafta_"+(id-8000):id===8100||id===8101?"donus":id>=1000&&id<2000?"igne":id>=2000&&id<3000?"takviye":id>=3000&&id<4000?"su":id>=4000&&id<5000?"protein":id>=5000&&id<5300?"tarti":id>=5300&&id<5400?"haftalik":id>=6000&&id<7000?"yedek":id>=7000&&id<8000?"kalem":id===9950||id===9951?"bf":null;
 const SAY_TUR_GRUP={IGNE:"igne",SUPP:"takviye",SU:"su",PROT:"protein",TARTI:"tarti",YEDEK:"yedek"};
-const SAY_LISTE=["Kurulumun bitip bitmediği ve hatırlatıcı adımındaki seçim","Uygulamanın günde bir kez açıldığı","Bir kaydın türü (ör. \"su eklendi\", \"tartı eklendi\"); miktarı ya da değeri değil","Hangi bildirime dokunulduğu","Hangi özelliğin kullanıldığı (rapor, paylaşım, widget, yedek, tema)","Rozet kazanıldığı (türü; kilosu değil)","Ödeme ekranının açıldığı ve satın almanın sonucu","Platform, uygulama sürümü, kurulumdan bu yana geçen gün ve kurulum haftası"];
+const SAY_LISTE=["Kurulumun bitip bitmediği ve hatırlatıcı adımındaki seçim","Uygulamanın günde bir kez açıldığı","Bir kaydın türü (ör. \"su eklendi\", \"tartı eklendi\"); miktarı ya da değeri değil","Hangi bildirime dokunulduğu","Hangi özelliğin kullanıldığı (rapor, paylaşım, widget, yedek, tema, Instagram bağlantısı)","Rozet kazanıldığı (türü; kilosu değil)","Ödeme ekranının açıldığı ve satın almanın sonucu","Platform, uygulama sürümü, kurulumdan bu yana geçen gün ve kurulum haftası"];
 function save(){
   sayFark();
   updTiles();
@@ -1451,6 +1452,8 @@ function openPaywall(src){
   $("#pwManage").addEventListener("click",()=>{const st=IAP();if(st&&st.manageSubscriptions)st.manageSubscriptions().catch(()=>{});else window.open("https://play.google.com/store/account/subscriptions","_blank")});
 }
 /* Ayarlar → Hafif'i değerlendir: değerlendirme penceresini değil, mağaza sayfasını açar */
+/* Ayarlar → Bizi Instagram'da takip et: sistem açar; Instagram yüklüyse uygulamada (iOS universal link, Android app link), değilse web'de */
+const INSTA_URL="https://www.instagram.com/hafifapp/";
 const STORE_IOS="https://apps.apple.com/app/id6830226671?action=write-review",STORE_PKG="com.ugurbektas.hafif",STORE_WEB="https://play.google.com/store/apps/details?id="+STORE_PKG;
 function rateApp(){say("degerlendirme",{yer:"ayarlar"});
   if(IOS()){window.open(STORE_IOS,"_blank");return}
@@ -1461,6 +1464,7 @@ function rateApp(){say("degerlendirme",{yer:"ayarlar"});
   setTimeout(()=>{document.removeEventListener("visibilitychange",vz);if(!gitti)window.open(STORE_WEB,"_blank")},1500)}
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   if(t.closest("[data-rateapp]")){rateApp();return}
+  if(t.closest("[data-instagram]")){say("ozellik",{ad:"instagram"});window.open(INSTA_URL,"_blank");return}
   if(t.closest("[data-bfx]")){e.stopPropagation();try{localStorage.setItem("hf-bf-x",today())}catch(_){}const b=t.closest(".bfband");if(b)b.remove();return}
   if(t.closest("[data-bf]"))openPaywall("bf")});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-plus]");if(b){e.stopPropagation();e.preventDefault();openPaywall("kilit")}},true);
@@ -4939,7 +4943,8 @@ function vAyar(){
   ${themeCard()}
   ${dataCard()}
   ${sayAyarHtml()}
-  <div class="sgroup"><button type="button" class="setr rateapp" data-rateapp><span>Hafif'i değerlendir ⭐</span><span class="muted" aria-hidden="true">›</span></button></div>
+  <div class="sgroup"><button type="button" class="setr rateapp" data-rateapp><span>Hafif'i değerlendir ⭐</span><span class="muted" aria-hidden="true">›</span></button>
+    <button type="button" class="setr rateapp instaapp" data-instagram aria-label="Bizi Instagram'da takip et, @hafifapp"><span><b>Bizi Instagram'da takip et</b><small>@hafifapp</small></span><span class="muted" aria-hidden="true">${UI_I('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',16)}</span></button></div>
   <p class="muted" style="font-size:12.5px;margin:0">Hafif kişisel bir takip aracıdır; tıbbi bir cihaz değildir, teşhis koymaz ve tıbbi tavsiye vermez. İlaç, doz ve hedeflerin için her zaman doktoruna danış. Tahmini ilaç düzeyi ve döngü evreleri genel bir modele dayanır.</p>
   <p class="muted" style="font-size:12.5px;margin:0">${mode==="db"?"Kayıtların Claude hesabında, yalnızca senin görebileceğin bir alanda tutuluyor. iPhone'da ve bilgisayarda aynı veriyi görürsün.":"Kayıtlar şu an sadece bu cihazda. Claude uygulamasında giriş yapmış olarak açarsan hesabına taşınır."}</p></section>`;
 }

@@ -18,7 +18,7 @@ export const OLAYLAR = {
   acilis: {},
   kayit: { tur: ['kilo', 'su', 'protein', 'ogun', 'igne', 'takviye', 'olcu', 'yan_etki', 'istah', 'foto', 'not', 'egzersiz'], gecmis: EH },
   bildirim_dokunus: { grup: [...ILK_HAFTA_GRUP, 'donus', 'igne', 'takviye', 'su', 'protein', 'tarti', 'haftalik', 'kalem', 'yedek', 'bf'] },
-  ozellik: { ad: ['pdf_rapor', 'paylas', 'gun_secici', 'grafik_araligi', 'widget_eklendi', 'health_connect', 'yedek_al', 'yedek_yukle', 'tema'] },
+  ozellik: { ad: ['pdf_rapor', 'paylas', 'gun_secici', 'grafik_araligi', 'widget_eklendi', 'health_connect', 'yedek_al', 'yedek_yukle', 'tema', 'instagram'] },
   ilk_hafta: { madde: ['tarti', 'hatirlatici', 'su', 'igne_protein', 'widget', 'tamam', 'gizlendi'] },
   rozet: { tur: ['erken', 'kilo', 'seri', 'hedef'] },
   degerlendirme: { '?tetik': ['rozet', 'en_dusuk', 'gun3', 'ilk_igne', 'pdf'], yer: ['otomatik', 'ayarlar'] },
