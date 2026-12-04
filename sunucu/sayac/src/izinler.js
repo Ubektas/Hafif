@@ -9,7 +9,7 @@ export const GUN_KOVA = ['31-60', '60+'];                       // 0–30 tam sa
 
 const EH = ['evet', 'hayir'];
 /* bağlantı kaynakları (/git/<kaynak> ve Android kurulum kaynağı): yalnızca bu adlar; başka her şey "diger" */
-export const KAYNAKLAR = ['instagram', 'instagram-ios', 'instagram-android', 'bio', ...Array.from({ length: 10 }, (_, i) => 'uretici-' + (i + 1)), 'tiktok', 'web'];
+export const KAYNAKLAR = ['instagram', 'instagram-ios', 'instagram-android', 'bio', ...Array.from({ length: 10 }, (_, i) => 'uretici-' + (i + 1)), 'tiktok', 'web', 'google-arama'];
 export const KURULUM_KAYNAK = [...KAYNAKLAR, 'google_ads', 'organik', 'diger'];
 const ILK_HAFTA_GRUP = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(n => 'ilk_hafta_' + n);
 

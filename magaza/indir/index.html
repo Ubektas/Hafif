@@ -4,19 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hafif'i indir</title>
-<meta name="description" content="Hafif: kilo, haftalık iğne, protein, su ve adım takibi. Google Play ve App Store'da.">
+<meta name="description" content="Hafif: kilo eğrisi ve hedef, protein ve su, iğne günü ve doz takibi, doktora PDF rapor. Hesap yok, veriler telefonunda. Google Play ve App Store'da.">
 <meta name="theme-color" content="#0B3B33">
 <style>
 :root{--z:#0B3B33;--n:#9FF0D6;--k:#F4F1EA}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(70% 50% at 100% 0%,#1F8A70 0%,transparent 65%),var(--z);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
-main{max-width:420px;width:100%;text-align:center}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(70% 40% at 100% 0%,#1F8A70 0%,transparent 65%) no-repeat,var(--z);color:#fff;padding:40px 16px 48px;min-height:100vh}
+main{max-width:440px;margin:0 auto;text-align:center}
 .lg{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:28px}
 h1{margin:28px 0 10px;font-size:34px;line-height:1.1;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--n)}
-p{margin:0 0 28px;color:rgba(255,255,255,.75);font-size:17px;line-height:1.45}
-a.b{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;padding:16px;border-radius:16px;background:var(--k);color:var(--z);font-weight:700;font-size:18px;text-decoration:none}
+p{margin:0 0 24px;color:rgba(255,255,255,.75);font-size:17px;line-height:1.45}
+.bt{display:flex;flex-direction:column;gap:12px}
+a.b{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border-radius:16px;background:var(--k);color:var(--z);font-weight:700;font-size:18px;text-decoration:none}
+a.b.ik{background:transparent;color:#fff;border:2px solid rgba(244,241,234,.45)}
 a.b:active{transform:scale(.98)}
-small{display:block;margin-top:22px;color:rgba(255,255,255,.55);font-size:13px}
+.dn{margin:14px 0 0;color:rgba(255,255,255,.6);font-size:14px}
+.ek{margin:40px 0 0;display:flex;flex-direction:column;gap:22px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 24px 50px -24px rgba(0,0,0,.65)}
+figcaption{margin-top:10px;font-size:15px;color:rgba(255,255,255,.7)}
+ul{list-style:none;margin:40px 0 0;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px}
+li{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);font-size:16px;line-height:1.4}
+li svg{flex:none;margin-top:1px}
+li span small{color:rgba(255,255,255,.6);font-size:14px}
+.gz{margin:28px 0 0;padding:14px 16px;border-radius:16px;border:1px solid rgba(159,240,214,.35);color:var(--n);font-weight:600;font-size:16px}
+.alt{margin-top:28px}
+footer{margin-top:28px;color:rgba(255,255,255,.55);font-size:13px;line-height:1.6}
+footer a{color:rgba(255,255,255,.8)}
 </style>
 </head>
 <body>
@@ -24,20 +38,47 @@ small{display:block;margin-top:22px;color:rgba(255,255,255,.55);font-size:13px}
 <div class="lg"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9FF0D6" stroke-width="1.8" stroke-linecap="round"><path d="M20 4C11 4 5 9 5 17v3"/><path d="M20 4c0 9-5 14-13 14"/></svg>Hafif</div>
 <h1>Kilo verirken<br><em>ihtiyacın olan her şey.</em></h1>
 <p>Kilo, haftalık iğne, protein, su ve adım tek uygulamada. Hesap yok, veriler telefonunda.</p>
-<a class="b" id="ios" href="https://apps.apple.com/tr/app/id6830226671">App Store'dan indir</a>
-<a class="b" id="and" href="https://play.google.com/store/apps/details?id=com.ugurbektas.hafif">Google Play'den indir</a>
-<small>İlk 7 gün tüm Plus özellikleri ücretsiz.</small>
+<div class="bt"><a class="b" data-ios href="https://apps.apple.com/app/apple-store/id6830226671?pt=129732609&amp;ct=indir&amp;mt=8">App Store'dan indir</a><a class="b" data-and href="https://play.google.com/store/apps/details?id=com.ugurbektas.hafif">Google Play'den indir</a></div>
+<div class="dn">İlk 7 gün tüm Plus özellikleri ücretsiz.</div>
+
+<div class="ek">
+<figure><img src="ozet.jpg" width="880" height="530" alt="Hafif Özet ekranı: kilo eğrisi, hedefe kalan kilo ve tahmini tarih"><figcaption>Kilo eğrin ve hedefin, tek bakışta</figcaption></figure>
+<figure><img src="bugun.jpg" width="880" height="624" alt="Hafif Bugün kartı: protein, su, adım ve takviye ilerlemesi" loading="lazy"><figcaption>Günün protein, su ve adım hedefleri</figcaption></figure>
+<figure><img src="igneler.jpg" width="880" height="880" alt="Hafif İğneler ekranı: haftalık döngü, evre ve yeni iğneye kalan gün" loading="lazy"><figcaption>İğne günün ve haftalık döngün</figcaption></figure>
+</div>
+
+<ul>
+<li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9FF0D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg><span>Kilo eğrisi ve hedef</span></li>
+<li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9FF0D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg><span>Protein ve su</span></li>
+<li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9FF0D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>İğne günü ve doz <small>· isteğe bağlı</small></span></li>
+<li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9FF0D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Doktora PDF rapor</span></li>
+</ul>
+
+<div class="gz">Hesap yok · sağlık verilerin telefonunda</div>
+
+<div class="bt alt" aria-hidden="true"></div>
+
+<footer>Hafif tıbbi tavsiye vermez; ilacın ve dozun için doktoruna danış.<br><a href="../">Gizlilik politikası</a></footer>
 </main>
 <script>
-// Kaynak etiketi: ?k=instagram gibi. Play'e UTM, App Store'a kampanya (ct) olarak geçer.
+// Kaynak etiketi: ?k=google-arama gibi. Play'e UTM (utm_source), App Store'a kampanya (pt + ct) olarak geçer.
+// Yönlendirme yok: sayfa her zaman görünür; cihaz yalnızca hangi düğmenin üstte olduğunu belirler. Çerez, analiz, dış betik yok.
 (function () {
-  var k = (new URLSearchParams(location.search).get('k') || 'indir').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
+  var k = (new URLSearchParams(location.search).get('k') || 'indir').replace(/[^a-z0-9_-]/gi, '').slice(0, 40) || 'indir';
   var play = 'https://play.google.com/store/apps/details?id=com.ugurbektas.hafif&referrer=' + encodeURIComponent('utm_source=' + k + '&utm_medium=indir&utm_campaign=lansman');
-  var ios = 'https://apps.apple.com/tr/app/id6830226671?ct=' + k;
-  document.getElementById('and').href = play; document.getElementById('ios').href = ios;
+  var ios = 'https://apps.apple.com/app/apple-store/id6830226671?pt=129732609&ct=' + encodeURIComponent(k) + '&mt=8';
   var ua = navigator.userAgent || '';
   var iOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (iOS) location.replace(ios); else if (/Android/i.test(ua)) location.replace(play);
+  var and = !iOS && /Android/i.test(ua);
+  var ilk = iOS ? 'ios' : 'and';
+  document.querySelectorAll('.bt').forEach(function (bt) {
+    if (!bt.children.length) { bt.removeAttribute('aria-hidden'); bt.innerHTML = document.querySelector('.bt').innerHTML; }
+    var a = bt.querySelector('[data-ios]'), g = bt.querySelector('[data-and]');
+    a.href = ios; g.href = play;
+    var ust = ilk === 'ios' ? a : g, alt = ilk === 'ios' ? g : a;
+    bt.insertBefore(ust, bt.firstChild);
+    if (iOS || and) alt.classList.add('ik');   // telefonda diğer mağaza ikincil görünür; masaüstünde ikisi eşit
+  });
 })();
 </script>
 </body>

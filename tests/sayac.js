@@ -281,10 +281,11 @@ const topla = async p => { for (const o of await olaylar(p)) TUM.push(o); };
     const ornek = [['utm_source=instagram&utm_medium=link', 'instagram'], ['utm_source=uretici-3&utm_medium=link', 'uretici-3'], ['utm_source=INSTAGRAM-IOS', 'instagram-ios'],
       ['gclid=Cj0KCQiA_abc123&utm_source=google-play', 'google_ads'], ['utm_source=google-play&utm_medium=cpc', 'google_ads'], ['gbraid=0AAAA', 'google_ads'],
       ['utm_source=google-play&utm_medium=organic', 'organik'], ['', 'organik'], ['utm_source=(not%20set)&utm_medium=(not%20set)', 'organik'],
-      ['utm_source=facebook&utm_medium=social', 'diger'], ['rastgele metin', 'diger'], ['utm_source=uretici-11', 'diger']];
+      ['utm_source=facebook&utm_medium=social', 'diger'], ['rastgele metin', 'diger'], ['utm_source=uretici-11', 'diger'],
+      ['utm_source=google-arama&utm_medium=indir&utm_campaign=lansman', 'google-arama']];
     const sonuc = await p.evaluate(L => L.map(([r]) => window.__hf.sayKaynakSinif(r)), ornek);
     const yanlis = ornek.filter((x, i) => sonuc[i] !== x[1]).map((x, i) => [x[0], sonuc[ornek.indexOf(x)]]);
-    ok(`kurulum kaynağı sınıflandırması: ${ornek.length} örnek (Instagram, üretici, Google Ads/gclid, organik, diğer)`, !yanlis.length, yanlis); await ctx.close(); }
+    ok(`kurulum kaynağı sınıflandırması: ${ornek.length} örnek (Instagram, üretici, Google Ads/gclid, Google arama sayfası, organik, diğer)`, !yanlis.length, yanlis); await ctx.close(); }
   for (const [ref, bek] of [['utm_source=instagram&utm_medium=link', 'instagram'], ['gclid=Cj0KCQiA_GIZLI123&utm_source=google-play&utm_medium=cpc', 'google_ads'], [undefined, null]]) {
     GONDERILEN.length = 0; const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', izin: 'granted', ref, ag: 'kapali' });
     await p.check('#obTos'); await p.click('[data-ob="next"]'); await p.click('[data-ob-uses="0"]'); await p.click('[data-ob="next"]'); await p.fill('#obKg', '96'); await p.click('[data-ob="next"]');

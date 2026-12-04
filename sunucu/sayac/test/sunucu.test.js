@@ -136,7 +136,7 @@ test('kurulum_bitti.kaynak isteğe bağlı ve yalnızca listeden', async () => {
   _hizSifirla(); const { DB } = d1();
   const k = (ek) => gonder({ DB }, { o: [ol('kurulum_bitti', Object.assign({ igne: 'evet', hedef: 'var', yedekten: 'hayir' }, ek))] });
   assert.equal((await k({})).status, 200);
-  for (const v of ['instagram', 'uretici-3', 'google_ads', 'organik', 'diger']) assert.equal((await k({ kaynak: v })).status, 200, v);
+  for (const v of ['instagram', 'uretici-3', 'google-arama', 'google_ads', 'organik', 'diger']) assert.equal((await k({ kaynak: v })).status, 200, v);
   for (const v of ['gclid=Cj0KCQ', 'utm_source=instagram', 'facebook']) assert.equal((await k({ kaynak: v })).status, 400, v);
 });
 
@@ -146,4 +146,11 @@ test('wrangler.toml: Apple kampanya pt değeri; App Store bağlantısı Apple\'�
   const { DB } = d1(); _hizSifirla();
   const r = await worker.fetch(new Request('https://x/git/instagram', { headers: { 'user-agent': 'Mozilla/5.0 (iPhone)' } }), { DB, APPLE_PT: pt }, {}, T);
   assert.equal(r.headers.get('location'), 'https://apps.apple.com/app/apple-store/id6830226671?pt=129732609&ct=instagram&mt=8');
+});
+
+test('/git/google-arama: izinli kaynak olarak sayılır, App Store bağlantısında ct=google-arama', async () => {
+  const { DB } = d1();
+  const r = await worker.fetch(new Request('https://x/git/google-arama', { headers: { 'user-agent': 'Mozilla/5.0 (iPhone)' } }), { DB, APPLE_PT: '129732609' }, {}, Date.UTC(2026, 11, 4, 10));
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get('location'), 'https://apps.apple.com/app/apple-store/id6830226671?pt=129732609&ct=google-arama&mt=8');
 });
