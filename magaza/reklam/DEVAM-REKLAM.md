@@ -108,6 +108,17 @@ Toplam 17 Kas–3 Ara: ₺5.500,30 / 1.030 yükleme / ₺5,34. 8.000 TL promosyo
 5. **30 Kas:** Apple Ads devam/duraklat (1 Ara bütçe yenilenmesi öncesi). Basic duraklat.
 6. Play Console ↔ Google Ads: Plus aboneliklerini dönüşüm olarak saymak (SDK'sız, ilk abonelikler gelince).
 7. iPhone büyümesi için seçenekler: Instagram mikro içerik üreticisi testi (ct + UTM bağlantılı), Apple Ads Custom Product Page (GLP-1/iğne odaklı), SDK kararı (~5 Ara, abone oranına göre; önce SKAdNetwork yolu, olmazsa yalnızca kurulum+abonelik ölçen sınırlı Meta SDK).
+8. **İlk anonim sayım raporu (2–4 Ara, Android 2.0.19, 4 Ara kısmi):**
+   - Kurulum: başladı 95 → bitti 70 (%74).
+   - Hatırlatıcı adımı: açtı 42 / şimdi değil 24 / reddetti 4 (%60 açtı).
+   - 1. gün dönüş ~%21 (2 Ara kohortu 28→6; 3 Ara 41→9+).
+   - **igne=evet: 0** (yeni kurulumların tamamı "iğne kullanmıyorum"; kayıt türlerinde iğne 0) → Google kitlesi GLP-1 değil, genel kilo (veya alan hatası; doğrulanacak).
+   - Kaynak: google_ads 65, organik 7, instagram 0 (Instagram 9 tıklama).
+   - **Değerlendirme penceresi 67 kez kurulum gününde (g=0), hepsi tetik=rozet** ("İlk adım" rozeti ilk tartıda) → çok erken.
+   - Ödeme ekranı 1 kez (trialEnd), satın alma 0.
+   - Bildirime dokunma: ilk_hafta_1 4.
+   - iOS çok az (kurulum başladı 9).
+   - 2.0.20 adayları: değerlendirme penceresi g≥3 ve erken rozetler hariç; iğnesiz kullanıcıya göre ödeme ekranı/Plus anlatımı; igne alanı doğrulama; tablet; geri bildirim.
 8. **2.0.19 İNCELEMEDE (2 Ara): Android kod 38, iOS derleme 26.** İçerik:
    - Anonim sayım (varsayılan açık, Ayarlar → Gizlilik'ten kapatılabilir, eski kullanıcıya tek seferlik bilgi kartı)
    - Ayarlar'da "Bizi Instagram'da takip et" (@hafifapp)
