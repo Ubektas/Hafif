@@ -28,6 +28,9 @@ Başlangıç: 16 Kasım 2026, ~21:47.
 | **Toplam (17–30 Kas)** | | **₺4.336,28** | | **776** | **₺5,59** | Promosyon: 8.000 TL'ye ~₺3.664 kaldı |
 | 1 Ara (Sal) | **₺400**, tCPI ₺10 | ₺394,15 | 368 | **95** | **₺4,15** | Kesin; **yeni rekor**, bütçe artışının 1. günü. 19.900 gösterim, TO %1,85, TBM ₺1,07; tıklama→yükleme %26. Gün içi: 17:53 51, 18:50 68, 19:56 76, 21:45 90. Geçen salı (24 Kas) 62/₺5,90 |
 | **Toplam (17 Kas–1 Ara)** | | **₺4.730,43** | | **871** | **₺5,43** | Promosyon: 8.000 TL'ye ~₺3.270 kaldı (₺400/gün → ~9–10 Ara) |
+| 2 Ara (Çar) | ₺400, tCPI ₺10 | ₺392,67 | 486 | **89** | **₺4,41** | Kesin; 20.900 gösterim, TO %2,32, TBM ₺0,81 (en düşük). Tıklama→yükleme %18 (tıklama çok arttı). Gün içi 16:30'da 21/₺5,93 görünüyordu → gün içi rakamlar yanıltıcı |
+| 3 Ara (Per) | ₺400, tCPI ₺10 | ₺377,20 | 372 | **70** | **₺5,39** | Kesin; 17.300 gösterim, TO %2,15, TBM ₺1,01; tıklama→yükleme %19. Gün içi 11:45 5, 14:30 10. Durum: "Uygun (Sınırlı) – Reklam grubu politika nedeniyle sınırlı" (sağlık politikası, eskiden beri) |
+| **Toplam (17 Kas–3 Ara)** | | **₺5.500,30** | | **1.030** | **₺5,34** | Promosyon: 8.000 TL'ye ~₺2.500 kaldı (~10 Ara) |
 
 Not: Google Ads rakamları birkaç gün içinde düzeltilebilir (geçersiz trafik ayıklaması, geç gelen dönüşümler).
 Günlük satırlar `saatlik/` raporlarından (`node magaza/reklam/analiz.js`). Tıklama sayısı saatlik raporda yok.
