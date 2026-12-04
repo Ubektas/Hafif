@@ -112,12 +112,13 @@ Toplam 17 Kas–3 Ara: ₺5.500,30 / 1.030 yükleme / ₺5,34. 8.000 TL promosyo
    - Kurulum: başladı 95 → bitti 70 (%74).
    - Hatırlatıcı adımı: açtı 42 / şimdi değil 24 / reddetti 4 (%60 açtı).
    - 1. gün dönüş ~%21 (2 Ara kohortu 28→6; 3 Ara 41→9+).
-   - **igne=evet: 0** (yeni kurulumların tamamı "iğne kullanmıyorum"; kayıt türlerinde iğne 0) → Google kitlesi GLP-1 değil, genel kilo (veya alan hatası; doğrulanacak).
+   - **igne=evet: 0** (yeni kurulumların tamamı "iğne kullanmıyorum"; kayıt türlerinde iğne 0) → Google kitlesi GLP-1 değil, genel kilo (**doğrulandı**: tests/sayac.js 79/79, Evet → igne=evet gidiyor; hata değil).
    - Kaynak: google_ads 65, organik 7, instagram 0 (Instagram 9 tıklama).
    - **Değerlendirme penceresi 67 kez kurulum gününde (g=0), hepsi tetik=rozet** ("İlk adım" rozeti ilk tartıda) → çok erken.
    - Ödeme ekranı 1 kez (trialEnd), satın alma 0.
    - Bildirime dokunma: ilk_hafta_1 4.
    - iOS çok az (kurulum başladı 9).
+   - **Kullanıcı kararı (4 Ara): sürekli güncelleme yok.** Değişiklikler tek pakette toplanacak; ilk satın alma verisi (6./8. gün, 8–10 Ara) görüldükten sonra ~11–12 Ara. Bu arada güncellemesiz işler: Google Ads'e "GLP-1 / İğne" reklam grubu, Play mağaza girişi denemesi (kısa açıklama + ekran görüntüleri), App Store tanıtım metni.
    - 2.0.20 adayları: değerlendirme penceresi g≥3 ve erken rozetler hariç; iğnesiz kullanıcıya göre ödeme ekranı/Plus anlatımı; igne alanı doğrulama; tablet; geri bildirim.
 8. **2.0.19 İNCELEMEDE (2 Ara): Android kod 38, iOS derleme 26.** İçerik:
    - Anonim sayım (varsayılan açık, Ayarlar → Gizlilik'ten kapatılabilir, eski kullanıcıya tek seferlik bilgi kartı)
