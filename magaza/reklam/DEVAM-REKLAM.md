@@ -130,6 +130,7 @@ Bu dosya yeni oturumun başlangıç noktası.
   - **Deneme bitişi:** 4 Ara g11 ve 5 Ara g12'de birer Android kullanıcının denemesi bitti, ödeme ekranı (trialEnd) açıldı; satın alma 0.
   - **iOS bağlı kullanıcılar** (g9, g12) 5 Ara'da da gün seçiciyle geçmişi dolduruyor; 5 Ara'da g16 ve g31–60 iOS açılışları da var.
   - **Tıklama sayacı:** instagram yalnız 2 Ara (9); 3–5 Ara 0. google-arama 4 Ara iOS 2, 5 Ara 0 (şimdilik).
+  - **Rapor 6 (5 Ara ~16:15):** Android kurulum başladı 23, bitti 12 (Google 9, organik 3); 4 Ara kohortu g1 4/29; 3 Ara kohortu g2 3/41 (%7). igne=evet hâlâ yalnız iOS 1. Aynı saatte Google Ads 16 yükleme / ~₺192 (Genel 13, GLP-1 3) gösteriyordu; sayaç ~20 Google kurulumu gösteriyor → Google rakamı gecikmeli.
   - Küçük tuhaflık: 5 Ara'da 1 Android satırı hafta `2026-W51` (cihaz saati ileri olabilir); önemsiz.
 - **Play Veri güvenliği:**
   - 2.0.19 ile "Veri toplanabilir: Uygulama etkinliği · **Veriler silinemiyor**" oldu.
