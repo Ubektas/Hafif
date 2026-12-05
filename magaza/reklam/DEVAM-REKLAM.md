@@ -115,6 +115,22 @@ Bu dosya yeni oturumun başlangıç noktası.
   - **Ödeme ekranı ve satın alma:** 3 günde 2 kez açıldı, satın alma 0.
   - **En çok kullanılan:** su, protein, öğün kaydı; kilo kaydı az.
   - **Bağlı kullanıcılar:** iOS'ta 9. ve 12. gündeki kullanıcılar gün seçiciyle geçmiş günleri dolduruyor.
+- **Rapor 5 (5 Ara, gün içi; 5 Ara yarım):**
+
+| Android | 2 Ara | 3 Ara | 4 Ara | 5 Ara (yarım) |
+|---|---|---|---|---|
+| Kurulum başladı → bitti | 33 → 19 | 45 → 37 | 33 → 25 | 20 → 10 |
+| Kaynak (Google / organik) | 19 / 0 | 32 / 5 | 22 / 3 | 8 / 2 |
+| Hatırlatıcı açtı | 14/19 | 20/37 | 15/25 | 7/11 |
+| Değerlendirme penceresi (g0) | 19 | 35 | 23 | 10 |
+
+  - **Dönüş (g0 açılış → ertesi günler):** 2 Ara 28 → g1 6 (%21) → g2 1 (%4) → g3 0 (yarım). 3 Ara 41 → g1 10 (%24) → g2 3 (%7, yarım). 4 Ara 29 → g1 3 (yarım). Kopuş tablosu değişmedi: 1. gün ~%20–24, 2. gün ~%5.
+  - **Değerlendirme penceresi kurulum bitirenlerin ~%90–100'üne kurulum gününde açılıyor** (3 Ara 35/37, 4 Ara 23/25). 2.0.20 madde 2 için güçlü gerekçe.
+  - **igne=evet:** yalnız 1 (iOS, 5 Ara). Android Google'dan hâlâ 0; "GLP-1 / İğne" grubu (4 Ara'dan) henüz iğne kullanıcısı getirmedi.
+  - **Deneme bitişi:** 4 Ara g11 ve 5 Ara g12'de birer Android kullanıcının denemesi bitti, ödeme ekranı (trialEnd) açıldı; satın alma 0.
+  - **iOS bağlı kullanıcılar** (g9, g12) 5 Ara'da da gün seçiciyle geçmişi dolduruyor; 5 Ara'da g16 ve g31–60 iOS açılışları da var.
+  - **Tıklama sayacı:** instagram yalnız 2 Ara (9); 3–5 Ara 0. google-arama 4 Ara iOS 2, 5 Ara 0 (şimdilik).
+  - Küçük tuhaflık: 5 Ara'da 1 Android satırı hafta `2026-W51` (cihaz saati ileri olabilir); önemsiz.
 - **Play Veri güvenliği:**
   - 2.0.19 ile "Veri toplanabilir: Uygulama etkinliği · **Veriler silinemiyor**" oldu.
   - **5 Ara:** "Kullanıcılar silme isteyebilir: Evet" olarak düzeltildi, **incelemede.**
