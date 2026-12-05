@@ -134,6 +134,7 @@ Bu dosya yeni oturumun başlangıç noktası.
   - **Rapor 7 (5 Ara 19:34):** Android kurulum başladı 33 (4 Ara'nın tüm günü kadar), bitti 21 (Google 18, organik 3); hatırlatıcı açtı 16/22. **3 Ara kohortu g2 5/41 (%12)**, 4 Ara kohortu g1 4/29 (%14). g2'de 2 kişi kurulumu yeni bitirdi. Deneme bitişi 3. kullanıcı (g9), bugün 2 trialEnd ödeme ekranı; satın alma 0. igne=evet hâlâ yalnız iOS 1. İlk fotoğraf kayıtları (2).
   - **Rapor 8 (5 Ara gece):** Android kurulum başladı 36, bitti 21 (+3 kişi g1/g2'de bitirdi). **3 Ara kohortu g2 6/41 (%15)**, 4 Ara kohortu g1 5/29 (%17). g2 kullanıcıları 36 su kaydı. İlk `ilk_hafta_2` bildirim dokunuşu. Satın alma 0, igne=evet yalnız iOS 1.
   - **Rapor 9 (5 Ara gece, ~gün sonu):** Android kurulum başladı 38, bitti 23 (Google 20, organik 3) + 3 geç bitiren. Dönüş: 4 Ara kohortu **g1 6/29 (%21)**, 3 Ara kohortu **g2 6/41 (%15)**, 2 Ara kohortu g3 1/28. Satın alma 0, igne=evet yalnız iOS 1.
+  - **Rapor 10 (6 Ara gece yarısı sonrası; 5 Ara kapandı):** 5 Ara Android kesin sayaç: kurulum başladı 39, bitti 24 (Google 21, organik 3) + 3 geç bitiren; g0 açılış 38. Dönüş değişmedi: 4 Ara g1 6/29 (%21), 3 Ara g2 6/41 (%15). 5 Ara'da g0'da 1 ödeme ekranı (kilit). 6 Ara ilk satırlar: iOS 4 Ara kullanıcısı g2'de döndü (gün seçici).
   - Küçük tuhaflık: 5 Ara'da 1 Android satırı hafta `2026-W51` (cihaz saati ileri olabilir); önemsiz.
 - **Play Veri güvenliği:**
   - 2.0.19 ile "Veri toplanabilir: Uygulama etkinliği · **Veriler silinemiyor**" oldu.
