@@ -131,6 +131,7 @@ Bu dosya yeni oturumun başlangıç noktası.
   - **iOS bağlı kullanıcılar** (g9, g12) 5 Ara'da da gün seçiciyle geçmişi dolduruyor; 5 Ara'da g16 ve g31–60 iOS açılışları da var.
   - **Tıklama sayacı:** instagram yalnız 2 Ara (9); 3–5 Ara 0. google-arama 4 Ara iOS 2, 5 Ara 0 (şimdilik).
   - **Rapor 6 (5 Ara ~16:15):** Android kurulum başladı 23, bitti 12 (Google 9, organik 3); 4 Ara kohortu g1 4/29; 3 Ara kohortu g2 3/41 (%7). igne=evet hâlâ yalnız iOS 1. Aynı saatte Google Ads 16 yükleme / ~₺192 (Genel 13, GLP-1 3) gösteriyordu; sayaç ~20 Google kurulumu gösteriyor → Google rakamı gecikmeli.
+  - **Rapor 7 (5 Ara 19:34):** Android kurulum başladı 33 (4 Ara'nın tüm günü kadar), bitti 21 (Google 18, organik 3); hatırlatıcı açtı 16/22. **3 Ara kohortu g2 5/41 (%12)**, 4 Ara kohortu g1 4/29 (%14). g2'de 2 kişi kurulumu yeni bitirdi. Deneme bitişi 3. kullanıcı (g9), bugün 2 trialEnd ödeme ekranı; satın alma 0. igne=evet hâlâ yalnız iOS 1. İlk fotoğraf kayıtları (2).
   - Küçük tuhaflık: 5 Ara'da 1 Android satırı hafta `2026-W51` (cihaz saati ileri olabilir); önemsiz.
 - **Play Veri güvenliği:**
   - 2.0.19 ile "Veri toplanabilir: Uygulama etkinliği · **Veriler silinemiyor**" oldu.
