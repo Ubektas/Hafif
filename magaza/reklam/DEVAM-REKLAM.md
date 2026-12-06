@@ -110,7 +110,7 @@ Bu dosya yeni oturumun başlangıç noktası.
 - **Bulgular (2–5 Ara):**
   - **Kurulum:** başlayanların ~%74'ü bitiriyor. Hatırlatıcı adımında ~%60 açıyor.
   - **Dönüş:** 1. gün ~%21–24, **2. gün ~%4–7 (asıl kopuş).**
-  - **Google'dan gelen yeni kullanıcıların hiçbiri iğne kullanmıyor** (`igne=evet` 0; test 79/79 ile doğrulandı, hata değil). Kitle genel kilo verenler.
+  - **6 Ara'ya kadar** Google'dan gelen yeni kullanıcıların hiçbiri iğne kullanmıyordu; **6 Ara'da ilk 2 Android igne=evet (google_ads)** geldi. Önceki not: (`igne=evet` 0; test 79/79 ile doğrulandı, hata değil). Kitle genel kilo verenler.
   - **5 Ara:** İlk `igne=evet` geldi (iOS) ve bir yan etki kaydı; arama kampanyasının ilk günü.
   - **Değerlendirme penceresi:** ~70 kez kurulum gününde açılıyor ("İlk adım" rozetinden). Çok erken.
   - **Ödeme ekranı ve satın alma:** 3 günde 2 kez açıldı, satın alma 0.
@@ -139,6 +139,7 @@ Bu dosya yeni oturumun başlangıç noktası.
   - **6 Ara 10:00 kesin rakamlar:** 4 Ara 50 / ₺9,25, 5 Ara 35 / ₺12,06. **₺300 kuralı için 2. gün >₺7; 6 Ara da >₺7 olursa 7 Ara sabahı ₺300'e dönülür.** Bozulma tıklamada değil (TO %2,2–2,6, TBM ~₺1): **tıklama→yükleme %30 → %19 → ~%8–10** düştü → Play mağaza sayfası dönüşümüne bakılmalı. GLP-1/İğne grubu Genel'in ~2 katı pahalı, Android'de igne=evet 0 → 6 Ara kesin rakamla birlikte durdurma kararı. Rapor 11: **6 Ara'da 2. iOS igne=evet** (iğne kullanıcıları iOS/arama tarafından geliyor).
   - **Rapor 12 (6 Ara 13:22):** Android kurulum başladı 8, bitti 8 (Google 6, organik 2) – pazar sabahı, düşük. Dönüş (yarım gün): 5 Ara kohortu g1 4/38, 4 Ara kohortu g2 2/29, 3 Ara g3 1/41. iOS igne=evet bugün 1 (toplam 2). Satın alma 0.
   - **Rapor 13 (6 Ara öğleden sonra):** Android kurulum başladı 18, bitti 11 (Google 9, organik 2). Dönüş (yarım): 5 Ara g1 5/38 (%13), **4 Ara g2 3/29 (%10)**, 3 Ara g3 1/41. Satın alma 0; igne=evet toplam 2 (iOS).
+  - **Rapor 14 (6 Ara akşam): İLK ANDROID igne=evet – 2 kişi, kaynak google_ads**, ikisi de kurulum günü iğne kaydı girdi (`tur=igne` 2). Büyük olasılıkla GLP-1/İğne grubundan (grup ayrımı sayaçta yok). → **GLP-1 grubunu durdurma önerisi geri çekildi; plan ~14 Ara kararı.** Android kurulum başladı 20, bitti 14 (Google 12); hatırlatıcı 8/14. Dönüş: 5 Ara g1 5/38, 4 Ara g2 3/29 (%10), 3 Ara g3 2/41.
   - Küçük tuhaflık: 5 Ara'da 1 Android satırı hafta `2026-W51` (cihaz saati ileri olabilir); önemsiz.
 - **Play Veri güvenliği:**
   - 2.0.19 ile "Veri toplanabilir: Uygulama etkinliği · **Veriler silinemiyor**" oldu.
