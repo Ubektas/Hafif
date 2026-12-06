@@ -35,3 +35,4 @@ Karşılaştırma kuralı (29 Kas, kullanıcı isteği): her gün içi rakamı *
 | 5 Ara Cmt (Genel 23 / GLP-1 5) | 21:05 | ~₺335 | 28 | ₺11,97 |
 | 6 Ara Paz (Genel 2 / GLP-1 1) | 10:00 | ~₺74,6 | 3 | ₺24,86 |
 | 6 Ara Paz (Genel 6 / GLP-1 3; 126 tık) | 13:24 | ₺147,98 | 9 | ₺16,44 |
+| 6 Ara Paz (Genel 33 / GLP-1 8) | 23:30 | ~₺410 | 41 | ₺10,00 |
