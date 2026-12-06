@@ -98,7 +98,7 @@ Bu dosya yeni oturumun başlangıç noktası.
 - **Takvim:**
   - 6 Ara: ilk arama terimleri raporu → negatif ekle.
   - **~11 Ara:** devam/kapat. Eşik: iPhone kurulumu başı ~₺50.
-- **Google iOS uygulama kampanyası yapılamıyor:** SDK'sız yükleme dönüşümü yok; seçenekler Firebase, Google Play (yalnız Android) ya da MMP. Kurulmadı. Eski "Hafif - iOS - Talep Yaratma - TR" (19–22 Kas, ~₺460 / ~1.170 tık / birkaç indirme → duraklatıldı). **6 Ara ~18:00 kullanıcı yeniden açtı**; 1–2 saatte ₺157,58 / 265 tık, sayaçta yeni iOS kurulumu 0 → yeniden duraklatma önerildi.
+- **Google iOS uygulama kampanyası yapılamıyor:** SDK'sız yükleme dönüşümü yok; seçenekler Firebase, Google Play (yalnız Android) ya da MMP. Kurulmadı. Eski "Hafif - iOS - Talep Yaratma - TR" (19–22 Kas, ~₺460 / ~1.170 tık / birkaç indirme → duraklatıldı). **6 Ara ~18:00 kullanıcı yeniden açtı**; 1–2 saatte ₺157,58 / 265 tık, sayaçta yeni iOS kurulumu 0 → yeniden duraklatma önerildi. **Kullanıcı kararı (6 Ara gece): 7 Ara da açık kalacak.** Değerlendirme 8 Ara sabahı: App Store Connect `google-ios` indirmeleri (6–7 Ara) + sayaçta iOS kurulum başladı; eşik iPhone indirme başı ~₺50 (arama ile aynı), altında kalmazsa duraklat.
 
 ## Anonim kullanım sayımı (2.0.19 ile, 2 Ara'dan)
 - **Kurgu:**
