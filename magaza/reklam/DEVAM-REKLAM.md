@@ -140,7 +140,7 @@ Bu dosya yeni oturumun başlangıç noktası.
   - Küçük tuhaflık: 5 Ara'da 1 Android satırı hafta `2026-W51` (cihaz saati ileri olabilir); önemsiz.
 - **Play Veri güvenliği:**
   - 2.0.19 ile "Veri toplanabilir: Uygulama etkinliği · **Veriler silinemiyor**" oldu.
-  - **5 Ara:** "Kullanıcılar silme isteyebilir: Evet" olarak düzeltildi, **incelemede.**
+  - **5 Ara:** "Kullanıcılar silme isteyebilir: Evet" olarak düzeltildi; **6 Ara 10:03 mağazada yayında** ("Verilerin silinmesini talep edebilirsiniz"). Mağaza 6 Ara: **4,4★ (11 yorum)**, 1.000+.
   - Dönüşüm düşüşünün ana sebebi bu değil; düşüş 1 Ara'daki bütçe artışıyla başladı.
 
 ## Tek paket güncelleme (2.0.20) – karar ~11–12 Ara
