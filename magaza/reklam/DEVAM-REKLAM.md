@@ -140,6 +140,7 @@ Bu dosya yeni oturumun başlangıç noktası.
   - **Rapor 12 (6 Ara 13:22):** Android kurulum başladı 8, bitti 8 (Google 6, organik 2) – pazar sabahı, düşük. Dönüş (yarım gün): 5 Ara kohortu g1 4/38, 4 Ara kohortu g2 2/29, 3 Ara g3 1/41. iOS igne=evet bugün 1 (toplam 2). Satın alma 0.
   - **Rapor 13 (6 Ara öğleden sonra):** Android kurulum başladı 18, bitti 11 (Google 9, organik 2). Dönüş (yarım): 5 Ara g1 5/38 (%13), **4 Ara g2 3/29 (%10)**, 3 Ara g3 1/41. Satın alma 0; igne=evet toplam 2 (iOS).
   - **Rapor 14 (6 Ara akşam): İLK ANDROID igne=evet – 2 kişi, kaynak google_ads**, ikisi de kurulum günü iğne kaydı girdi (`tur=igne` 2). Büyük olasılıkla GLP-1/İğne grubundan (grup ayrımı sayaçta yok). → **GLP-1 grubunu durdurma önerisi geri çekildi; plan ~14 Ara kararı.** Android kurulum başladı 20, bitti 14 (Google 12); hatırlatıcı 8/14. Dönüş: 5 Ara g1 5/38, 4 Ara g2 3/29 (%10), 3 Ara g3 2/41.
+  - **Rapor 15 (6 Ara 19:00):** Android kurulum başladı 26, bitti 18 (Google 16) [5 Ara 19:34: 33/21]. igne=evet Android 2 (değişmedi). Kurulum günü 2 ödeme ekranı (`kaynak=diger`). Dönüş: **4 Ara g2 4/29 (%14)**, 5 Ara g1 5/38 (%13), 3 Ara g3 3/41 (%7). Satın alma 0.
   - Küçük tuhaflık: 5 Ara'da 1 Android satırı hafta `2026-W51` (cihaz saati ileri olabilir); önemsiz.
 - **Play Veri güvenliği:**
   - 2.0.19 ile "Veri toplanabilir: Uygulama etkinliği · **Veriler silinemiyor**" oldu.
