@@ -56,7 +56,8 @@ Bu dosya yeni oturumun başlangıç noktası.
 | **1 Ara Sal (₺400)** | ₺394,15 | **95** | ₺4,15 |
 | 2 Ara Çar | ₺392,67 | 89 | ₺4,41 |
 | 3 Ara Per | ₺377,20 | 70 | ₺5,39 |
-| 4 Ara Cum | ? | ? | ? (kesin rakam alınmadı) |
+| 4 Ara Cum | ~₺462,50 | 50 | **₺9,25** |
+| 5 Ara Cmt | ~₺422,10 | 35 | **₺12,06** (Genel ₺10,44 / GLP-1 ₺19,88) |
 
 - **Toplamlar:**
   - 17 Kas–3 Ara: ₺5.500,30 / **1.030** yükleme / ₺5,34.
@@ -135,6 +136,7 @@ Bu dosya yeni oturumun başlangıç noktası.
   - **Rapor 8 (5 Ara gece):** Android kurulum başladı 36, bitti 21 (+3 kişi g1/g2'de bitirdi). **3 Ara kohortu g2 6/41 (%15)**, 4 Ara kohortu g1 5/29 (%17). g2 kullanıcıları 36 su kaydı. İlk `ilk_hafta_2` bildirim dokunuşu. Satın alma 0, igne=evet yalnız iOS 1.
   - **Rapor 9 (5 Ara gece, ~gün sonu):** Android kurulum başladı 38, bitti 23 (Google 20, organik 3) + 3 geç bitiren. Dönüş: 4 Ara kohortu **g1 6/29 (%21)**, 3 Ara kohortu **g2 6/41 (%15)**, 2 Ara kohortu g3 1/28. Satın alma 0, igne=evet yalnız iOS 1.
   - **Rapor 10 (6 Ara gece yarısı sonrası; 5 Ara kapandı):** 5 Ara Android kesin sayaç: kurulum başladı 39, bitti 24 (Google 21, organik 3) + 3 geç bitiren; g0 açılış 38. Dönüş değişmedi: 4 Ara g1 6/29 (%21), 3 Ara g2 6/41 (%15). 5 Ara'da g0'da 1 ödeme ekranı (kilit). 6 Ara ilk satırlar: iOS 4 Ara kullanıcısı g2'de döndü (gün seçici).
+  - **6 Ara 10:00 kesin rakamlar:** 4 Ara 50 / ₺9,25, 5 Ara 35 / ₺12,06. **₺300 kuralı için 2. gün >₺7; 6 Ara da >₺7 olursa 7 Ara sabahı ₺300'e dönülür.** Bozulma tıklamada değil (TO %2,2–2,6, TBM ~₺1): **tıklama→yükleme %30 → %19 → ~%8–10** düştü → Play mağaza sayfası dönüşümüne bakılmalı. GLP-1/İğne grubu Genel'in ~2 katı pahalı, Android'de igne=evet 0 → 6 Ara kesin rakamla birlikte durdurma kararı. Rapor 11: **6 Ara'da 2. iOS igne=evet** (iğne kullanıcıları iOS/arama tarafından geliyor).
   - Küçük tuhaflık: 5 Ara'da 1 Android satırı hafta `2026-W51` (cihaz saati ileri olabilir); önemsiz.
 - **Play Veri güvenliği:**
   - 2.0.19 ile "Veri toplanabilir: Uygulama etkinliği · **Veriler silinemiyor**" oldu.
