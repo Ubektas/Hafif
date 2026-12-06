@@ -83,6 +83,8 @@ Sabah 06–11 harcamanın yarısını alıyor ama en pahalı dilim (08:00 ₺20,
 - Ücretsiz 7 gün Plus uygulama içinde veriliyor (App Store/Play deneme teklifi değil) → mağazalar denemeleri saymaz; sadece satın almalar görünür.
 - İlk reklam kullanıcılarının denemesi: Android 17 Kas → **24 Kas**'tan itibaren biter. Takip: Play Console Siparişler (gerçek sipariş "Test:" yazmaz), App Store Connect Paid Plans.
 
+**6 Ara ~18:00: kullanıcı kampanyayı yeniden açtı.** 19:53'te: 265 tıklama, 10.600 gösterim, TO %2,51, **₺157,58** (₺162/gün bütçenin neredeyse tamamı 1–2 saatte). Anonim sayaçta 6 Ara iOS kurulum başladı yalnız 1 (sabahtan, kampanyadan önce) → **kampanyadan görünür iPhone kurulumu yok.** Öneri: yeniden duraklat; doğrulama App Store Connect → Campaigns `google-ios` (7 Ara).
+
 ## Mağaza adı değişikliği (22 Kas)
 
 - Yeni ad (iki mağaza): **Hafif: GLP-1 ve Kilo Takibi**. Önceki: "Hafif: Kilo ve İğne Takibi".
