@@ -32,6 +32,7 @@ Başlangıç: 16 Kasım 2026, ~21:47.
 | 3 Ara (Per) | ₺400, tCPI ₺10 | ₺377,20 | 372 | **70** | **₺5,39** | Kesin; 17.300 gösterim, TO %2,15, TBM ₺1,01; tıklama→yükleme %19. Gün içi 11:45 5, 14:30 10. Durum: "Uygun (Sınırlı) – Reklam grubu politika nedeniyle sınırlı" (sağlık politikası, eskiden beri) |
 | 4 Ara (Cum) | ₺400, tCPI ₺10 | ~₺462,5 | ~487 | **50** | **₺9,25** | Kesin; 22.400 gösterim, TO %2,17, TBM ₺0,95; tıklama→yükleme ~%10. Genel 49 (₺9,37), GLP-1/İğne 1 (206 gösterim, yeni açıldı) |
 | 5 Ara (Cmt) | ₺400, tCPI ₺10 | ~₺422,1 | ~422 | **35** | **₺12,06** | Kesin; 16.500 gösterim, TO %2,57, TBM ₺1,00; tıklama→yükleme ~%8. Genel 29 (₺10,44), GLP-1/İğne 6 (₺19,88). Gün içi 16:17 16, 21:05 28 |
+| 6 Ara (Paz) | ₺400, tCPI ₺10 | ~₺409,9 | ~380 | **42** | **₺9,76** | Kesin (7 Ara 08:06); 15.300 gösterim, TO %2,48, TBM ₺1,08; tıklama→yükleme ~%11. Genel 34 (₺9,19), GLP-1/İğne 8 (₺12,18). **3. gün >₺7 → bütçe ₺300** |
 | **Toplam (17 Kas–3 Ara)** | | **₺5.500,30** | | **1.030** | **₺5,34** | Promosyon: 8.000 TL'ye ~₺2.500 kaldı (~10 Ara) |
 
 Not: Google Ads rakamları birkaç gün içinde düzeltilebilir (geçersiz trafik ayıklaması, geç gelen dönüşümler).

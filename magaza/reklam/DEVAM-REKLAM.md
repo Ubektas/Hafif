@@ -58,6 +58,7 @@ Bu dosya yeni oturumun başlangıç noktası.
 | 3 Ara Per | ₺377,20 | 70 | ₺5,39 |
 | 4 Ara Cum | ~₺462,50 | 50 | **₺9,25** |
 | 5 Ara Cmt | ~₺422,10 | 35 | **₺12,06** (Genel ₺10,44 / GLP-1 ₺19,88) |
+| 6 Ara Paz | ~₺409,90 | 42 | **₺9,76** (Genel ₺9,19 / GLP-1 ₺12,18) → **3 gün >₺7: 7 Ara'dan ₺300** |
 
 - **Toplamlar:**
   - 17 Kas–3 Ara: ₺5.500,30 / **1.030** yükleme / ₺5,34.
@@ -141,6 +142,7 @@ Bu dosya yeni oturumun başlangıç noktası.
   - **Rapor 13 (6 Ara öğleden sonra):** Android kurulum başladı 18, bitti 11 (Google 9, organik 2). Dönüş (yarım): 5 Ara g1 5/38 (%13), **4 Ara g2 3/29 (%10)**, 3 Ara g3 1/41. Satın alma 0; igne=evet toplam 2 (iOS).
   - **Rapor 14 (6 Ara akşam): İLK ANDROID igne=evet – 2 kişi, kaynak google_ads**, ikisi de kurulum günü iğne kaydı girdi (`tur=igne` 2). Büyük olasılıkla GLP-1/İğne grubundan (grup ayrımı sayaçta yok). → **GLP-1 grubunu durdurma önerisi geri çekildi; plan ~14 Ara kararı.** Android kurulum başladı 20, bitti 14 (Google 12); hatırlatıcı 8/14. Dönüş: 5 Ara g1 5/38, 4 Ara g2 3/29 (%10), 3 Ara g3 2/41.
   - **Rapor 15 (6 Ara 19:00):** Android kurulum başladı 26, bitti 18 (Google 16) [5 Ara 19:34: 33/21]. igne=evet Android 2 (değişmedi). Kurulum günü 2 ödeme ekranı (`kaynak=diger`). Dönüş: **4 Ara g2 4/29 (%14)**, 5 Ara g1 5/38 (%13), 3 Ara g3 3/41 (%7). Satın alma 0.
+  - **Rapor 18 (7 Ara sabah; 6 Ara kapandı):** 6 Ara Android kurulum başladı 33, bitti 20 (Google 18, igne=evet 2); iOS kurulum 1 (Talep Yaratma açıkken yeni iOS kurulumu 0). **Dönüş kesin:** 4 Ara kohortu g2 **6/29 (%21)**; 5 Ara g1 7/38 (%18); 3 Ara g3 3/41 (%7); 2 Ara g4 3/28. **Denemeler bitmeye başladı:** 6 Ara 2 (g8, g11), 7 Ara sabah 3 (g7 ×2, g19); 7 Ara sabah ödeme ekranı 5 (trialEnd 4). Sayaçta satın alma olayı yok → mağazalardan kontrol.
   - Küçük tuhaflık: 5 Ara'da 1 Android satırı hafta `2026-W51` (cihaz saati ileri olabilir); önemsiz.
 - **Play Veri güvenliği:**
   - 2.0.19 ile "Veri toplanabilir: Uygulama etkinliği · **Veriler silinemiyor**" oldu.
