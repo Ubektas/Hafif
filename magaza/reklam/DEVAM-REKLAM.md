@@ -58,7 +58,7 @@ Bu dosya yeni oturumun başlangıç noktası.
 | 3 Ara Per | ₺377,20 | 70 | ₺5,39 |
 | 4 Ara Cum | ~₺462,50 | 50 | **₺9,25** |
 | 5 Ara Cmt | ~₺422,10 | 35 | **₺12,06** (Genel ₺10,44 / GLP-1 ₺19,88) |
-| 6 Ara Paz | ~₺409,90 | 42 | **₺9,76** (Genel ₺9,19 / GLP-1 ₺12,18) → **3 gün >₺7: 7 Ara'dan ₺300** |
+| 6 Ara Paz | ~₺409,90 | 42 | **₺9,76** (Genel ₺9,19 / GLP-1 ₺12,18) → **3 gün >₺7: 7 Ara'dan ₺300** (kullanıcı 7 Ara ~12:00 yaptı ✅) |
 
 - **Toplamlar:**
   - 17 Kas–3 Ara: ₺5.500,30 / **1.030** yükleme / ₺5,34.
@@ -144,6 +144,7 @@ Bu dosya yeni oturumun başlangıç noktası.
   - **Rapor 15 (6 Ara 19:00):** Android kurulum başladı 26, bitti 18 (Google 16) [5 Ara 19:34: 33/21]. igne=evet Android 2 (değişmedi). Kurulum günü 2 ödeme ekranı (`kaynak=diger`). Dönüş: **4 Ara g2 4/29 (%14)**, 5 Ara g1 5/38 (%13), 3 Ara g3 3/41 (%7). Satın alma 0.
   - **Rapor 18 (7 Ara sabah; 6 Ara kapandı):** 6 Ara Android kurulum başladı 33, bitti 20 (Google 18, igne=evet 2); iOS kurulum 1 (Talep Yaratma açıkken yeni iOS kurulumu 0). **Dönüş kesin:** 4 Ara kohortu g2 **6/29 (%21)**; 5 Ara g1 7/38 (%18); 3 Ara g3 3/41 (%7); 2 Ara g4 3/28. **Denemeler bitmeye başladı:** 6 Ara 2 (g8, g11), 7 Ara sabah 3 (g7 ×2, g19); 7 Ara sabah ödeme ekranı 5 (trialEnd 4). Sayaçta satın alma olayı yok → mağazalardan kontrol.
   - **Rapor 19 (7 Ara sabah, rapor 18'den kısa süre sonra):** 7 Ara Android kurulum başladı 6, bitti 2; **iOS kurulum başladı 1** (Talep Yaratma açıkken ilk; kaynak belirsiz). İlk `tarti` bildirim dokunuşları 3 (A g2, g7; iOS g6). Denemeler/ödeme ekranı rapor 18 ile aynı (3 bitti, 5 ekran). Satın alma olayı yok.
+  - **7 Ara 12:11:** Play siparişi yok (satın alma 0; o güne kadar 5 deneme bitti). App Store Connect → Campaigns (7 Eyl–5 Ara): **"There isn't enough data to display campaigns"** → Apple gizlilik eşiği yüzünden `ct=` kampanyaları (google-ios, google-arama) görünmüyor. iOS ölçümü: Analytics günlük ilk indirme (önceki ~4–6/gün) + anonim sayaç iOS kurulum başladı.
   - Küçük tuhaflık: 5 Ara'da 1 Android satırı hafta `2026-W51` (cihaz saati ileri olabilir); önemsiz.
 - **Play Veri güvenliği:**
   - 2.0.19 ile "Veri toplanabilir: Uygulama etkinliği · **Veriler silinemiyor**" oldu.
