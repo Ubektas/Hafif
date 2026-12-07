@@ -24,6 +24,8 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
     page.on('pageerror', e => report.hatalar.push(e.message));
     page.on('response', r => { if (r.status() >= 400) report.konsol.push('HTTP ' + r.status() + ' ' + r.url()); });
     await page.waitForSelector('#view', { timeout: 30000 });
+    // 2.0.20: emülatör İngilizce; bu testler Türkçe kullanıcı akışını sınar → uygulama dilini Türkçe sabitle
+    if (await page.evaluate(() => localStorage.getItem('hf-lang') !== 'tr')) { await page.evaluate(() => { localStorage.setItem('hf-lang', 'tr'); location.reload(); }); await wait(1500); await page.waitForSelector('#view', { timeout: 30000 }); }
     // Anonim sayım: uygulamanın isteği yerel test sunucusuna (GitHub Actions'ta wrangler dev) yönlendirilir; gerçek sunucuya gitmez
     if (SAYAC) { await page.route('https://sayac.test/v1/o', async r => { try { const res = await fetch(SAYAC + '/v1/o', { method: 'POST', body: r.request().postData(), headers: { 'content-type': 'text/plain' } });
         report.sayac_istek = (report.sayac_istek || 0) + 1; await r.fulfill({ status: res.status, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' }, body: await res.text() }); } catch (e) { await r.abort(); } });

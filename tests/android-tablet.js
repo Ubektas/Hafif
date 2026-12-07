@@ -27,7 +27,7 @@ const uzun = (bugun, o = {}) => {
     await sh(`am start -W -n ${PKG}/.MainActivity`);
     const wv = await device.webView({ pkg: PKG }, { timeout: 60000 });
     const pg = await wv.page(); pg.on('pageerror', e => rapor.hatalar.push(e.message));
-    await pg.waitForSelector('#view', { state: 'attached', timeout: 30000 }); await wait(2500); return pg;
+    await pg.waitForSelector('#view', { state: 'attached', timeout: 30000 }); await wait(2500); if (await pg.evaluate(() => localStorage.getItem('hf-lang') !== 'tr')) { await pg.evaluate(() => { localStorage.setItem('hf-lang', 'tr'); location.reload(); }); await new Promise(r => setTimeout(r, 1500)); await pg.waitForSelector('#view', { state: 'attached', timeout: 30000 }); } /* 2.0.20: emülatör İngilizce, test Türkçe akışı sınar */ return pg;
   };
   const olc = async (pg, ad) => { const m = await pg.evaluate(() => { const r = e => e ? Math.round(e.getBoundingClientRect().width) : null, fs = e => e ? getComputedStyle(e).fontSize : null;
       return { css: innerWidth + '×' + innerHeight, dpr: devicePixelRatio, wrap: r(document.querySelector('.wrap')), sekmeler: r(document.querySelector('nav.tabs .in')), sheet: r(document.querySelector('.sheet')), paywall: r(document.querySelector('#paywall .pwin, #paywall > *')), kurulum: r(document.querySelector('.onbin')), govdeYazi: fs(document.body), baslik: fs(document.querySelector('h1,h2')) }; });

@@ -39,7 +39,7 @@ const gunEkle = (s, n) => { const x = new Date(s + 'T12:00:00'); x.setDate(x.get
     const pg = await wv.page();
     pg.on('console', m => { if (m.type() === 'error') report.konsol.push('error: ' + m.text().slice(0, 200)); });
     pg.on('pageerror', e => report.hatalar.push(e.message));
-    await pg.waitForSelector('#view', { state: 'attached', timeout: 30000 });
+    await pg.waitForSelector('#view', { state: 'attached', timeout: 30000 }); if (await pg.evaluate(() => localStorage.getItem('hf-lang') !== 'tr')) { await pg.evaluate(() => { localStorage.setItem('hf-lang', 'tr'); location.reload(); }); await new Promise(r => setTimeout(r, 1500)); await pg.waitForSelector('#view', { state: 'attached', timeout: 30000 }); } /* 2.0.20: emülatör İngilizce, test Türkçe akışı sınar */
     await wait(2000);
     return pg;
   };

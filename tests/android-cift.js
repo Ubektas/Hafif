@@ -19,7 +19,7 @@ const gunEkle = (s, n) => { const x = new Date(s + 'T12:00:00'); x.setDate(x.get
     await sh(`am force-stop ${PKG}`); await sh(`pm clear ${PKG}`);
     await sh(`am start -W -n ${PKG}/.MainActivity`);
     const page = await (await device.webView({ pkg: PKG }, { timeout: 60000 })).page();
-    await page.waitForSelector('#view', { state: 'attached' });
+    await page.waitForSelector('#view', { state: 'attached' }); if (await page.evaluate(() => localStorage.getItem('hf-lang') !== 'tr')) { await page.evaluate(() => { localStorage.setItem('hf-lang', 'tr'); location.reload(); }); await new Promise(r => setTimeout(r, 1500)); await page.waitForSelector('#view', { state: 'attached', timeout: 30000 }); } /* 2.0.20: emülatör İngilizce, test Türkçe akışı sınar */
     await page.evaluate(S => localStorage.setItem('doz-defteri', JSON.stringify(S)), S); await page.reload(); await page.waitForSelector('#view', { state: 'attached' }); await wait(3500);
     if (CSS[v]) await page.evaluate(c => { const s = document.createElement('style'); s.textContent = c; document.head.appendChild(s); }, CSS[v]);
     await wait(800);

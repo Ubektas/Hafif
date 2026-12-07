@@ -18,7 +18,7 @@ setTimeout(() => process.exit(0), 5 * 60e3).unref();
     await device.shell(`am start -W -n ${PKG}/.MainActivity`);
     const wv = await device.webView({ pkg: PKG }, { timeout: 60000 });
     const page = await wv.page();
-    await page.waitForSelector('#view', { timeout: 30000 }); await wait(1500);
+    await page.waitForSelector('#view', { timeout: 30000 }); await wait(1500); if (await page.evaluate(() => localStorage.getItem('hf-lang') !== 'tr')) { await page.evaluate(() => { localStorage.setItem('hf-lang', 'tr'); location.reload(); }); await new Promise(r => setTimeout(r, 1500)); await page.waitForSelector('#view', { state: 'attached', timeout: 30000 }); } /* 2.0.20: emülatör İngilizce, test Türkçe akışı sınar */
     const r = await page.evaluate(async () => {
       const P = Capacitor.Plugins, out = {};
       const dene = async (ad, f) => { try { out[ad] = JSON.stringify(await Promise.race([f(), new Promise((_, no) => setTimeout(() => no(new Error('15 sn yanıt yok')), 15000))])); } catch (e) { out[ad] = 'HATA: ' + (e && e.message); } };
