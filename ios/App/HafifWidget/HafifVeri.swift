@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import WidgetKit
 
 /// Uygulama ile widget arasındaki ortak alan. Uygulama widget.json'u buraya kopyalar, widget buradan okur.
@@ -27,10 +28,17 @@ struct WVeri: Codable {
     var supp: [TGun]? = nil
     /// Plus (ya da deneme) bitiş anı, ms. Geçtiyse widget'lar kilitli (Android'deki gibi). Yoksa açık sayılır.
     var plusUntil: Double? = nil
+    /// 2.0.20: dil ve birim (uygulama İngilizceyse)
+    var dil: String? = nil
+    var reg: String? = nil
+    var lb: Bool? = nil
+    var oz: Bool? = nil
 
     static func oku() -> WVeri? {
         guard let u = HafifOrtak.dosya, let d = try? Data(contentsOf: u) else { return nil }
-        return try? JSONDecoder().decode(WVeri.self, from: d)
+        let v = try? JSONDecoder().decode(WVeri.self, from: d)
+        Dil.ayarla(v)
+        return v
     }
 
     /// Gün değiştiyse günlük değerler sıfırdan başlar.
@@ -96,3 +104,68 @@ enum Ornek {
               supp: [.init(d: WVeri.gunAdi(Date()), s: [.init(n: "Gece", t: "22:30", done: 0, of: 12)])])
     }
 }
+
+
+/// Widget dili (2.0.20). Uygulama İngilizceyse widget.json'da dil = "en" gelir; çizilen her metin Dil.t'den geçer.
+/// Kilo değerleri lb seçiliyse uygulama tarafından lb yazılır; burada yalnızca "kg" etiketi "lb", su fl oz olur.
+enum Dil {
+    static var en = false, lb = false, oz = false, us = false
+
+    static func ayarla(_ v: WVeri?) {
+        en = v?.dil == "en"; lb = en && (v?.lb ?? false); oz = en && (v?.oz ?? false); us = (v?.reg ?? "") == "US"
+    }
+
+    static var yerel: Locale { en ? Locale(identifier: us ? "en_US" : "en_GB") : Locale(identifier: "tr_TR") }
+
+    /// Galeri adları cihaz diline göre (uygulama ayarı galeride bilinmez)
+    static var cihazEn: Bool { (Locale.preferredLanguages.first ?? "").hasPrefix("en") }
+    static func galeri(_ tr: String, _ en: String) -> String { cihazEn ? en : tr }
+
+    private static let M: [String: String] = [
+        "Bugün": "Today", "Yarın": "Tomorrow", "{n} gün sonra": "in {n} days", "gün sonra": "days left", "Sıradaki iğne": "Next shot", "Sıradaki iğne yok": "No upcoming shot",
+        "İğne": "Shot", "Kilo": "Weight", "Su": "Water", "Protein": "Protein", "adım": "steps", "Hafif": "Hafif",
+        "+ 250 ml su": "+ 250 ml water", "+ Protein": "+ Protein", "Abone olunca açılır": "Unlocks with Plus", "Hafif Plus'ta": "In Hafif Plus",
+        "Hafif'te iğne ekleyince burada görünür": "Shows here once you add a shot in Hafif", "Hedef belirlenmedi": "No goal set", "Hedef tamam": "Goal reached",
+        "Hedefe ulaştın": "You reached your goal", "Hepsi alındı": "All taken", "Kilo gir": "Log weight", "Ne yesem?": "What should I eat?", "Plus'a geç": "Get Plus",
+        "Widget'lar Plus'ta": "Widgets are in Plus", "bugünkü tartın": "today's weigh-in", "kilo yolun burada görünecek": "your weight journey will show here",
+        "tamam ✓": "done ✓", "öneriler Günlük'te": "ideas in Daily", "İlk tartını gir": "Log your first weigh-in", "Hedefe ": "To goal ", " civarı": "",
+        "{n} kg başından": "{n} kg since start", "{n} kg kaldı": "{n} kg to go", "{n} g kaldı": "{n} g left", "{n} kaldı": "{n} left", "{n} bardak": "{n} glasses",
+        "1 bardak": "1 glass", "{n} bardak kaldı": "{n} glasses left", "1 bardak kaldı": "1 glass left", "{n} takviye": "{n} supplements", "1 takviye": "1 supplement",
+        "bugün {n}/{n}": "today {n}/{n}", "Hedefe {n} kg": "{n} kg to goal", "Kilo · {n} kg": "Weight · {n} kg", "Hedef {n} kg · {n} kaldı": "Goal {n} kg · {n} to go",
+        "+{n} g protein": "+{n} g protein", "Takviye": "Supplements", "Takviyeler": "Supplements",
+    ]
+    private static let num = try! NSRegularExpression(pattern: "[−\\-+±]?\\d+(?:[.,:]\\d+)*")
+
+    static func t(_ s: String) -> String {
+        guard en, !s.isEmpty else { return s }
+        var v = M[s]
+        if v == nil {
+            let r = NSRange(s.startIndex..., in: s)
+            let ms = num.matches(in: s, range: r)
+            if !ms.isEmpty {
+                var k = s, n: [String] = []
+                for m in ms.reversed() { if let rr = Range(m.range, in: k) { n.insert(String(k[rr]), at: 0); k.replaceSubrange(rr, with: "{n}") } }
+                if let f = M[k] {
+                    var o = "", i = 0, rest = Substring(f)
+                    while let p = rest.range(of: "{n}") { o += rest[..<p.lowerBound]; o += i < n.count ? n[i] : ""; i += 1; rest = rest[p.upperBound...] }
+                    v = o + rest
+                }
+            }
+        }
+        var o = v ?? s
+        if o.hasPrefix("Yeni iğne: ") { o = "Next shot: " + o.dropFirst(11) }
+        o = o.replacingOccurrences(of: "%(\\d+)", with: "$1%", options: .regularExpression)
+        if lb { o = o.replacingOccurrences(of: "\\bkg\\b", with: "lb", options: .regularExpression) }
+        if oz {
+            o = o.replacingOccurrences(of: " L", with: " fl oz")
+            if let m = try? NSRegularExpression(pattern: "(\\d+) ml"), let x = m.firstMatch(in: o, range: NSRange(o.startIndex..., in: o)),
+               let rr = Range(x.range, in: o), let r1 = Range(x.range(at: 1), in: o), let ml = Double(o[r1]) {
+                o.replaceSubrange(rr, with: "\(Int((ml / 29.5735).rounded())) fl oz")
+            }
+        }
+        return o
+    }
+}
+
+/// Çevrilmiş metin (SwiftUI Text yerine)
+func Tx(_ s: String) -> Text { Text(verbatim: Dil.t(s)) }

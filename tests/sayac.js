@@ -28,7 +28,8 @@ function sahte({ izin, ios, abone, ref, magaza, ortam }) {
     addListener: (p, ev, fn) => { window.__listeners[ev] = fn; return { remove() {} }; } };
   const faz = m => ({ price: (m / 1e6).toFixed(2).replace('.', ',') + ' ₺', priceMicros: m, currency: 'TRY', billingPeriod: 'P1Y', paymentMode: 'PayAsYouGo' });
   const offer = (id, m) => ({ id, pricingPhases: [faz(m)], order: async () => window.__siparis === 'iptal' ? { code: 6777006, message: 'iptal' } : window.__siparis === 'hata' ? { code: 1, message: 'x' } : undefined });
-  const urun = { id: 'hafif_plus', offers: [offer('hafif_plus@aylik', 99990000), offer('hafif_plus@uc-aylik', 249990000), offer('hafif_plus@yillik', 499990000)] };
+  const deneme = Object.assign(offer('hafif_plus@yillik@deneme7', 39990000), {}); deneme.pricingPhases = [{ price: '0', priceMicros: 0, currency: 'USD', billingPeriod: 'P1W', paymentMode: 'FreeTrial' }, Object.assign(faz(39990000), { currency: 'USD', price: '$39.99' })];
+  const urun = { id: 'hafif_plus', get offers() { return [offer('hafif_plus@aylik', 99990000), offer('hafif_plus@uc-aylik', 249990000), offer('hafif_plus@yillik', 499990000)].concat(window.__denemeTeklif ? [deneme] : []); } };
   const z = { approved() { return z; }, verified() { return z; }, receiptUpdated() { return z; }, productUpdated() { return z; }, finished() { return z; } };
   window.CdvPurchase = { Platform: { GOOGLE_PLAY: 'g', APPLE_APPSTORE: 'a' }, ProductType: { PAID_SUBSCRIPTION: 's' }, ErrorCode: { PAYMENT_CANCELLED: 6777006 },
     store: { register() {}, when: () => z, initialize: async () => [], update: async () => {}, error() {}, get: id => id === 'hafif_plus' ? urun : null, owned: () => !!abone, restorePurchases: async () => {} } };
@@ -88,7 +89,7 @@ const topla = async p => { for (const o of await olaylar(p)) TUM.push(o); };
     const O = [...GONDERILEN, ...await olaylar(p)]; await topla(p);
     const e = O.map(x => x.e);
     ok('kurulum_basladi, hatirlatici_adimi (acildi), kurulum_bitti (igne evet, hedef var, yedekten hayir)', e.includes('kurulum_basladi') && O.some(x => x.e === 'hatirlatici_adimi' && x.sonuc === 'acildi') && O.some(x => x.e === 'kurulum_bitti' && x.igne === 'evet' && x.hedef === 'var' && x.yedekten === 'hayir'), O);
-    ok('ortak alanlar: v=2.0.19, g=0, h=2026-W50 (8 Ara 2026); platform ve zaman damgası kuyrukta değil', O.every(x => x.v === '2.0.19' && x.g === 0 && x.h === '2026-W50' && !('p' in x) && !('t' in x)), O[0]);
+    ok('ortak alanlar: v=2.0.20, g=0, h=2026-W50 (8 Ara 2026); platform ve zaman damgası kuyrukta değil', O.every(x => x.v === '2.0.20' && x.g === 0 && x.h === '2026-W50' && !('p' in x) && !('t' in x)), O[0]);
     ok('kurulumdaki ilk tartı ayrıca "kayit" sayılmıyor (kurulum_bitti yeter)', !O.some(x => x.e === 'kayit'));
     ok('kurulum_basladi açılışta hemen gönderildi (sunucuda)', sunucuSatir().some(x => x.olay === 'kurulum_basladi'), sunucuSatir());
     for (const o of GONDERILEN) TUM.push(o);
@@ -188,6 +189,12 @@ const topla = async p => { for (const o of await olaylar(p)) TUM.push(o); };
       await p.click('#pwBuy'); await p.waitForTimeout(300); }
     const SA = (await olaylar(p)).filter(x => x.e === 'satin_alma').map(x => x.plan + ':' + x.sonuc);
     ok('satin_alma: aylik basarili, uc_aylik iptal, yillik hata', JSON.stringify(SA) === JSON.stringify(['aylik:basarili', 'uc_aylik:iptal', 'yillik:hata']), SA);
+    const TK = (await olaylar(p)).filter(x => x.e === 'satin_alma').map(x => x.teklif);
+    ok('satin_alma teklif alanı: denemesiz satın almada "yok"', TK.length === 3 && TK.every(x => x === 'yok'), TK);
+    await p.evaluate(() => { window.__siparis = undefined; window.__denemeTeklif = true; window.__hf.openPaywall('kilit'); const b = document.querySelector('[data-pw="yillik"]'); if (b) b.click(); }); await p.waitForTimeout(150);
+    await p.click('#pwBuy'); await p.waitForTimeout(300); await p.evaluate(() => { window.__denemeTeklif = false; });
+    const DN = (await olaylar(p)).filter(x => x.e === 'deneme_basladi' || (x.e === 'satin_alma' && x.teklif === 'deneme'));
+    ok('deneme teklifiyle yıllık: satin_alma teklif=deneme ve deneme_basladi plan=yillik', DN.some(x => x.e === 'satin_alma' && x.plan === 'yillik' && x.sonuc === 'basarili') && DN.some(x => x.e === 'deneme_basladi' && x.plan === 'yillik'), DN);
     await p.evaluate(() => { const x = document.querySelector('#paywall'); if (x) x.remove(); });
     for (const [id, tip] of [[8006, ''], [8100, ''], [1000, 'IGNE'], [2004, 'SUPP'], [3001, 'SU'], [4002, 'PROT'], [5003, 'TARTI'], [5300, ''], [6000, 'YEDEK'], [7000, 'BILGI'], [9951, ''], [9123, 'SU']])
       await p.evaluate(([id, tip]) => window.__listeners.localNotificationActionPerformed({ actionId: 'tap', notification: { id, actionTypeId: tip, extra: {} } }), [id, tip]);

@@ -52,14 +52,14 @@ enum Yazi {
 }
 
 enum Bicim {
-    static let tr = Locale(identifier: "tr_TR")
+    static var tr: Locale { Dil.yerel }
     static func sayi(_ x: Double, _ k: Int = 0) -> String {
         let f = NumberFormatter(); f.locale = tr; f.numberStyle = .decimal; f.minimumFractionDigits = k; f.maximumFractionDigits = k
         return f.string(from: NSNumber(value: x)) ?? "\(x)"
     }
     static func litre(_ ml: Double) -> String {
-        let f = NumberFormatter(); f.locale = tr; f.numberStyle = .decimal; f.maximumFractionDigits = 2; f.minimumFractionDigits = 0
-        return f.string(from: NSNumber(value: ml / 1000)) ?? ""
+        let f = NumberFormatter(); f.locale = tr; f.numberStyle = .decimal; f.maximumFractionDigits = Dil.oz ? 0 : 2; f.minimumFractionDigits = 0
+        return f.string(from: NSNumber(value: Dil.oz ? ml / 29.5735 : ml / 1000)) ?? ""
     }
     static func kg(_ x: Double) -> String { sayi(x, 1) }
     static func isaretli(_ x: Double) -> String { (x < 0 ? "−" : "+") + sayi(abs(x), 1) }
@@ -122,7 +122,7 @@ struct Baslik: View {
     var body: some View {
         HStack(spacing: 5 * u) {
             Image(systemName: simge).font(.system(size: 11 * u, weight: .semibold)).foregroundColor(renk)
-            Text(yazi).font(Yazi.bold(12 * u)).foregroundColor(yaziRenk).tek()
+            Tx(yazi).font(Yazi.bold(12 * u)).foregroundColor(yaziRenk).tek()
             Spacer(minLength: 4 * u)
             if let sag = sag { sag }
         }.olc("baslik")
@@ -133,7 +133,7 @@ struct Baslik: View {
 struct Hap: View {
     let yazi: String; let on: Color; let arka: Color; let u: CGFloat
     var body: some View {
-        Text(yazi).font(Yazi.bold(11 * u)).foregroundColor(on).tek()
+        Tx(yazi).font(Yazi.bold(11 * u)).foregroundColor(on).tek()
             .padding(.horizontal, 7 * u).padding(.vertical, 4 * u).background(Capsule().fill(arka)).fixedSize()
     }
 }
@@ -241,7 +241,7 @@ struct BugunGorunum: View {
                         GeometryReader { g in
                             ZStack(alignment: .leading) { Capsule().opacity(0.25); Capsule().frame(width: g.size.width * min(1, max(0.02, s.oran))) }
                         }.frame(height: 5)
-                        Text(s.deger).font(Yazi.bold(11)).tek().frame(width: 44, alignment: .trailing)
+                        Tx(s.deger).font(Yazi.bold(11)).tek().frame(width: 44, alignment: .trailing)
                     }.olc("satir\(i)")
                 }
             }.frame(maxHeight: .infinity)
@@ -249,7 +249,7 @@ struct BugunGorunum: View {
             Olcekli(boy: boy) { u in
                 VStack(alignment: .leading, spacing: 0) {
                     Baslik(simge: "leaf.fill", renk: pal.ki, yazi: "Bugün", yaziRenk: pal.mu, u: u,
-                           sag: AnyView(Text(Bicim.tarih(an)).font(Yazi.orta(11.5 * u)).foregroundColor(pal.mu).tek()))
+                           sag: AnyView(Tx(Bicim.tarih(an)).font(Yazi.orta(11.5 * u)).foregroundColor(pal.mu).tek()))
                     Spacer(minLength: 6 * u)
                     HStack(spacing: 4 * u) {
                         ForEach(Array(satirlar.enumerated()), id: \.offset) { i, s in
@@ -259,8 +259,8 @@ struct BugunGorunum: View {
                                     Image(systemName: s.simge).font(.system(size: 11 * u, weight: .semibold)).foregroundColor(s.renk)
                                 }.frame(width: 34 * u, height: 34 * u)
                                 VStack(alignment: .leading, spacing: 1 * u) {
-                                    Text(s.deger).font(Yazi.outfit(14 * u)).foregroundColor(pal.fg).tek()
-                                    Text(s.kalan).font(Yazi.orta(10 * u)).foregroundColor(pal.mu).tek()
+                                    Tx(s.deger).font(Yazi.outfit(14 * u)).foregroundColor(pal.fg).tek()
+                                    Tx(s.kalan).font(Yazi.orta(10 * u)).foregroundColor(pal.mu).tek()
                                 }
                                 Spacer(minLength: 0)
                             }.frame(maxWidth: .infinity).olc("halka\(i)")
@@ -285,8 +285,8 @@ struct BugunGorunum: View {
                         ForEach(Array(satirlar.enumerated()), id: \.offset) { i, s in
                             HStack(spacing: 7 * u) {
                                 Halka(v: s.oran, renk: s.renk, iz: pal.trk, kalin: 4 * u).frame(width: 24 * u, height: 24 * u)
-                                (Text(s.deger).font(Yazi.outfit(15 * u)).foregroundColor(pal.fg)
-                                    + Text("  " + s.ad).font(Yazi.orta(10.5 * u)).foregroundColor(pal.mu)).lineLimit(1).minimumScaleFactor(0.8)
+                                (Tx(s.deger).font(Yazi.outfit(15 * u)).foregroundColor(pal.fg)
+                                    + Tx("  " + s.ad).font(Yazi.orta(10.5 * u)).foregroundColor(pal.mu)).lineLimit(1).minimumScaleFactor(0.8)
                                 Spacer(minLength: 0)
                             }.olc("satir\(i)")
                         }
@@ -297,7 +297,7 @@ struct BugunGorunum: View {
         }
     }
     func dugme(_ t: String, _ on: Color, _ arka: Color, _ u: CGFloat) -> some View {
-        Text(t).font(Yazi.bold(12 * u)).foregroundColor(on).tek()
+        Tx(t).font(Yazi.bold(12 * u)).foregroundColor(on).tek()
             .frame(maxWidth: .infinity).padding(.vertical, 9 * u).background(RoundedRectangle(cornerRadius: 11 * u).fill(arka))
     }
 }
@@ -315,9 +315,9 @@ struct IgneGorunum: View {
         switch boy {
         case .kilitSatir:
             if let t = t {
-                Label("\(Bicim.gunAdi(t)) \(Bicim.saat(t))\(doz.map { " · " + $0 } ?? "")", systemImage: "syringe")
+                Label(Dil.t("\(Bicim.gunAdi(t)) \(Bicim.saat(t))\(doz.map { " · " + $0 } ?? "")"), systemImage: "syringe")
             } else {
-                Label("Sıradaki iğne yok", systemImage: "syringe")
+                Label(Dil.t("Sıradaki iğne yok"), systemImage: "syringe")
             }
         case .orta:
             Olcekli(boy: boy) { u in
@@ -326,15 +326,15 @@ struct IgneGorunum: View {
                            sag: doz.map { AnyView(Hap(yazi: $0, on: pal.ig, arka: pal.igS, u: u)) })
                     if let t = t {
                         Spacer(minLength: 4 * u)
-                        Text(fark <= 0 ? "Bugün" : Bicim.gunAdi(t)).font(Yazi.outfit(25 * u)).foregroundColor(pal.fg).tek().olc("gun")
-                        Text([Bicim.saat(t), n?.site, fark > 0 ? ne : nil].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
+                        Tx(fark <= 0 ? "Bugün" : Bicim.gunAdi(t)).font(Yazi.outfit(25 * u)).foregroundColor(pal.fg).tek().olc("gun")
+                        Tx([Bicim.saat(t), n?.site, fark > 0 ? ne : nil].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
                             .font(Yazi.orta(11.5 * u)).foregroundColor(pal.mu).tek().olc("alt")
                         Spacer(minLength: 6 * u)
                         HStack(spacing: 4 * u) {
                             ForEach(0..<7, id: \.self) { i in
                                 let g = Calendar.current.date(byAdding: .day, value: i, to: an)!
                                 let ig = i == fark, bugun = i == 0
-                                Text(harf(g)).font(Yazi.bold(11 * u)).foregroundColor(ig ? pal.on : bugun ? pal.ig : pal.mu).tek()
+                                Tx(harf(g)).font(Yazi.bold(11 * u)).foregroundColor(ig ? pal.on : bugun ? pal.ig : pal.mu).tek()
                                     .frame(maxWidth: .infinity).padding(.vertical, 6 * u)
                                     .background(RoundedRectangle(cornerRadius: 8 * u).fill(ig ? pal.ig : bugun ? pal.igS : pal.wl))
                             }
@@ -351,25 +351,25 @@ struct IgneGorunum: View {
                         Spacer(minLength: 4 * u)
                         HStack(alignment: .firstTextBaseline, spacing: 5 * u) {
                             if fark > 1 {
-                                Text("\(fark)").font(Yazi.outfit(36 * u)).foregroundColor(pal.ig)
-                                Text("gün sonra").font(Yazi.bold(12.5 * u)).foregroundColor(pal.mu)
+                                Tx("\(fark)").font(Yazi.outfit(36 * u)).foregroundColor(pal.ig)
+                                Tx("gün sonra").font(Yazi.bold(12.5 * u)).foregroundColor(pal.mu)
                             } else {
-                                Text(ne).font(Yazi.outfit(30 * u)).foregroundColor(pal.ig)
+                                Tx(ne).font(Yazi.outfit(30 * u)).foregroundColor(pal.ig)
                             }
                         }.tek().olc("sayac")
                         Spacer(minLength: 4 * u)
-                        Text("\(Bicim.gunAdi(t)) \(Bicim.saat(t))").font(Yazi.bold(12 * u)).foregroundColor(pal.fg).tek().olc("gun")
-                        if let s = n?.site, !s.isEmpty { Text(s).font(Yazi.orta(11.5 * u)).foregroundColor(pal.mu).tek().olc("bolge") }
+                        Tx("\(Bicim.gunAdi(t)) \(Bicim.saat(t))").font(Yazi.bold(12 * u)).foregroundColor(pal.fg).tek().olc("gun")
+                        if let s = n?.site, !s.isEmpty { Tx(s).font(Yazi.orta(11.5 * u)).foregroundColor(pal.mu).tek().olc("bolge") }
                     } else { bos(u) }
                 }
             }
         }
     }
-    func harf(_ d: Date) -> String { ["P", "P", "S", "Ç", "P", "C", "C"][Calendar.current.component(.weekday, from: d) - 1] }
+    func harf(_ d: Date) -> String { (Dil.en ? ["S", "M", "T", "W", "T", "F", "S"] : ["P", "P", "S", "Ç", "P", "C", "C"])[Calendar.current.component(.weekday, from: d) - 1] }
     @ViewBuilder func bos(_ u: CGFloat) -> some View {
         Spacer(minLength: 6 * u)
-        Text("Sıradaki iğne yok").font(Yazi.outfit(17 * u)).foregroundColor(pal.fg).tek().olc("bos")
-        Text("Hafif'te iğne ekleyince burada görünür").font(Yazi.orta(11 * u)).foregroundColor(pal.mu).lineLimit(2).minimumScaleFactor(0.7).olc("bos2")
+        Tx("Sıradaki iğne yok").font(Yazi.outfit(17 * u)).foregroundColor(pal.fg).tek().olc("bos")
+        Tx("Hafif'te iğne ekleyince burada görünür").font(Yazi.orta(11 * u)).foregroundColor(pal.mu).lineLimit(2).minimumScaleFactor(0.7).olc("bos2")
         Spacer(minLength: 0)
     }
 }
@@ -386,12 +386,12 @@ struct KiloGorunum: View {
         case .kilitDik:
             VStack(alignment: .leading, spacing: 1) {
                 if let k = k {
-                    Label("Kilo · \(Bicim.isaretli(k.change)) kg", systemImage: "leaf.fill").font(Yazi.bold(11)).tek().olc("ust")
-                    Text("\(Bicim.kg(k.cur)) kg").font(Yazi.outfit(18)).tek().olc("deger")
+                    Label(Dil.t("Kilo · \(Bicim.isaretli(k.change)) kg"), systemImage: "leaf.fill").font(Yazi.bold(11)).tek().olc("ust")
+                    Tx("\(Bicim.kg(k.cur)) kg").font(Yazi.outfit(18)).tek().olc("deger")
                     Egri(pts: k.pts ?? [], renk: .primary, dolgu: false).frame(maxHeight: .infinity).olc("egri")
                 } else {
-                    Label("Kilo", systemImage: "leaf.fill").font(Yazi.bold(11))
-                    Text("İlk tartını gir").font(Yazi.outfit(15)).tek()
+                    Label(Dil.t("Kilo"), systemImage: "leaf.fill").font(Yazi.bold(11))
+                    Tx("İlk tartını gir").font(Yazi.outfit(15)).tek()
                 }
             }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         case .orta:
@@ -405,9 +405,9 @@ struct KiloGorunum: View {
                             Hap(yazi: "\(Bicim.isaretli(k.change)) kg başından", on: Pal.mint, arka: Pal.mint.opacity(0.14), u: u).padding(.top, 6 * u).olc("hap")
                             Spacer(minLength: 4 * u)
                             if let e = eta(k) {
-                                (Text("Hedefe ").font(Yazi.orta(11.5 * u)).foregroundColor(ac) + Text(e).font(Yazi.bold(11.5 * u)).foregroundColor(.white) + Text(" civarı").font(Yazi.orta(11.5 * u)).foregroundColor(ac)).tek().olc("alt")
+                                (Tx("Hedefe ").font(Yazi.orta(11.5 * u)).foregroundColor(ac) + Tx(e).font(Yazi.bold(11.5 * u)).foregroundColor(.white) + Tx(" civarı").font(Yazi.orta(11.5 * u)).foregroundColor(ac)).tek().olc("alt")
                             } else {
-                                Text(alt(k)).font(Yazi.orta(11.5 * u)).foregroundColor(ac).tek().olc("alt")
+                                Tx(alt(k)).font(Yazi.orta(11.5 * u)).foregroundColor(ac).tek().olc("alt")
                             }
                         } else { bos(u) }
                     }.frame(maxWidth: .infinity, alignment: .leading)
@@ -431,7 +431,7 @@ struct KiloGorunum: View {
                             }.frame(height: 6 * u).olc("cubuk")
                             Spacer(minLength: 5 * u).frame(maxHeight: 6 * u)
                         }
-                        Text(alt(k)).font(Yazi.orta(11.5 * u)).foregroundColor(ac).tek().olc("alt")
+                        Tx(alt(k)).font(Yazi.orta(11.5 * u)).foregroundColor(ac).tek().olc("alt")
                     } else { bos(u) }
                 }
             }
@@ -439,8 +439,8 @@ struct KiloGorunum: View {
     }
     func deger(_ k: WVeri.Kilo, _ s: CGFloat, _ u: CGFloat) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 3 * u) {
-            Text(Bicim.kg(k.cur)).font(Yazi.outfit(s)).foregroundColor(.white)
-            Text("kg").font(Yazi.bold(13 * u)).foregroundColor(ac)
+            Tx(Bicim.kg(k.cur)).font(Yazi.outfit(s)).foregroundColor(.white)
+            Tx("kg").font(Yazi.bold(13 * u)).foregroundColor(ac)
         }.tek().olc("deger")
     }
     func alt(_ k: WVeri.Kilo) -> String {
@@ -455,7 +455,7 @@ struct KiloGorunum: View {
     }
     @ViewBuilder func bos(_ u: CGFloat) -> some View {
         Spacer(minLength: 6 * u)
-        Text("İlk tartını gir").font(Yazi.outfit(18 * u)).foregroundColor(.white).tek().olc("bos")
+        Tx("İlk tartını gir").font(Yazi.outfit(18 * u)).foregroundColor(.white).tek().olc("bos")
         Spacer(minLength: 0)
     }
 }
@@ -473,13 +473,13 @@ struct SuGorunum: View {
             Gauge(value: min(1, w / wg)) {
                 Image(systemName: "drop.fill")
             } currentValueLabel: {
-                Text(Bicim.litre(w)).font(Yazi.outfit(15))
+                Tx(Bicim.litre(w)).font(Yazi.outfit(15))
             }.gaugeStyle(.accessoryCircular)
         case .orta:
             Olcekli(boy: boy) { u in
                 VStack(alignment: .leading, spacing: 0) {
                     Baslik(simge: "drop.fill", renk: pal.su, yazi: "Su", yaziRenk: pal.mu, u: u,
-                           sag: AnyView(Text(kalan > 0 ? "\(kalan) bardak kaldı" : "Hedef tamam").font(Yazi.orta(11.5 * u)).foregroundColor(pal.mu).tek()))
+                           sag: AnyView(Tx(kalan > 0 ? "\(kalan) bardak kaldı" : "Hedef tamam").font(Yazi.orta(11.5 * u)).foregroundColor(pal.mu).tek()))
                     Spacer(minLength: 4 * u)
                     deger(w, wg, u)
                     Spacer(minLength: 6 * u)
@@ -508,8 +508,8 @@ struct SuGorunum: View {
     }
     func deger(_ w: Double, _ wg: Double, _ u: CGFloat) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 4 * u) {
-            Text(Bicim.litre(w)).font(Yazi.outfit(30 * u)).foregroundColor(pal.fg)
-            Text("/ \(Bicim.litre(wg)) L").font(Yazi.bold(12 * u)).foregroundColor(pal.mu)
+            Tx(Bicim.litre(w)).font(Yazi.outfit(30 * u)).foregroundColor(pal.fg)
+            Tx("/ \(Bicim.litre(wg)) L").font(Yazi.bold(12 * u)).foregroundColor(pal.mu)
         }.tek().olc("deger")
     }
 }
@@ -541,14 +541,14 @@ struct PanoGorunum: View {
         let k = v?.w
         VStack(alignment: .leading, spacing: 0) {
             Baslik(simge: "leaf.fill", renk: Pal.mint, yazi: "Hafif", yaziRenk: Pal.mint, u: u,
-                   sag: AnyView(Text(Bicim.tarih(an)).font(Yazi.orta(11.5 * u)).foregroundColor(ac).tek()))
+                   sag: AnyView(Tx(Bicim.tarih(an)).font(Yazi.orta(11.5 * u)).foregroundColor(ac).tek()))
             if let k = k {
                 Link(destination: URL(string: "hafif://w/tab/kilo")!) {
                     VStack(alignment: .leading, spacing: 0) {
                         HStack(alignment: .center, spacing: 8 * u) {
                             HStack(alignment: .firstTextBaseline, spacing: 4 * u) {
-                                Text(Bicim.kg(k.cur)).font(Yazi.outfit(44 * u)).foregroundColor(.white)
-                                Text("kg").font(Yazi.bold(14 * u)).foregroundColor(ac)
+                                Tx(Bicim.kg(k.cur)).font(Yazi.outfit(44 * u)).foregroundColor(.white)
+                                Tx("kg").font(Yazi.bold(14 * u)).foregroundColor(ac)
                             }.tek().olc("deger")
                             Spacer(minLength: 4 * u)
                             Hap(yazi: "\(Bicim.isaretli(k.change)) kg başından", on: Pal.mint, arka: Pal.mint.opacity(0.16), u: u).olc("hap")
@@ -561,8 +561,8 @@ struct PanoGorunum: View {
                 }
             } else {
                 Spacer(minLength: 6 * u)
-                Text("İlk tartını gir").font(Yazi.outfit(22 * u)).foregroundColor(.white).tek().olc("bos")
-                Text("kilo yolun burada görünecek").font(Yazi.orta(12 * u)).foregroundColor(ac).tek().olc("bos2")
+                Tx("İlk tartını gir").font(Yazi.outfit(22 * u)).foregroundColor(.white).tek().olc("bos")
+                Tx("kilo yolun burada görünecek").font(Yazi.orta(12 * u)).foregroundColor(ac).tek().olc("bos2")
                 Spacer(minLength: 0)
             }
         }
@@ -574,10 +574,10 @@ struct PanoGorunum: View {
                 GeometryReader { g in
                     ZStack(alignment: .leading) { Capsule().fill(Color.white.opacity(0.14)); Capsule().fill(Pal.mint).frame(width: g.size.width * min(1, max(0.03, pct / 100))) }
                 }.frame(height: 5 * u)
-                Text(yazi).font(Yazi.bold(11.5 * u)).foregroundColor(.white).tek().layoutPriority(1)
+                Tx(yazi).font(Yazi.bold(11.5 * u)).foregroundColor(.white).tek().layoutPriority(1)
             }.frame(height: 15 * u).olc("hedef")
         } else {
-            Text(k.goal == nil ? "Hedef belirlenmedi" : "Hedefe ulaştın").font(Yazi.bold(11.5 * u)).foregroundColor(.white).tek().olc("hedef")
+            Tx(k.goal == nil ? "Hedef belirlenmedi" : "Hedefe ulaştın").font(Yazi.bold(11.5 * u)).foregroundColor(.white).tek().olc("hedef")
         }
     }
     func eta(_ k: WVeri.Kilo) -> String? {
@@ -624,7 +624,7 @@ struct PanoGorunum: View {
                     .overlay(Image(systemName: "plus").font(.system(size: 10 * u, weight: .bold)).foregroundColor(pal.on))
                     .overlay(Circle().stroke(pal.bg, lineWidth: 2 * u)).offset(x: 4 * u, y: 2 * u)
             }
-            (Text(deger).font(Yazi.outfit(14.5 * u)).foregroundColor(pal.fg) + Text(" " + birim).font(Yazi.orta(11 * u)).foregroundColor(pal.mu)).tek()
+            (Tx(deger).font(Yazi.outfit(14.5 * u)).foregroundColor(pal.fg) + Tx(" " + birim).font(Yazi.orta(11 * u)).foregroundColor(pal.mu)).tek()
                 .frame(maxWidth: .infinity)
         }.frame(maxWidth: .infinity)
     }
@@ -633,8 +633,8 @@ struct PanoGorunum: View {
             HStack(spacing: 9 * u) {
                 Image(systemName: simge).font(.system(size: 17 * u, weight: .semibold)).foregroundColor(renk).frame(width: 22 * u)
                 VStack(alignment: .leading, spacing: 2 * u) {
-                    Text(baslik).font(Yazi.bold(13 * u)).foregroundColor(pal.fg).tek()
-                    Text(alt).font(Yazi.orta(11.5 * u)).foregroundColor(pal.mu).tek()
+                    Tx(baslik).font(Yazi.bold(13 * u)).foregroundColor(pal.fg).tek()
+                    Tx(alt).font(Yazi.orta(11.5 * u)).foregroundColor(pal.mu).tek()
                 }
                 Spacer(minLength: 0)
             }.padding(.horizontal, 11 * u).frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -734,13 +734,13 @@ struct PlusZeminIc: View {
 struct PlusMetin: View {
     let boy: Boy
     func marka(_ s: CGFloat) -> some View {
-        (Text("Hafif ").foregroundColor(.white) + Text("Plus").foregroundColor(Pal.mint)).font(Yazi.outfit(s)).tek()
+        (Tx("Hafif ").foregroundColor(.white) + Tx("Plus").foregroundColor(Pal.mint)).font(Yazi.outfit(s)).tek()
     }
     func dugme(_ s: CGFloat) -> some View {
-        Text("Plus'a geç").font(Yazi.bold(s)).foregroundColor(PlusZemin.rgb(0x0B3B33)).tek()
+        Tx("Plus'a geç").font(Yazi.bold(s)).foregroundColor(PlusZemin.rgb(0x0B3B33)).tek()
             .padding(.horizontal, s * 1.2).padding(.vertical, s * 0.6).background(Capsule().fill(Color.white)).fixedSize()
     }
-    var alt: some View { Text("Abone olunca açılır").font(Yazi.orta(boy == .buyuk ? 13 : 11.5)).foregroundColor(.white.opacity(0.72)).tek() }
+    var alt: some View { Tx("Abone olunca açılır").font(Yazi.orta(boy == .buyuk ? 13 : 11.5)).foregroundColor(.white.opacity(0.72)).tek() }
     var body: some View {
         switch boy {
         case .buyuk:
@@ -793,7 +793,7 @@ struct HafifKart: View {
         // Plus yoksa (deneme bitti): ana ekranda bulanık + "Widget'lar Plus'ta", kilit ekranında kısa not
         let plusYok = (e.v?.plusUntil).map { Date(timeIntervalSince1970: $0 / 1000) <= e.date } ?? false
         if plusYok && kilit {
-            let k = Label(boy == .kilitYuvarlak ? "Plus" : "Hafif Plus'ta", systemImage: "lock.fill").font(Yazi.bold(boy == .kilitYuvarlak ? 10 : 12)).tek().olc("kilit")
+            let k = Label(Dil.t(boy == .kilitYuvarlak ? "Plus" : "Hafif Plus'ta"), systemImage: "lock.fill").font(Yazi.bold(boy == .kilitYuvarlak ? 10 : 12)).tek().olc("kilit")
             if onizleme { k.coordinateSpace(name: "w").foregroundColor(.white).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color(white: 0.22)) }
             else if #available(iOS 17.0, *) { k.containerBackground(for: .widget) { Color.clear } }
             else { k }

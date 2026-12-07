@@ -308,7 +308,7 @@ final class WidgetRenderer {
 
     /** Önümüzdeki 7 gün: bugün çerçeveli, iğne günü dolu. */
     private void weekStrip(WidgetData d, float x, float y, float w, float h) {
-        String[] L = {"P", "P", "S", "Ç", "P", "C", "C"};
+        String[] L = WidgetDil.gunHarf();
         java.util.Calendar cal = java.util.Calendar.getInstance();
         cal.setTimeInMillis(d.now);
         int shot = d.nextTs() > 0 ? WidgetData.dayDiff(d.now, d.nextTs()) : -1;
@@ -331,7 +331,7 @@ final class WidgetRenderer {
         String[] gk = {"protein", "su", "adim"}, nm = {"Protein", "Su", "Adım"};
         int[] col = {PRO, SU, AD};
         float[] f = {(float) (pr / pg), (float) (w / wg), (float) (st / sg)};
-        String[] val = {WidgetData.n0(pr) + " g", WidgetData.n1(w / 1000) + " L", WidgetData.n0(st)};
+        String[] val = {WidgetData.n0(pr) + " g", WidgetDil.vol(w) + WidgetDil.L(), WidgetData.n0(st)};
         String[] sub = {pr >= pg ? "tamam" : WidgetData.n0(pg - pr) + " g kaldı", w >= wg ? "tamam" : (int) Math.ceil((wg - w) / 250) + " bardak", st >= sg ? "tamam" : WidgetData.n0(sg - st) + " kaldı"};
         if (!wide && low()) {
             glyph("yaprak", 16, 14, 16, KI);
@@ -556,7 +556,7 @@ final class WidgetRenderer {
         bg();
         double w = d.water(), g = d.waterGoal();
         int cups = (int) Math.ceil(Math.max(0, g - w) / 250.0);
-        ringWidget(r, wide, "su", "Su", SU, SU_S, (float) (w / g), WidgetData.n1(w / 1000), "/ " + WidgetData.n1(g / 1000) + " L",
+        ringWidget(r, wide, "su", "Su", SU, SU_S, (float) (w / g), WidgetDil.vol(w), "/ " + WidgetDil.vol(g) + WidgetDil.L(),
                 cups == 0 ? "Tamam" : cups + " bardak", cups == 0 ? "bugünkü hedef" : "kaldı", "water/250",
                 new String[][]{{"+1 bardak", "water/250"}, {"+2 bardak", "water/500"}});
     }
@@ -807,8 +807,8 @@ final class WidgetRenderer {
         String[] gk = {"protein", "su", "adim"};
         int[] col = {PRO, SU, AD};
         float[] f = {(float) (pr / pg), (float) (w / wg), hs ? (float) (st / sg) : 0};
-        String[] val = {WidgetData.n0(pr), WidgetData.n1(w / 1000), hs ? WidgetData.n0(st) : "–"};
-        String[] unit = {"/ " + WidgetData.n0(pg) + " g", "/ " + WidgetData.n1(wg / 1000) + " L", hs ? "adım" : "bağla"};
+        String[] val = {WidgetData.n0(pr), WidgetDil.vol(w), hs ? WidgetData.n0(st) : "–"};
+        String[] unit = {"/ " + WidgetData.n0(pg) + " g", "/ " + WidgetDil.vol(wg) + WidgetDil.L(), hs ? "adım" : "bağla"};
         float rz = H * 0.29f, s = Math.max(36, Math.min(56, rz - 36)), cy = top + 12 + s / 2;
         for (int i = 0; i < 3; i++) {
             float cx = W * (2 * i + 1) / 6f;
@@ -972,7 +972,7 @@ final class WidgetRenderer {
     private float btn(float xr, float yb, float size, boolean right) {
         tp.setTypeface(fb);
         tp.setTextSize(size);
-        float tw = tp.measureText("Plus'a geç"), bw = tw + size * 2.4f, bh = size * 2.3f;
+        float tw = tp.measureText(WidgetDil.t("Plus'a geç")), bw = tw + size * 2.4f, bh = size * 2.3f;
         rrect(xr - bw, yb - bh, bw, bh, bh / 2, WHITE);
         textC("Plus'a geç", xr - bw / 2, yb - bh / 2 + size * .36f, size, fb, EM);
         return bw;
@@ -982,7 +982,7 @@ final class WidgetRenderer {
     private void btnL(float x, float y, float size) {
         tp.setTypeface(fb);
         tp.setTextSize(size);
-        float tw = tp.measureText("Plus'a geç"), bw = tw + size * 2.4f, bh = size * 2.3f;
+        float tw = tp.measureText(WidgetDil.t("Plus'a geç")), bw = tw + size * 2.4f, bh = size * 2.3f;
         btn(x + bw, y + bh, size, true);
     }
 
@@ -1029,6 +1029,7 @@ final class WidgetRenderer {
 
     private float text(String s, float x, float y, float size, Typeface tf, int col, float maxW, float spacingEm) {
         if (s == null) return 0;
+        s = WidgetDil.t(s);
         tp.setTypeface(tf);
         tp.setTextSize(size);
         tp.setColor(col);
@@ -1040,6 +1041,7 @@ final class WidgetRenderer {
     }
 
     private void textR(String s, float x, float y, float size, Typeface tf, int col) {
+        s = WidgetDil.t(s);
         tp.setTypeface(tf);
         tp.setTextSize(size);
         tp.setColor(col);
@@ -1054,6 +1056,7 @@ final class WidgetRenderer {
     }
 
     private void textC(String s, float x, float y, float size, Typeface tf, int col, float spacingEm) {
+        s = WidgetDil.t(s);
         tp.setTypeface(tf);
         tp.setTextSize(size);
         tp.setColor(col);
@@ -1071,6 +1074,7 @@ final class WidgetRenderer {
 
     private void wrap(String s, float x, float y, float maxW, float size, Typeface tf, int col, int maxLines) {
         if (s == null) return;
+        s = WidgetDil.t(s);
         tp.setTypeface(tf);
         tp.setTextSize(size);
         tp.setColor(col);
@@ -1098,6 +1102,7 @@ final class WidgetRenderer {
     }
 
     private float chip(String s, float x, float y, float size, int bgc, int fg, float maxW) {
+        s = WidgetDil.t(s);
         tp.setTypeface(fb);
         tp.setTextSize(size);
         tp.setLetterSpacing(0);
@@ -1110,6 +1115,7 @@ final class WidgetRenderer {
     }
 
     private void chipR(String s, float right, float y, float size, int bgc, int fg) {
+        s = WidgetDil.t(s);
         tp.setTypeface(fb);
         tp.setTextSize(size);
         float w = tp.measureText(s) + 18;
@@ -1134,6 +1140,7 @@ final class WidgetRenderer {
     }
 
     private void textRs(String s, float x, float y, float size, Typeface tf, int col, float spacingEm) {
+        s = WidgetDil.t(s);
         tp.setTypeface(tf);
         tp.setTextSize(size);
         tp.setColor(col);
@@ -1259,6 +1266,7 @@ final class WidgetRenderer {
             tp.setTypeface(fb);
             tp.setTextSize(12);
             tp.setLetterSpacing(0);
+            b[i][0] = WidgetDil.t(b[i][0]);
             CharSequence t = TextUtils.ellipsize(b[i][0], tp, w - 12, TextUtils.TruncateAt.END);
             tp.setColor(fg[i]);
             tp.setTextAlign(Paint.Align.CENTER);

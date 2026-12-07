@@ -16,7 +16,7 @@ import java.util.Locale;
 
 /** Uygulamanın yazdığı files/widget.json'u okur; zamana bağlı değerleri (evre, mg, kalan gün) o anki saate göre hesaplar. */
 final class WidgetData {
-    static final Locale TR = new Locale("tr", "TR");
+    static Locale TR = new Locale("tr", "TR"); // 2.0.20: uygulama İngilizceyse en-US / en-GB (WidgetDil)
     final JSONObject o;
     final long now;
     final String today;
@@ -47,6 +47,8 @@ final class WidgetData {
             }
         } catch (Exception ignored) {
         }
+        WidgetDil.ayarla(o);
+        TR = WidgetDil.loc;
         return new WidgetData(o, System.currentTimeMillis());
     }
 

@@ -181,7 +181,11 @@ const saat = (p, id) => p.evaluate(i => { const n = window.__pend.get(i); return
   { const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', S: hesap(T0, { profile: { usesShots: true } }) });
     await p.evaluate(() => window.__hf.openSheet('shot')); await p.waitForSelector('#fS');
     await p.evaluate(() => document.querySelector('#fS').requestSubmit()); await p.waitForTimeout(2300);
-    ok('ilk iğne kaydından sonra açılıyor', (await p.evaluate(() => window.__bf.review)) === 1); await ctx.close(); }
+    ok('ilk iğne kaydı kurulum günündeyse açılmıyor (3. günden önce yok)', (await p.evaluate(() => window.__bf.review)) === 0); await ctx.close(); }
+  { const { p, ctx } = await ac(b, { zaman: '2026-12-04T10:00:00', S: hesap(T0, { profile: { usesShots: true } }) });
+    await p.evaluate(() => window.__hf.openSheet('shot')); await p.waitForSelector('#fS');
+    await p.evaluate(() => document.querySelector('#fS').requestSubmit()); await p.waitForTimeout(2300);
+    ok('ilk iğne kaydı 3. günde: açılıyor', (await p.evaluate(() => window.__bf.review)) === 1); await ctx.close(); }
 
   // 6) Ayarlar → Hafif'i değerlendir: mağaza sayfası, değerlendirme penceresi değil
   { const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', S: hesap(gun(T0, -30)), ios: true });

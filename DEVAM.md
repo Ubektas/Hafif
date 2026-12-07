@@ -2,6 +2,15 @@
 
 Bu dosya, Hafif üzerinde çalışan yeni bir Claude oturumunun kaldığı yerden devam etmesi içindir. Ayrıntılı geçmiş ve bütün kararlar `YOL-HARITASI.md` dosyasındadır.
 
+## 2.0.20 (7 Aralık 2026): İngilizce sürüm + mağaza denemesi
+- Kaynak hâlâ Türkçe. İngilizce `dil/en.js` sözlüğüyle gelir (Türkçe → İngilizce, ~1150 kayıt + `EN_RE` kalıpları). Derleme: önce `python3 araclar/dil-ekle.py <kaynak.html>` (en.js'i `/*EN-BASLA*/…/*EN-BITIR*/` arasına koyar), sonra `android-uyarla.py`.
+- Çeviri katmanı: `tx()`, MutationObserver, canvas, bildirimler (`lnTx`). Kullanıcı içeriği `data-notr`. Sözlükte olmayan metin `I18.miss`'e düşer; `tests/ingilizce.js` ve `tests/ingilizce-tarama.js <çıktı.json> en-US|en-GB` bunu denetler.
+- Birimler: veri hep metrik. en-US varsayılan lb / fl oz / ft-in, en-GB kg / ml / cm; Ayarlar → Units. Türkçede hep metrik. Hafta başı: yalnız en-US'de gösterimde pazar (hesaplar pazartesi).
+- Mağaza denemesi: İngilizce + mağazada deneme teklifi uygunsa (`kartUygun`) kurulum sonunda ödeme ekranı (`openPaywall("onboarding")`), `P.kartDeneme=1`; uygulama içi deneme ve 6./8. gün bildirimleri yok. Play: `yillik` taban planında `deneme7` teklifi; iOS: Introductory Offer 1 hafta ücretsiz.
+- Sayım: ortak `dil` alanı, `deneme_basladi`, `satin_alma.teklif`, `odeme_ekrani.kaynak=onboarding`, yeni KAYNAKLAR. **Sunucu (sunucu/sayac) uygulamadan ÖNCE yayınlanmalı**, yoksa yeni alanlı olaylar 400 alır.
+- Widget: Android `WidgetDil.java`, iOS `Dil` (HafifVeri.swift içinde); JS `widgetData()` `dil/reg/lb/oz` gönderir.
+- Gizlilik: `magaza/gizlilik/index.html` güncel, `magaza/gizlilik/en/` yeni; hafif-gizlilik reposuna kullanıcı onayıyla yayımlanacak.
+
 ## Proje
 - **Hafif**: Türkçe kilo ve haftalık iğne (GLP-1) takip uygulaması. Android, Capacitor 8, paket `com.ugurbektas.hafif`.
 - Kullanıcıyla **Türkçe** konuşulur.

@@ -108,7 +108,7 @@ const ozetSira = p => p.evaluate(() => [...document.querySelector('#view section
     const d = await p.evaluate(() => ({ ih: window.__hf.S.profile.ilkHafta, rz: (window.__hf.S.profile.badges || {}).erih, kart: !!document.querySelector('.ihk'), kut: !!document.querySelector('#celeb') }));
     ok('5/5: kart kayboluyor, "İlk hafta" rozeti kazanılıyor, kutlama çıkıyor', d.ih && d.rz && !d.kart && d.kut, d);
     await p.evaluate(() => { const b = document.querySelector('#cOk'); if (b) b.click(); }); await p.waitForTimeout(1200);
-    ok('kutlamadan sonra değerlendirme penceresi', (await p.evaluate(() => window.__bf.review)) === 1); await ctx.close(); }
+    ok('erken rozet kutlamasından sonra değerlendirme penceresi yok', (await p.evaluate(() => window.__bf.review)) === 0); await ctx.close(); }
 
   // 5) Erken rozetler: eski kullanıcıya sessizce
   { const S = uzun({ profile: { erkenMig: null, noCelebrate: false, celebrated: [] } }); delete S.profile.erkenMig;

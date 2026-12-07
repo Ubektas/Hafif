@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Hafif</string>
+    <string name="title_activity_main">Hafif</string>
+    <string name="w_name_1">Hafif · Cycle</string>
+    <string name="w_desc_1">Your shot cycle and today\'s phase</string>
+    <string name="w_name_2">Hafif · Next shot</string>
+    <string name="w_desc_2">Days left, dose and site</string>
+    <string name="w_name_3">Hafif · Today</string>
+    <string name="w_desc_3">Water, protein and steps together</string>
+    <string name="w_name_4">Hafif · Weight</string>
+    <string name="w_desc_4">Current weight and change</string>
+    <string name="w_name_5">Hafif · Weight chart</string>
+    <string name="w_desc_5">Your weight over the last 30 days</string>
+    <string name="w_name_6">Hafif · Goal progress</string>
+    <string name="w_desc_6">Left to goal and next badge</string>
+    <string name="w_name_7">Hafif · Water</string>
+    <string name="w_desc_7">Glass and one-tap water</string>
+    <string name="w_name_8">Hafif · Protein</string>
+    <string name="w_desc_8">Protein left and blocks</string>
+    <string name="w_name_9">Hafif · Steps</string>
+    <string name="w_desc_9">Daily steps and the last 7 days</string>
+    <string name="w_name_10">Hafif · Supplements</string>
+    <string name="w_desc_10">Next time slot and took them all</string>
+    <string name="w_name_11">Hafif · What should I eat?</string>
+    <string name="w_desc_11">A meal idea for the time of day, add with one tap</string>
+    <string name="w_name_12">Hafif · Board</string>
+    <string name="w_desc_12">Your weight journey, today and what\'s next in one place</string>
+</resources>
