@@ -416,7 +416,7 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
       fs.writeFileSync(`${OUT}/sayac-rapor.json`, JSON.stringify(rp, null, 1));
       const olay = new Set(rp.satirlar.map(x => x.olay)), say = o => rp.satirlar.filter(x => x.olay === o).reduce((a, x) => a + x.adet, 0);
       const kuyruk = await page.evaluate(() => JSON.parse(localStorage.getItem('hf-say-q') || '[]').length);
-      step('Anonim sayım: olaylar yerel sunucuya ulaştı (p=test, 2.0.19)', rp.satirlar.length > 0 && rp.satirlar.every(x => x.p === 'test' && x.v === '2.0.19') && ['kurulum_basladi', 'kurulum_bitti', 'hatirlatici_adimi', 'acilis', 'kayit'].every(o => olay.has(o)),
+      step('Anonim sayım: olaylar yerel sunucuya ulaştı (p=test, 2.0.20)', rp.satirlar.length > 0 && rp.satirlar.every(x => x.p === 'test' && x.v === '2.0.20') && ['kurulum_basladi', 'kurulum_bitti', 'hatirlatici_adimi', 'acilis', 'kayit'].every(o => olay.has(o)),
         JSON.stringify({ olaylar: [...olay], kayit: say('kayit'), istek: report.sayac_istek, kuyruk }));
       step('Anonim sayım: sunucudaki satırlarda yalnızca izinli alanlar (sağlık değeri yok)', rp.satirlar.every(x => /^[a-z_]+=[A-Za-z0-9_-]+(&[a-z_]+=[A-Za-z0-9_-]+)*$|^$/.test(x.ek) && !/\d{2,}[.,]\d/.test(x.ek)), rp.satirlar.map(x => x.ek).join(' | ').slice(0, 300));
     } catch (e) { step('Anonim sayım uçtan uca', false, e.message); }
@@ -441,7 +441,7 @@ setTimeout(() => { report.hatalar.push('TEST 15 dk içinde bitmedi; son adım: '
       return { bkhd: document.querySelectorAll('.bkhd').length, kart: [Math.round(r.top), Math.round(r.bottom)], altinda: e ? (e.className || e.tagName) + ' / ' + ((e.closest('.card') || {}).className || '') : null, scrollY }; });
     step('Özet: tek "Bugün" kartı (DOM)', report.ozet_dom.bkhd === 1, JSON.stringify(report.ozet_dom));
     step('Özet (uzun kullanıcı) çizildi', await page.evaluate(() => !!document.querySelector('#bkart') && !!document.querySelector('.hz') && !!document.querySelector('.sqk')));
-    await page.evaluate(() => { const b = [...document.querySelectorAll('[data-gunsec]')].filter(x => !x.disabled && !x.classList.contains('td')); const t = b[b.length - 1]; if (t) t.click(); window.scrollTo(0, 0); }); await wait(3500);
+    await page.evaluate(() => { const b = [...document.querySelectorAll('[data-gunsec]')].filter(x => !x.disabled && !x.classList.contains('td')); const t = b[b.length - 1] || document.querySelector('[data-gun="-1"]:not([disabled])'); if (t) t.click(); /* pazartesi şeritte geçmiş gün yok: önceki gün oku */ window.scrollTo(0, 0); }); await wait(3500);
     await shot('ozet-gecmis');
     step('Gün seçici: geçmiş gün seçildi', await page.evaluate(() => !!document.querySelector('#bkart.past') && !!document.querySelector('.bkdon')));
   } catch (e) {
