@@ -30,6 +30,9 @@ Başlangıç: 16 Kasım 2026, ~21:47.
 | **Toplam (17 Kas–1 Ara)** | | **₺4.730,43** | | **871** | **₺5,43** | Promosyon: 8.000 TL'ye ~₺3.270 kaldı (₺400/gün → ~9–10 Ara) |
 | 2 Ara (Çar) | ₺400, tCPI ₺10 | ₺392,67 | 486 | **89** | **₺4,41** | Kesin; 20.900 gösterim, TO %2,32, TBM ₺0,81 (en düşük). Tıklama→yükleme %18 (tıklama çok arttı). Gün içi 16:30'da 21/₺5,93 görünüyordu → gün içi rakamlar yanıltıcı |
 | 3 Ara (Per) | ₺400, tCPI ₺10 | ₺377,20 | 372 | **70** | **₺5,39** | Kesin; 17.300 gösterim, TO %2,15, TBM ₺1,01; tıklama→yükleme %19. Gün içi 11:45 5, 14:30 10. Durum: "Uygun (Sınırlı) – Reklam grubu politika nedeniyle sınırlı" (sağlık politikası, eskiden beri) |
+| 4 Ara (Cum) | ₺400, tCPI ₺10 | ~₺462,5 | ~487 | **50** | **₺9,25** | Kesin; 22.400 gösterim, TO %2,17, TBM ₺0,95; tıklama→yükleme ~%10. Genel 49 (₺9,37), GLP-1/İğne 1 (206 gösterim, yeni açıldı) |
+| 5 Ara (Cmt) | ₺400, tCPI ₺10 | ~₺422,1 | ~422 | **35** | **₺12,06** | Kesin; 16.500 gösterim, TO %2,57, TBM ₺1,00; tıklama→yükleme ~%8. Genel 29 (₺10,44), GLP-1/İğne 6 (₺19,88). Gün içi 16:17 16, 21:05 28 |
+| 6 Ara (Paz) | ₺400, tCPI ₺10 | ~₺409,9 | ~380 | **42** | **₺9,76** | Kesin (7 Ara 08:06); 15.300 gösterim, TO %2,48, TBM ₺1,08; tıklama→yükleme ~%11. Genel 34 (₺9,19), GLP-1/İğne 8 (₺12,18). **3. gün >₺7 → bütçe ₺300** |
 | **Toplam (17 Kas–3 Ara)** | | **₺5.500,30** | | **1.030** | **₺5,34** | Promosyon: 8.000 TL'ye ~₺2.500 kaldı (~10 Ara) |
 
 Not: Google Ads rakamları birkaç gün içinde düzeltilebilir (geçersiz trafik ayıklaması, geç gelen dönüşümler).
@@ -80,6 +83,8 @@ Sabah 06–11 harcamanın yarısını alıyor ama en pahalı dilim (08:00 ₺20,
 - App Store 19 Kas Plus satışı ($10,03 / net $5,56) kullanıcının arkadaşı → **gerçek (yabancı) ücretli abone henüz 0**, iki platformda da.
 - Ücretsiz 7 gün Plus uygulama içinde veriliyor (App Store/Play deneme teklifi değil) → mağazalar denemeleri saymaz; sadece satın almalar görünür.
 - İlk reklam kullanıcılarının denemesi: Android 17 Kas → **24 Kas**'tan itibaren biter. Takip: Play Console Siparişler (gerçek sipariş "Test:" yazmaz), App Store Connect Paid Plans.
+
+**6 Ara ~18:00: kullanıcı kampanyayı yeniden açtı.** 19:53'te: 265 tıklama, 10.600 gösterim, TO %2,51, **₺157,58** (₺162/gün bütçenin neredeyse tamamı 1–2 saatte). Anonim sayaçta 6 Ara iOS kurulum başladı yalnız 1 (sabahtan, kampanyadan önce) → **kampanyadan görünür iPhone kurulumu yok.** Öneri: yeniden duraklat; doğrulama App Store Connect → Campaigns `google-ios` (7 Ara).
 
 ## Mağaza adı değişikliği (22 Kas)
 

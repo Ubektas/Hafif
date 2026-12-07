@@ -56,7 +56,9 @@ Bu dosya yeni oturumun başlangıç noktası.
 | **1 Ara Sal (₺400)** | ₺394,15 | **95** | ₺4,15 |
 | 2 Ara Çar | ₺392,67 | 89 | ₺4,41 |
 | 3 Ara Per | ₺377,20 | 70 | ₺5,39 |
-| 4 Ara Cum | ? | ? | ? (kesin rakam alınmadı) |
+| 4 Ara Cum | ~₺462,50 | 50 | **₺9,25** |
+| 5 Ara Cmt | ~₺422,10 | 35 | **₺12,06** (Genel ₺10,44 / GLP-1 ₺19,88) |
+| 6 Ara Paz | ~₺409,90 | 42 | **₺9,76** (Genel ₺9,19 / GLP-1 ₺12,18) → **3 gün >₺7: 7 Ara'dan ₺300** (kullanıcı 7 Ara ~12:00 yaptı ✅) |
 
 - **Toplamlar:**
   - 17 Kas–3 Ara: ₺5.500,30 / **1.030** yükleme / ₺5,34.
@@ -97,7 +99,7 @@ Bu dosya yeni oturumun başlangıç noktası.
 - **Takvim:**
   - 6 Ara: ilk arama terimleri raporu → negatif ekle.
   - **~11 Ara:** devam/kapat. Eşik: iPhone kurulumu başı ~₺50.
-- **Google iOS uygulama kampanyası yapılamıyor:** SDK'sız yükleme dönüşümü yok; seçenekler Firebase, Google Play (yalnız Android) ya da MMP. Kurulmadı. Eski "Hafif - iOS - Talep Yaratma - TR" duraklatılmış.
+- **Google iOS uygulama kampanyası yapılamıyor:** SDK'sız yükleme dönüşümü yok; seçenekler Firebase, Google Play (yalnız Android) ya da MMP. Kurulmadı. Eski "Hafif - iOS - Talep Yaratma - TR" (19–22 Kas, ~₺460 / ~1.170 tık / birkaç indirme → duraklatıldı). **6 Ara ~18:00 kullanıcı yeniden açtı**; 1–2 saatte ₺157,58 / 265 tık, sayaçta yeni iOS kurulumu 0 → yeniden duraklatma önerildi. **Kullanıcı kararı (6 Ara gece): 7 Ara da açık kalacak.** Değerlendirme 8 Ara sabahı: App Store Connect `google-ios` indirmeleri (6–7 Ara) + sayaçta iOS kurulum başladı; eşik iPhone indirme başı ~₺50 (arama ile aynı), altında kalmazsa duraklat.
 
 ## Anonim kullanım sayımı (2.0.19 ile, 2 Ara'dan)
 - **Kurgu:**
@@ -109,15 +111,45 @@ Bu dosya yeni oturumun başlangıç noktası.
 - **Bulgular (2–5 Ara):**
   - **Kurulum:** başlayanların ~%74'ü bitiriyor. Hatırlatıcı adımında ~%60 açıyor.
   - **Dönüş:** 1. gün ~%21–24, **2. gün ~%4–7 (asıl kopuş).**
-  - **Google'dan gelen yeni kullanıcıların hiçbiri iğne kullanmıyor** (`igne=evet` 0; test 79/79 ile doğrulandı, hata değil). Kitle genel kilo verenler.
+  - **6 Ara'ya kadar** Google'dan gelen yeni kullanıcıların hiçbiri iğne kullanmıyordu; **6 Ara'da ilk 2 Android igne=evet (google_ads)** geldi. Önceki not: (`igne=evet` 0; test 79/79 ile doğrulandı, hata değil). Kitle genel kilo verenler.
   - **5 Ara:** İlk `igne=evet` geldi (iOS) ve bir yan etki kaydı; arama kampanyasının ilk günü.
   - **Değerlendirme penceresi:** ~70 kez kurulum gününde açılıyor ("İlk adım" rozetinden). Çok erken.
   - **Ödeme ekranı ve satın alma:** 3 günde 2 kez açıldı, satın alma 0.
   - **En çok kullanılan:** su, protein, öğün kaydı; kilo kaydı az.
   - **Bağlı kullanıcılar:** iOS'ta 9. ve 12. gündeki kullanıcılar gün seçiciyle geçmiş günleri dolduruyor.
+- **Rapor 5 (5 Ara, gün içi; 5 Ara yarım):**
+
+| Android | 2 Ara | 3 Ara | 4 Ara | 5 Ara (yarım) |
+|---|---|---|---|---|
+| Kurulum başladı → bitti | 33 → 19 | 45 → 37 | 33 → 25 | 20 → 10 |
+| Kaynak (Google / organik) | 19 / 0 | 32 / 5 | 22 / 3 | 8 / 2 |
+| Hatırlatıcı açtı | 14/19 | 20/37 | 15/25 | 7/11 |
+| Değerlendirme penceresi (g0) | 19 | 35 | 23 | 10 |
+
+  - **Dönüş (g0 açılış → ertesi günler):** 2 Ara 28 → g1 6 (%21) → g2 1 (%4) → g3 0 (yarım). 3 Ara 41 → g1 10 (%24) → g2 3 (%7, yarım). 4 Ara 29 → g1 3 (yarım). Kopuş tablosu değişmedi: 1. gün ~%20–24, 2. gün ~%5.
+  - **Değerlendirme penceresi kurulum bitirenlerin ~%90–100'üne kurulum gününde açılıyor** (3 Ara 35/37, 4 Ara 23/25). 2.0.20 madde 2 için güçlü gerekçe.
+  - **igne=evet:** yalnız 1 (iOS, 5 Ara). Android Google'dan hâlâ 0; "GLP-1 / İğne" grubu (4 Ara'dan) henüz iğne kullanıcısı getirmedi.
+  - **Deneme bitişi:** 4 Ara g11 ve 5 Ara g12'de birer Android kullanıcının denemesi bitti, ödeme ekranı (trialEnd) açıldı; satın alma 0.
+  - **iOS bağlı kullanıcılar** (g9, g12) 5 Ara'da da gün seçiciyle geçmişi dolduruyor; 5 Ara'da g16 ve g31–60 iOS açılışları da var.
+  - **Tıklama sayacı:** instagram yalnız 2 Ara (9); 3–5 Ara 0. google-arama 4 Ara iOS 2, 5 Ara 0 (şimdilik).
+  - **Rapor 6 (5 Ara ~16:15):** Android kurulum başladı 23, bitti 12 (Google 9, organik 3); 4 Ara kohortu g1 4/29; 3 Ara kohortu g2 3/41 (%7). igne=evet hâlâ yalnız iOS 1. Aynı saatte Google Ads 16 yükleme / ~₺192 (Genel 13, GLP-1 3) gösteriyordu; sayaç ~20 Google kurulumu gösteriyor → Google rakamı gecikmeli.
+  - **Rapor 7 (5 Ara 19:34):** Android kurulum başladı 33 (4 Ara'nın tüm günü kadar), bitti 21 (Google 18, organik 3); hatırlatıcı açtı 16/22. **3 Ara kohortu g2 5/41 (%12)**, 4 Ara kohortu g1 4/29 (%14). g2'de 2 kişi kurulumu yeni bitirdi. Deneme bitişi 3. kullanıcı (g9), bugün 2 trialEnd ödeme ekranı; satın alma 0. igne=evet hâlâ yalnız iOS 1. İlk fotoğraf kayıtları (2).
+  - **Rapor 8 (5 Ara gece):** Android kurulum başladı 36, bitti 21 (+3 kişi g1/g2'de bitirdi). **3 Ara kohortu g2 6/41 (%15)**, 4 Ara kohortu g1 5/29 (%17). g2 kullanıcıları 36 su kaydı. İlk `ilk_hafta_2` bildirim dokunuşu. Satın alma 0, igne=evet yalnız iOS 1.
+  - **Rapor 9 (5 Ara gece, ~gün sonu):** Android kurulum başladı 38, bitti 23 (Google 20, organik 3) + 3 geç bitiren. Dönüş: 4 Ara kohortu **g1 6/29 (%21)**, 3 Ara kohortu **g2 6/41 (%15)**, 2 Ara kohortu g3 1/28. Satın alma 0, igne=evet yalnız iOS 1.
+  - **Rapor 10 (6 Ara gece yarısı sonrası; 5 Ara kapandı):** 5 Ara Android kesin sayaç: kurulum başladı 39, bitti 24 (Google 21, organik 3) + 3 geç bitiren; g0 açılış 38. Dönüş değişmedi: 4 Ara g1 6/29 (%21), 3 Ara g2 6/41 (%15). 5 Ara'da g0'da 1 ödeme ekranı (kilit). 6 Ara ilk satırlar: iOS 4 Ara kullanıcısı g2'de döndü (gün seçici).
+  - **6 Ara 10:00 kesin rakamlar:** 4 Ara 50 / ₺9,25, 5 Ara 35 / ₺12,06. **₺300 kuralı için 2. gün >₺7; 6 Ara da >₺7 olursa 7 Ara sabahı ₺300'e dönülür.** Bozulma tıklamada değil (TO %2,2–2,6, TBM ~₺1): **tıklama→yükleme %30 → %19 → ~%8–10** düştü → Play mağaza sayfası dönüşümüne bakılmalı. GLP-1/İğne grubu Genel'in ~2 katı pahalı, Android'de igne=evet 0 → 6 Ara kesin rakamla birlikte durdurma kararı. Rapor 11: **6 Ara'da 2. iOS igne=evet** (iğne kullanıcıları iOS/arama tarafından geliyor).
+  - **Rapor 12 (6 Ara 13:22):** Android kurulum başladı 8, bitti 8 (Google 6, organik 2) – pazar sabahı, düşük. Dönüş (yarım gün): 5 Ara kohortu g1 4/38, 4 Ara kohortu g2 2/29, 3 Ara g3 1/41. iOS igne=evet bugün 1 (toplam 2). Satın alma 0.
+  - **Rapor 13 (6 Ara öğleden sonra):** Android kurulum başladı 18, bitti 11 (Google 9, organik 2). Dönüş (yarım): 5 Ara g1 5/38 (%13), **4 Ara g2 3/29 (%10)**, 3 Ara g3 1/41. Satın alma 0; igne=evet toplam 2 (iOS).
+  - **Rapor 14 (6 Ara akşam): İLK ANDROID igne=evet – 2 kişi, kaynak google_ads**, ikisi de kurulum günü iğne kaydı girdi (`tur=igne` 2). Büyük olasılıkla GLP-1/İğne grubundan (grup ayrımı sayaçta yok). → **GLP-1 grubunu durdurma önerisi geri çekildi; plan ~14 Ara kararı.** Android kurulum başladı 20, bitti 14 (Google 12); hatırlatıcı 8/14. Dönüş: 5 Ara g1 5/38, 4 Ara g2 3/29 (%10), 3 Ara g3 2/41.
+  - **Rapor 15 (6 Ara 19:00):** Android kurulum başladı 26, bitti 18 (Google 16) [5 Ara 19:34: 33/21]. igne=evet Android 2 (değişmedi). Kurulum günü 2 ödeme ekranı (`kaynak=diger`). Dönüş: **4 Ara g2 4/29 (%14)**, 5 Ara g1 5/38 (%13), 3 Ara g3 3/41 (%7). Satın alma 0.
+  - **Rapor 18 (7 Ara sabah; 6 Ara kapandı):** 6 Ara Android kurulum başladı 33, bitti 20 (Google 18, igne=evet 2); iOS kurulum 1 (Talep Yaratma açıkken yeni iOS kurulumu 0). **Dönüş kesin:** 4 Ara kohortu g2 **6/29 (%21)**; 5 Ara g1 7/38 (%18); 3 Ara g3 3/41 (%7); 2 Ara g4 3/28. **Denemeler bitmeye başladı:** 6 Ara 2 (g8, g11), 7 Ara sabah 3 (g7 ×2, g19); 7 Ara sabah ödeme ekranı 5 (trialEnd 4). Sayaçta satın alma olayı yok → mağazalardan kontrol.
+  - **Rapor 19 (7 Ara sabah, rapor 18'den kısa süre sonra):** 7 Ara Android kurulum başladı 6, bitti 2; **iOS kurulum başladı 1** (Talep Yaratma açıkken ilk; kaynak belirsiz). İlk `tarti` bildirim dokunuşları 3 (A g2, g7; iOS g6). Denemeler/ödeme ekranı rapor 18 ile aynı (3 bitti, 5 ekran). Satın alma olayı yok.
+  - **7 Ara 12:11:** Play siparişi yok (satın alma 0; o güne kadar 5 deneme bitti). App Store Connect → Campaigns (7 Eyl–5 Ara): **"There isn't enough data to display campaigns"** → Apple gizlilik eşiği yüzünden `ct=` kampanyaları (google-ios, google-arama) görünmüyor. iOS ölçümü: Analytics günlük ilk indirme (önceki ~4–6/gün) + anonim sayaç iOS kurulum başladı.
+  - **Rapor 20 (7 Ara öğleden sonra):** Android kurulum başladı 9, bitti 3 (Google 3) – 6'sı yarım; iOS başladı 1, bitti 0. **6 Ara kohortu g1 henüz 0/27** (öğlen; 5 Ara öğlende 4 Ara kohortu g1 3'tü). Deneme/ödeme rapor 18–19 ile aynı.
+  - Küçük tuhaflık: 5 Ara'da 1 Android satırı hafta `2026-W51` (cihaz saati ileri olabilir); önemsiz.
 - **Play Veri güvenliği:**
   - 2.0.19 ile "Veri toplanabilir: Uygulama etkinliği · **Veriler silinemiyor**" oldu.
-  - **5 Ara:** "Kullanıcılar silme isteyebilir: Evet" olarak düzeltildi, **incelemede.**
+  - **5 Ara:** "Kullanıcılar silme isteyebilir: Evet" olarak düzeltildi; **6 Ara 10:03 mağazada yayında** ("Verilerin silinmesini talep edebilirsiniz"). Mağaza 6 Ara: **4,4★ (11 yorum)**, 1.000+.
   - Dönüşüm düşüşünün ana sebebi bu değil; düşüş 1 Ara'daki bütçe artışıyla başladı.
 
 ## İngilizce / yurt dışı kararı (7 Ara)

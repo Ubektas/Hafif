@@ -31,3 +31,9 @@ Karşılaştırma kuralı (29 Kas, kullanıcı isteği): her gün içi rakamı *
 | 2 Ara Çar (bütçe ₺400) | 16:30 | ₺124,56 | 21 | ₺5,93 |
 | 3 Ara Per (bütçe ₺400) | 11:45 | ₺35,37 | 5 | ₺7,07 |
 | 3 Ara Per (bütçe ₺400) | 14:30 | ₺57,65 | 10 | ₺5,76 |
+| 5 Ara Cmt (Genel 13 / GLP-1 3) | 16:17 | ~₺191,8 | 16 | ₺11,99 |
+| 5 Ara Cmt (Genel 23 / GLP-1 5) | 21:05 | ~₺335 | 28 | ₺11,97 |
+| 6 Ara Paz (Genel 2 / GLP-1 1) | 10:00 | ~₺74,6 | 3 | ₺24,86 |
+| 6 Ara Paz (Genel 6 / GLP-1 3; 126 tık) | 13:24 | ₺147,98 | 9 | ₺16,44 |
+| 6 Ara Paz (Genel 33 / GLP-1 8) | 23:30 | ~₺410 | 41 | ₺10,00 |
+| 7 Ara Pzt (₺300; Genel 5 / GLP-1 0) | 14:05 | ~₺55 | 5 | ₺11,06 |
