@@ -120,6 +120,10 @@ Bu dosya yeni oturumun başlangıç noktası.
   - **5 Ara:** "Kullanıcılar silme isteyebilir: Evet" olarak düzeltildi, **incelemede.**
   - Dönüşüm düşüşünün ana sebebi bu değil; düşüş 1 Ara'daki bütçe artışıyla başladı.
 
+## İngilizce / yurt dışı kararı (7 Ara)
+- Kullanıcı: İngilizce sürüm + Birleşik Krallık/ABD öncelik; Türkiye reklamı kısılacak (öneri ₺150/gün), 8.000 TL promosyon kredisi yurt dışında harcanacak (kredinin ülke/süre geçerliliği kontrol edilecek). İngilizce kullanıcıda **mağaza denemesi** (yıllık 7 gün ücretsiz, kartla) → ödeme niyeti ilk gün görülür; Türkçe akış değişmez.
+- Prompt: **`ingilizce-prompt.md`** (2.0.20 = İngilizce + birimler + mağaza denemesi + aşağıdaki Türkiye düzeltmeleri). Fiyat önerisi yıllık $39.99/£34.99 (7 gün deneme), aylık $7.99/£6.99 — kullanıcı onaylayacak. Ad: "Hafif: GLP-1 & Weight Tracker". iOS güncellemesi ülkeye göre sınırlanamaz (sorun değil). Plan: ~15–18 Ara yayın, ~18 Ara İngiltere testi ($15–20/gün), Ocak ABD.
+
 ## Tek paket güncelleme (2.0.20) – karar ~11–12 Ara
 **Önce bakılacaklar:** 8 ve 10 Ara'da ilk "Plus bitiyor" bildirimleri gidiyor; satın alma var mı?
 
