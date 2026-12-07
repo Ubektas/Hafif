@@ -109,7 +109,7 @@ jobs:
           d=json.load(open('ios-sonuclari/sayac-rapor.json'))['satirlar']
           olaylar={r['olay'] for r in d}
           print('satır:',len(d),'olaylar:',sorted(olaylar))
-          ok=len(d)>0 and all(r['p']=='test' and r['v']=='2.0.19' for r in d) and 'acilis' in olaylar
+          ok=len(d)>0 and all(r['p']=='test' and r['v']=='2.0.20' for r in d) and 'acilis' in olaylar
           if not ok: print('::error::iPhone simülatöründen sunucuya beklenen olaylar ulaşmadı'); sys.exit(1)
           PY
       - name: Widget boyut kontrolü (her widget, bütün iPhone boylarında)
