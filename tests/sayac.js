@@ -47,7 +47,7 @@ function d1() { db = new DatabaseSync(':memory:'); db.exec(fs.readFileSync(path.
 const sunucuSatir = () => db.prepare('SELECT olay, p, v, g, h, ek, adet FROM sayac ORDER BY olay, ek').all().map(x => ({ ...x }));
 
 async function ac(b, { zaman, S, izin = 'granted', ios = false, abone = false, ag = 'acik', ref, magaza, ortam }) {
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
+  const ctx = await b.newContext({ locale: 'tr-TR', viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
   const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
   const istekler = []; const durum = { ag };
   await p.route(SUNUCU, async route => {

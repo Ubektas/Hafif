@@ -51,7 +51,7 @@ function sahte({ izin, abone, yillik, tema, ios }) {
 }
 
 async function ac(b, { zaman, izin = 'granted', abone = false, yillik = 299990000, tema = 'light', gizli, ios } = {}) {
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: tema });
+  const ctx = await b.newContext({ locale: 'tr-TR', viewport: { width: 390, height: 844 }, colorScheme: tema });
   const p = await ctx.newPage();
   const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
   await p.clock.setFixedTime(new Date(zaman));

@@ -10,7 +10,7 @@ const T='2026-12-02';
 const S={profile:{sayimNotu:1,onboarded:true,since:'2026-11-10',disclaimer:'2026-11-10',startWeight:62,goalWeight:56,heightCm:168,proteinGoal:110,waterGoal:2200,noCelebrate:true,trialEndSeen:'2026-11-17',usesShots:false,remHide:1,ilkHafta:'2026-11-10',erkenMig:'2026-11-10'},
  weights:(process.env.AZ?[{id:'c',date:'2026-12-01',kg:61.6,t:3}]:[{id:'a',date:'2026-11-10',kg:62,t:1},{id:'b',date:'2026-11-24',kg:61.4,t:2},{id:'c',date:'2026-12-01',kg:61.6,t:3}]),shots:[],daily:{},steps:{}};
 (async()=>{const b=await chromium.launch();const out=process.argv[2];fs.mkdirSync(out,{recursive:true});
- const ctx=await b.newContext({viewport:{width:393,height:852},deviceScaleFactor:2,colorScheme:'dark'});const p=await ctx.newPage();
+ const ctx=await b.newContext({ locale: 'tr-TR', viewport:{width:393,height:852},deviceScaleFactor:2,colorScheme:'dark'});const p=await ctx.newPage();
  await p.clock.setFixedTime(new Date(T+'T23:44:00'));
  await p.addInitScript(S=>{localStorage.setItem('doz-defteri',JSON.stringify(S))},S);await p.addInitScript(sahte,{ios:true});
  await p.goto('file://'+KOPYA);await p.waitForSelector('#view',{state:'attached'});await p.evaluate(()=>document.dispatchEvent(new Event('deviceready')));await p.waitForTimeout(800);

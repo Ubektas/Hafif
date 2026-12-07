@@ -38,7 +38,7 @@ function uzun(o = {}) {
 const ilk = (o = {}) => ({ profile: Object.assign({ onboarded: true, since: T, disclaimer: T, startWeight: 95.9, goalWeight: 76, proteinGoal: 130, waterGoal: 2500, noCelebrate: true, usesShots: true, intervalDays: 7 }, o.profile || {}), weights: o.weights !== undefined ? o.weights : [{ id: 'w0', date: T, kg: 95.9, t: 1 }], shots: [], daily: {}, steps: {} });
 
 async function ac(b, { S, zaman = T + 'T20:41:00', w = 390, koyu, ...o }) {
-  const ctx = await b.newContext({ viewport: { width: w, height: 844 }, colorScheme: koyu ? 'dark' : 'light' }); const p = await ctx.newPage();
+  const ctx = await b.newContext({ locale: 'tr-TR', viewport: { width: w, height: 844 }, colorScheme: koyu ? 'dark' : 'light' }); const p = await ctx.newPage();
   const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
   await p.clock.setFixedTime(new Date(zaman));
   await p.addInitScript(S => { if (S && !localStorage.getItem('doz-defteri')) localStorage.setItem('doz-defteri', JSON.stringify(S)); }, S || null);
@@ -78,7 +78,7 @@ const ozetSira = p => p.evaluate(() => [...document.querySelector('#view section
     const d = await p.evaluate(() => ({ dun: window.__hf.S.daily['2026-12-09'].p, dunLog: window.__hf.S.daily['2026-12-09'].log.length, bugun: window.__hf.S.daily['2026-12-10'].p, bugunLog: window.__hf.S.daily['2026-12-10'].log.length }));
     ok('protein penceresi: düne +25 g, bugüne geç, Geri al → dün 150\'ye döner, bugünün 100 g kaydı yerinde', d.dun === 150 && d.dunLog === 0 && d.bugun === 100 && d.bugunLog === 1, d); await ctx.close(); }
   // 2) Gün değişimi: arka plandan dönüşte ve gece yarısında
-  { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
+  { const ctx = await b.newContext({ locale: 'tr-TR', viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
     await p.clock.install({ time: new Date('2026-12-10T23:58:00') });
     await p.addInitScript(S => { if (!localStorage.getItem('doz-defteri')) localStorage.setItem('doz-defteri', JSON.stringify(S)); }, uzun());
     await p.addInitScript(sahte, { health: true });

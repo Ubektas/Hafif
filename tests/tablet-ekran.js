@@ -18,7 +18,7 @@ const BOY = [['dikey', 800, 1280], ['yatay', 1280, 800]];
   const b = await chromium.launch();
   for (const [yon, w, h] of BOY) {
     for (const koyu of [false]) {
-      const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, colorScheme: koyu ? 'dark' : 'light' });
+      const ctx = await b.newContext({ locale: 'tr-TR', viewport: { width: w, height: h }, deviceScaleFactor: 1, colorScheme: koyu ? 'dark' : 'light' });
       const yap = async (S) => { const p = await ctx.newPage(); await p.clock.setFixedTime(new Date(T + 'T20:41:00'));
         await p.addInitScript(S => { localStorage.clear(); if (S) localStorage.setItem('doz-defteri', JSON.stringify(S)); }, S || null);
         await p.addInitScript(sahte, { health: true }); await p.goto('file://' + KOPYA); await p.waitForSelector('#view', { state: 'attached' });

@@ -40,7 +40,7 @@ const hesap = (since, o = {}) => ({ profile: Object.assign({ startWeight: 96, go
   weights: o.weights || [{ id: 'w1', date: since, kg: 96, t: 1 }], shots: o.shots || [], daily: o.daily || {}, steps: {} });
 
 async function ac(b, { zaman, S, izin = 'granted', native = true, ios = false, abone = false, izinCevap }) {
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
+  const ctx = await b.newContext({ locale: 'tr-TR', viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
   const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
   await p.clock.setFixedTime(new Date(zaman));
   await p.addInitScript(([S, ic]) => { if (S && !localStorage.getItem('doz-defteri')) localStorage.setItem('doz-defteri', JSON.stringify(S)); if (ic) window.__izinCevap = ic; }, [S || null, izinCevap || null]);

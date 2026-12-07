@@ -38,7 +38,7 @@ function uzun(o = {}) {
 const ilk = (o = {}) => ({ profile: Object.assign({ sayimNotu: 1, onboarded: true, since: T, disclaimer: T, startWeight: 95.9, goalWeight: 76, proteinGoal: 130, waterGoal: 2500, noCelebrate: true, usesShots: true, intervalDays: 7 }, o.profile || {}), weights: o.weights !== undefined ? o.weights : [{ id: 'w0', date: T, kg: 95.9, t: 1 }], shots: [], daily: {}, steps: {} });
 
 async function ac(b, { S, zaman = T + 'T20:41:00', w = 390, koyu, ...o }) {
-  const ctx = await b.newContext({ viewport: { width: w, height: 844 }, colorScheme: koyu ? 'dark' : 'light' }); const p = await ctx.newPage();
+  const ctx = await b.newContext({ locale: 'tr-TR', viewport: { width: w, height: 844 }, colorScheme: koyu ? 'dark' : 'light' }); const p = await ctx.newPage();
   const hatalar = []; p.on('pageerror', e => hatalar.push(e.message));
   await p.clock.setFixedTime(new Date(zaman));
   await p.addInitScript(S => { if (S && !localStorage.getItem('doz-defteri')) localStorage.setItem('doz-defteri', JSON.stringify(S)); }, S || null);
