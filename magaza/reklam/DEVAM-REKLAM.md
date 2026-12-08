@@ -153,6 +153,7 @@ Bu dosya yeni oturumun başlangıç noktası.
   - **Rapor 24 (8 Ara, öğleden sonra):** iOS kurulum başladı 6, **bitti 8, igne=evet 7**; kurulum günü protein 14, yan etki 4, kilo 2, foto 1; hatırlatıcı 4/8. Android başladı 13, bitti 5 (Google 5). 8 Ara deneme bitti 7, ödeme ekranı 6. Satın alma bilinmiyor (sayaçta yok).
   - **Rapor 25 (8 Ara):** rapor 24 ile neredeyse aynı (iOS 8 bitti / 7 igne). Android kurulum başladı 15, bitti 5. **Android kurulum tamamlama düşüyor:** 3 Ara %82 · 4 Ara %76 · 5 Ara %62 · 6 Ara %61 · 7 Ara %43 · 8 Ara (yarım) %33 → Google trafiği kalitesi / kurulum akışı; 8 Ara gün sonu kontrol.
   - **Rapor 26 (8 Ara gün sonu, UTC):** Android kurulum başladı 23 / bitti 6 → **%26** (düşüş sürüyor). 1. gün dönüşü: 6 Ara kohortu 1/27 (%4), 7 Ara kohortu 3/21 (%14). Android deneme bitti 6, ödeme ekranı (trialEnd) 4 — satın alma Play'den kontrol. **iOS 8 Ara: 9 kurulum bitti, 8'i igne=evet**; kayıt 105 (protein 39, su 39, takviye 18, yan etki 4); 9 Ara sabahı da kayıt sürüyor → gerçek kullanıcılar, kaynak hâlâ bilinmiyor (Apple Ads?).
+  - **8 Ara (kullanıcı, 9 Ara'da):** **Apple Ads 8 Ara'da durduruldu; 8 Ara'da Apple Ads yükleme 0.** → iOS'ta ücretli kanal kalmadı (Talep Yaratma 7 Ara akşamı durdu, arama tıklama almıyor). **8 Ara'daki 9 iPhone kurulumu (8 igne=evet) organik:** App Store araması ya da dış paylaşım (GLP-1 topluluğu/WhatsApp?). Kontrol: App Store Connect → Analytics → Acquisition → Sources (App Store Search / Browse / Web Referrer / App Referrer), 1–8 Ara.
   - Küçük tuhaflık: 5 Ara'da 1 Android satırı hafta `2026-W51` (cihaz saati ileri olabilir); önemsiz.
 - **Play Veri güvenliği:**
   - 2.0.19 ile "Veri toplanabilir: Uygulama etkinliği · **Veriler silinemiyor**" oldu.
@@ -182,7 +183,7 @@ Bu dosya yeni oturumun başlangıç noktası.
 
 ## iPhone
 - **İndirmeler:** App Store günde ~4–6 indirme (16–29 Kas toplam 78). Çoğu Apple Ads'ten; organik ~1–2.
-- **Apple Ads "Hafif - Arama - TR":** 100 $ promosyon kredisi.
+- **Apple Ads "Hafif - Arama - TR":** 100 $ promosyon kredisi. **8 Ara'da kullanıcı durdurdu.**
   - 20–27 Kas: 45,56 $, hepsi krediden. Kredi ~5–7 Ara'da bitebilir.
   - **Toplam bütçe 100 $ yapılması önerildi, teyit edilmedi.** Yapılmazsa kredi bitince karttan çekim başlar. Basic'in duraklatılması da önerildi.
   - CPA ~1,45 $ (~₺66). En iyi kelimeler: "kilo takibi", "kilo verme".
