@@ -242,28 +242,12 @@ const topla = async p => { for (const o of await olaylar(p)) TUM.push(o); };
     await p.waitForTimeout(400); const O = await olaylar(p);
     ok('yedekten geri yükleme: 30 tartı "kayit" sayılmadı, yalnızca ozellik yedek_yukle', !O.some(x => x.e === 'kayit') && O.some(x => x.e === 'ozellik' && x.ad === 'yedek_yukle'), O); await topla(p); await ctx.close(); }
 
-  // 9) Eski kullanıcıya bilgi kartı (bir kez; × ya da 3 farklı gün; güvenlik ve kalem önce)
+  // 9) 2.0.20: eski kullanıcıya anonim sayım bilgi kartı artık hiç çıkmıyor
   { const S = hesap(gun(T0, -40)); delete S.profile.sayimNotu; S.profile.rem = { on: false }; delete S.profile.remHide;
     const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', S, ag: 'kapali' });
-    const kart = async () => p.evaluate(() => { const c = document.querySelector('.sayk'); return c ? c.innerText : null; });
-    const k1 = await kart();
-    ok('eski kullanıcı: Özet yuvasında bilgi kartı ("Hatırlatıcıları aç"tan önce)', k1 && k1.includes('Anonim kullanım istatistiği') && k1.includes("Ayarlar'dan kapatabilirsin") && !(await p.$('.remcta:not(.sayk)')), k1);
-    await p.click('[data-sayayar]'); await p.waitForTimeout(400);
-    ok('"Ayarlar\'dan kapatabilirsin" doğrudan ilgili ayara gidiyor', await p.evaluate(() => window.__hf.tab === 'ayar' && !!document.querySelector('#a-say') && document.querySelector('#sayGrp').classList.contains('vurgu')));
-    await p.evaluate(() => { window.__hf.setTab('ozet'); window.__hf.render(); });
-    for (const n of [1, 2]) { await p.clock.setFixedTime(new Date(gun(T0, n) + 'T10:00:00')); await p.evaluate(() => window.__hf.render()); }
-    ok('3 farklı günde görüldü', !!(await kart()));
-    await p.clock.setFixedTime(new Date(gun(T0, 3) + 'T10:00:00')); await p.evaluate(() => window.__hf.render());
-    ok('4. gün artık çıkmıyor', !(await kart()));
-    await ctx.close(); }
-  { const S = hesap(gun(T0, -40)); delete S.profile.sayimNotu; const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', S, ag: 'kapali' });
-    await p.click('.sayk [data-sayx]'); await p.waitForTimeout(200); await p.evaluate(() => window.__hf.render());
-    ok('× ile kapanınca bir daha çıkmıyor', !(await p.$('.sayk'))); await ctx.close(); }
-  { const S = hesap(gun(T0, -40)); delete S.profile.sayimNotu; S.sides = { [T0]: { bulanti: 3 }, [gun(T0, -1)]: { bulanti: 3 } };
-    const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', S, ag: 'kapali' });
-    ok('güvenlik kartı bilgi kartından önce', !(await p.$('.sayk')) && (await p.textContent('#view')).includes('Doktoruna')); await ctx.close(); }
-  { const S = hesap(gun(T0, -40)); delete S.profile.sayimNotu; S.profile.sayim = false; const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', S, ag: 'kapali' });
-    ok('sayımı zaten kapatmış kullanıcıya kart çıkmıyor', !(await p.$('.sayk'))); await ctx.close(); }
+    ok('eski kullanıcı: Özet\'te anonim sayım bilgi kartı yok', !(await p.$('.sayk')) && !(await p.textContent('#view')).includes("Ayarlar'dan kapatabilirsin"));
+    await p.evaluate(() => { window.__hf.setTab('ayar'); window.__hf.render(); });
+    ok('Ayarlar → Gizlilik → Anonim kullanım istatistiği duruyor', !!(await p.$('#a-say'))); await ctx.close(); }
   { const { p, ctx } = await ac(b, { zaman: T0 + 'T10:00:00', izin: 'granted' });
     const not = await p.evaluate(() => document.querySelector('.obpriv') && document.querySelector('.obpriv').innerText);
     ok('kurulum 1. ekran gizlilik notu: "Hesap yok · sağlık verilerin yalnızca bu cihazda"', (not || '').includes('Hesap yok · sağlık verilerin yalnızca bu cihazda'), not);

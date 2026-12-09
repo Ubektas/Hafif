@@ -3156,7 +3156,7 @@ function ozetSlot(){
   const c=coachPick();if(c&&c.safe)return coachHtml(c);
   const P=S.profile,ls=sortedS().pop();
   if(SHOTS()&&P.penLeft===0&&ls&&diffDays(today(),addDays(ls.date,P.intervalDays||7))<=2)return penWarn();
-  {const h=sayKart();if(h)return h} /* eski kullanıcılara bir kez: anonim sayım bilgisi (güvenlik > kalem > bu kart > diğerleri) */
+  /* 2.0.20: eski kullanıcılara anonim sayım bilgi kartı kaldırıldı (Ayarlar → Gizlilik yeterli) */
   for(const f of [dunKart,bfBand,remCta,widgetKart,weekCard]){const h=f();if(h)return h}
   return c?coachHtml(c):"";
 }
