@@ -24,29 +24,29 @@ import bmesh
 # kapak: tip, alt z, üst z, yarıçap
 # kesit: 2.0 = yuvarlak; büyüdükçe kareye yaklaşır (süper-elips üssü)
 TASARIMLAR = {
-    # 01 — Uzun, zarif silindir; hafif bombeli omuz; dar boyun; tırtıklı kapak
+    # 01 — Düz silindir gövde; yuvarlak omuz; kısa, geniş boyun; tırtıklı kapak
     "01-silindir": {
         "dis": [
-            (0.0000, 0.0030, 0),
-            (0.0230, 0.0030, 0.004),   # taban çukuru (punt)
-            (0.0275, 0.0000, 0.002),   # oturma halkası
-            (0.0340, 0.0000, 0.006),   # topuk
-            (0.0340, 0.1700, 0.030),   # bombeli omuz
-            (0.0130, 0.1980, 0.009),   # boyun dibi
-            (0.0130, 0.2200, 0.0008),
-            (0.0152, 0.2215, 0.0010),  # boyun bileziği
-            (0.0152, 0.2250, 0.0010),
-            (0.0130, 0.2265, 0.0008),
-            (0.0130, 0.2440, 0.0010),  # ağız
+            (0.0000, 0.0025, 0),
+            (0.0260, 0.0025, 0.004),   # taban çukuru (punt)
+            (0.0300, 0.0000, 0.002),   # oturma halkası
+            (0.0360, 0.0000, 0.007),   # topuk
+            (0.0360, 0.1850, 0.024),   # yuvarlak omuz
+            (0.0160, 0.1910, 0.006),   # boyun dibi
+            (0.0160, 0.2045, 0.0008),
+            (0.0185, 0.2060, 0.0012),  # boyun bileziği
+            (0.0185, 0.2095, 0.0012),
+            (0.0160, 0.2110, 0.0008),
+            (0.0160, 0.2280, 0.0010),  # ağız
         ],
         "ic": [
-            (0.0100, 0.2440, 0.0010),
-            (0.0100, 0.2010, 0.009),
-            (0.0308, 0.1720, 0.026),
-            (0.0308, 0.0150, 0.009),   # kalın taban: 15 mm cam
-            (0.0000, 0.0165, 0),
+            (0.0128, 0.2280, 0.0010),
+            (0.0128, 0.1920, 0.006),
+            (0.0330, 0.1850, 0.021),
+            (0.0330, 0.0120, 0.008),   # kalın taban: 12 mm cam
+            (0.0000, 0.0135, 0),
         ],
-        "kapak": {"tip": "tirtikli", "alt": 0.2285, "ust": 0.2500, "r": 0.0158},
+        "kapak": {"tip": "tirtikli", "alt": 0.2115, "ust": 0.2320, "r": 0.0192},
         "kesit": 2.0,
     },
 }
@@ -141,8 +141,8 @@ def kapak_olustur(k):
         (0.0, alt, 0),
         (r - 0.0010, alt, 0.0004),
         (r, alt + 0.0010, 0.0004),
-        (r, alt + h * 0.14, 0),      # alt düz bant
-        (r, ust - h * 0.14, 0),      # üst düz bant
+        (r, alt + h * 0.24, 0),      # alt düz bilezik
+        (r, ust - h * 0.08, 0),      # üst düz bant
         (r, ust, 0.0016),
         (r - 0.0045, ust, 0.0006),
         (r - 0.0052, ust - 0.0006, 0.0004),
@@ -157,7 +157,7 @@ def kapak_olustur(k):
                 yogun.append((r, z1 + (z2 - z1) * i / 40))
     yogun.append(profil[-1])
 
-    z0, z1 = alt + h * 0.14, ust - h * 0.14
+    z0, z1 = alt + h * 0.24, ust - h * 0.08
     dis_sayisi = 64
 
     def tirtil(rr, z, a):
@@ -227,8 +227,14 @@ def bak(nesne, hedef):
     nesne.rotation_euler = yon.to_track_quat("-Z", "Y").to_euler()
 
 
-def studyo(yukseklik):
+def studyo(yukseklik, fon_var=False):
     orta = yukseklik / 2
+    if fon_var:
+        fon_ve_zemin(orta)
+    isiklar(yukseklik, orta)
+
+
+def fon_ve_zemin(orta):
     # Arka fon: ortada lacivert-mor parıltı, kenarlara doğru siyah
     bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 1.4, orta),
                                      rotation=(math.radians(90), 0, 0))
@@ -270,27 +276,33 @@ def studyo(yukseklik):
     zb.inputs["Roughness"].default_value = 0.30
     zemin.data.materials.append(zm)
 
+
+
+def isiklar(yukseklik, orta):
     hedef = (0, 0, orta)
-    mavi, beyaz = (0.55, 0.75, 1.0), (1.0, 1.0, 1.0)
-    # Arka-yan şerit softbox'lar: cam kenarlarını çizen ışık
-    isik("KenarSol", (-0.42, 0.38, orta + 0.02), hedef, (0.10, 0.75), 90, mavi, "Cam")
-    isik("KenarSag", (0.42, 0.38, orta + 0.02), hedef, (0.10, 0.75), 80, beyaz, "Cam")
-    # Ön-yan şeritler: gövdede uzun dikey yansımalar
-    isik("OnSol", (-0.55, -0.60, orta + 0.05), hedef, (0.07, 1.30), 44, beyaz)
-    isik("OnSag", (0.75, -0.45, orta + 0.05), hedef, (0.05, 1.30), 24, mavi)
-    # Kapak için zayıf kenar ışıkları (siyah kalsın, yalnızca kenarı çizilsin)
-    isik("KapakSol", (-0.42, 0.38, yukseklik), (0, 0, yukseklik), (0.06, 0.20), 5, mavi, "Kapak")
-    isik("KapakSag", (0.42, 0.38, yukseklik), (0, 0, yukseklik), (0.06, 0.20), 4, beyaz, "Kapak")
+    mavi, beyaz = (0.35, 0.55, 1.0), (1.0, 1.0, 1.0)
+    # Arka-yan şerit softbox'lar: cam kenarlarını çizen mavi ışık
+    isik("KenarSol", (-0.42, 0.38, orta), hedef, (0.10, 1.2), 110, mavi, "Cam")
+    isik("KenarSag", (0.42, 0.38, orta), hedef, (0.10, 1.2), 90, mavi, "Cam")
+    # Ön-yan geniş softbox'lar: gövdede yumuşak, geniş yansımalar
+    isik("OnSol", (-0.60, -0.45, orta), hedef, (0.30, 1.4), 16, beyaz, "Cam")
+    isik("OnSag", (0.60, -0.45, orta), hedef, (0.30, 1.4), 12, beyaz, "Cam")
+    # İnce beyaz şerit: keskin dikey parlama
+    isik("Serit", (-0.30, -0.80, orta), hedef, (0.025, 1.2), 10, beyaz, "Cam")
+    # Kapak: siyah kalsın, yalnızca kenarı ve tırtılı okunsun
+    isik("KapakSol", (-0.42, 0.38, yukseklik), (0, 0, yukseklik), (0.06, 0.20), 6, mavi, "Kapak")
+    isik("KapakSag", (0.42, 0.38, yukseklik), (0, 0, yukseklik), (0.06, 0.20), 5, beyaz, "Kapak")
+    isik("KapakOn", (-0.5, -0.6, yukseklik), (0, 0, yukseklik), (0.10, 0.30), 5, beyaz, "Kapak")
     # Üst ışık: kapak ve omuz
-    isik("Ust", (0.0, -0.10, yukseklik + 0.45), (0, 0, yukseklik), (0.35, 0.25), 12, beyaz)
+    isik("Ust", (0.0, -0.10, yukseklik + 0.45), (0, 0, yukseklik), (0.35, 0.25), 10, beyaz)
 
     dunya = bpy.data.worlds.new("Dunya")
     dunya.use_nodes = True
-    dunya.node_tree.nodes["Background"].inputs["Color"].default_value = (0, 0, 0, 1)
+    dunya.node_tree.nodes["Background"].inputs["Color"].default_value = (0.010, 0.012, 0.040, 1)
     bpy.context.scene.world = dunya
 
 
-def kamera(yukseklik, doluluk=0.72):
+def kamera(yukseklik, doluluk=0.86):
     veri = bpy.data.cameras.new("Kamera")
     veri.lens = 100
     veri.sensor_fit = "VERTICAL"
@@ -305,7 +317,7 @@ def kamera(yukseklik, doluluk=0.72):
 
 
 # --------------------------------------------------------------------------
-def render(ad, cikti, onizleme=False):
+def render(ad, cikti, onizleme=False, fon_var=False):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     t = TASARIMLAR[ad]
     urun = bpy.data.collections.new("Urun")
@@ -315,7 +327,7 @@ def render(ad, cikti, onizleme=False):
         urun.children.link(k)
         k.objects.link(n)
     yukseklik = t["kapak"]["ust"]
-    studyo(yukseklik)
+    studyo(yukseklik, fon_var)
     kamera(yukseklik)
 
     s = bpy.context.scene
@@ -333,6 +345,10 @@ def render(ad, cikti, onizleme=False):
     s.view_settings.view_transform = "AgX"
     s.view_settings.look = "AgX - Medium High Contrast"
     s.render.image_settings.file_format = "PNG"
+    if not fon_var:  # saydam arka plan; cam da alfa geçirir
+        s.render.film_transparent = True
+        s.cycles.film_transparent_glass = True
+        s.render.image_settings.color_mode = "RGBA"
     s.render.filepath = os.path.abspath(cikti)
     bpy.ops.render.render(write_still=True)
 
@@ -341,6 +357,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("tasarim", choices=sorted(TASARIMLAR))
     p.add_argument("--onizleme", action="store_true")
+    p.add_argument("--fon", action="store_true", help="koyu fon ve zeminle")
     p.add_argument("--cikti")
     a = p.parse_args(sys.argv[1:])
-    render(a.tasarim, a.cikti or f"{a.tasarim}.png", a.onizleme)
+    render(a.tasarim, a.cikti or f"{a.tasarim}.png", a.onizleme, a.fon)

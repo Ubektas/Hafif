@@ -12,6 +12,10 @@ python3 -m venv venv && ./venv/bin/pip install bpy      # Blender 5.3, Python 3.
 ./venv/bin/python sise_render.py 01-silindir --cikti ../../assets/siseler/01-silindir.png  # ~3,5 dk, 1080×1920
 ```
 
+Çıktı saydam arka planlı PNG'dir (cam da alfa geçirir; koyu zemin üzerinde
+kullanılmak üzere ışıklandırıldı). `--fon` ile koyu lacivert-mor fon ve yansımalı
+zemin eklenir.
+
 ## Yeni şişe eklemek
 
 `sise_render.py` içindeki `TASARIMLAR` sözlüğüne kayıt eklenir:
@@ -32,7 +36,7 @@ değişir. Yalnızca renk ya da kapak değişikliği yeni tasarım sayılmaz.
 
 | No | Ad | Gövde | Omuz | Boyun | Taban | Kapak | Durum |
 |----|----|-------|------|-------|-------|-------|-------|
-| 01 | silindir | uzun, ince silindir | hafif bombeli | dar, bilezikli | 15 mm, çukurlu | siyah tırtıklı vidalı | hazır |
+| 01 | silindir | düz silindir | yuvarlak | kısa, geniş, bilezikli | 12 mm, çukurlu | siyah tırtıklı vidalı | hazır |
 | 02 | kare | kısa, yuvarlak köşeli kare (`kesit` 5) | düz, keskin | çok kısa | çok kalın blok | geniş düz disk | öneri |
 | 03 | damla | aşağı doğru genişleyen damla | omuzsuz, sürekli eğri | uzun, ince | geniş, ağır | mantar tıpa | öneri |
 | 04 | küre | küresel gövde | yok | orta, silindir | küçük halka ayak | küre cam tıpa | öneri |
@@ -44,6 +48,5 @@ dal), 05 için tel kilit geometrisi.
 
 ## Bilinenler
 
-- Gövdenin alt kısmı koyu görünür: camdan ışıksız zemin kırılıyor. Daha aydınlık
-  istenirse fon parıltısı (`studyo` içindeki renk rampası) açılabilir.
 - Şişe boş. İçine su istenirse iç profilden ikinci bir hacim (IOR 1,33) eklenmeli.
+- Açık renkli zeminde cam neredeyse görünmez; görseller koyu tema içindir.
