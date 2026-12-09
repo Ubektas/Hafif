@@ -1147,9 +1147,10 @@ const EN={
 "Haftan":"Your week",
 "Haftan · {d} – {d}":"Your week · {d1} – {d2}",
 "BU HAFTANIN TEK HEDEFİ":"THIS WEEK'S ONE GOAL",
-"Hafif: Kilo ve İğne Takibi":"Light: Weight & GLP-1 Tracker",
-"Hafif: Kilo ve GLP-1 Takibi":"Light: Weight & GLP-1 Tracker",
+"Hafif: Kilo ve İğne Takibi":"Light - Weight & GLP-1 Tracker",
+"Hafif: Kilo ve GLP-1 Takibi":"Light - Weight & GLP-1 Tracker",
 "Google Play'de":"On Google Play",
+"Light - Weight & GLP-1 Tracker":"Light - Weight & GLP-1 Tracker",
 "App Store'da":"On the App Store",
 };
 const EN_RE=[

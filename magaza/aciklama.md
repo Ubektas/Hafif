@@ -1,7 +1,11 @@
 # Hafif – Play Store mağaza metinleri
 
-## Uygulama adı (en fazla 30 karakter · 27 · 22 Kasım)
-Hafif: GLP-1 ve Kilo Takibi
+## Uygulama adı (en fazla 30 karakter · 30 · 9 Aralık)
+Light - Weight & GLP-1 Tracker
+
+Türkçe ve İngilizce mağaza sayfasında aynı ad. Uygulamanın içinde Türkçede ad Hafif, İngilizcede Light.
+
+(22 Kasım–9 Aralık: "Hafif: GLP-1 ve Kilo Takibi".)
 
 (Önceki: "Hafif: Kilo ve İğne Takibi". Gerekçe: rakipler "GLP-1 & Kilo Takibi" adıyla organik indirme alıyor; Play keşfetmeden günde ~2 indirme geliyordu. "Kilo Takibi" tam ifadesi korunuyor; Apple Ads'te en iyi kelime "kilo takibi".)
 
