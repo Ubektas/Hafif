@@ -1150,6 +1150,7 @@ const EN={
 "Hafif: Kilo ve İğne Takibi":"Light - Weight & GLP-1 Tracker",
 "Hafif: Kilo ve GLP-1 Takibi":"Light - Weight & GLP-1 Tracker",
 "Google Play'de":"On Google Play",
+"Hafif: GLP-1 ve Kilo Takibi":"Light - Weight & GLP-1 Tracker",
 "Light - Weight & GLP-1 Tracker":"Light - Weight & GLP-1 Tracker",
 "App Store'da":"On the App Store",
 };

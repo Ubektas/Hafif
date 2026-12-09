@@ -2447,6 +2447,7 @@ const EN={
 "Hafif: Kilo ve İğne Takibi":"Light - Weight & GLP-1 Tracker",
 "Hafif: Kilo ve GLP-1 Takibi":"Light - Weight & GLP-1 Tracker",
 "Google Play'de":"On Google Play",
+"Hafif: GLP-1 ve Kilo Takibi":"Light - Weight & GLP-1 Tracker",
 "Light - Weight & GLP-1 Tracker":"Light - Weight & GLP-1 Tracker",
 "App Store'da":"On the App Store",
 };
@@ -4555,7 +4556,7 @@ function storyOf(cv){const W=1080,H=1920,o=document.createElement("canvas");o.wi
   c.fillStyle="rgba(0,0,0,.38)";c.fillRect(0,0,W,H);
   const cw=900,ch=cw*cv.height/cv.width,x=(W-cw)/2,y=(H-ch)/2-20;c.save();c.shadowColor="rgba(0,0,0,.5)";c.shadowBlur=60;c.shadowOffsetY=24;rr(c,x,y,cw,ch,44);c.fillStyle="#000";c.fill();c.restore();
   c.save();rr(c,x,y,cw,ch,44);c.clip();c.drawImage(cv,x,y,cw,ch);c.restore();
-  c.textAlign="center";c.fillStyle="rgba(255,255,255,.92)";c.font=`600 34px ${FONT_B}`;c.fillText((IOS()?"App Store'da":"Google Play'de")+" · Light - Weight & GLP-1 Tracker",W/2,H-150);c.textAlign="left";
+  c.textAlign="center";c.fillStyle="rgba(255,255,255,.92)";c.font=`600 34px ${FONT_B}`;c.fillText((IOS()?"App Store'da":"Google Play'de")+" · Hafif: GLP-1 ve Kilo Takibi",W/2,H-150);c.textAlign="left";
   return o}
 const MAILI=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>`;
 let teamVis="bas";
