@@ -28,7 +28,7 @@ function sahte({ izin, ios, abone, ref, magaza, ortam }) {
     addListener: (p, ev, fn) => { window.__listeners[ev] = fn; return { remove() {} }; } };
   const faz = m => ({ price: (m / 1e6).toFixed(2).replace('.', ',') + ' ₺', priceMicros: m, currency: 'TRY', billingPeriod: 'P1Y', paymentMode: 'PayAsYouGo' });
   const offer = (id, m) => ({ id, pricingPhases: [faz(m)], order: async () => window.__siparis === 'iptal' ? { code: 6777006, message: 'iptal' } : window.__siparis === 'hata' ? { code: 1, message: 'x' } : undefined });
-  const deneme = Object.assign(offer('hafif_plus@yillik@deneme7', 39990000), {}); deneme.pricingPhases = [{ price: '0', priceMicros: 0, currency: 'USD', billingPeriod: 'P1W', paymentMode: 'FreeTrial' }, Object.assign(faz(39990000), { currency: 'USD', price: '$39.99' })];
+  const deneme = Object.assign(offer('hafif_plus@yillik@deneme3', 39990000), {}); deneme.pricingPhases = [{ price: '0', priceMicros: 0, currency: 'USD', billingPeriod: 'P3D', paymentMode: 'FreeTrial' }, Object.assign(faz(39990000), { currency: 'USD', price: '$39.99' })];
   const urun = { id: 'hafif_plus', get offers() { return [offer('hafif_plus@aylik', 99990000), offer('hafif_plus@uc-aylik', 249990000), offer('hafif_plus@yillik', 499990000)].concat(window.__denemeTeklif ? [deneme] : []); } };
   const z = { approved() { return z; }, verified() { return z; }, receiptUpdated() { return z; }, productUpdated() { return z; }, finished() { return z; } };
   window.CdvPurchase = { Platform: { GOOGLE_PLAY: 'g', APPLE_APPSTORE: 'a' }, ProductType: { PAID_SUBSCRIPTION: 's' }, ErrorCode: { PAYMENT_CANCELLED: 6777006 },

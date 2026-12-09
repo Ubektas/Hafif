@@ -23,7 +23,7 @@ function sahte({ deneme, ios, gbp }) {
     addListener: () => ({ remove() {} }) };
   const C = gbp ? '£' : '$', faz = (p, m, per) => ({ price: gbp ? p.replace('$7.99', '£6.99').replace('$39.99', '£34.99').replace('$19.99', '£17.99') : p, priceMicros: gbp ? { 7990000: 6990000, 39990000: 34990000, 19990000: 17990000 }[m] : m, currency: gbp ? 'GBP' : 'USD', billingPeriod: per, paymentMode: 'PayAsYouGo' });
   const offer = (id, ph) => ({ id, pricingPhases: ph, order: async () => { window.__siparis = id; } });
-  const deneme7 = offer('hafif_plus@yillik@deneme7', [{ price: 'Free', priceMicros: 0, currency: 'USD', billingPeriod: 'P1W', paymentMode: 'FreeTrial' }, faz('$39.99', 39990000, 'P1Y')]);
+  const deneme7 = offer('hafif_plus@yillik@deneme3', [{ price: 'Free', priceMicros: 0, currency: 'USD', billingPeriod: 'P3D', paymentMode: 'FreeTrial' }, faz('$39.99', 39990000, 'P1Y')]);
   const urun = { id: 'hafif_plus', offers: [offer('hafif_plus@aylik', [faz('$7.99', 7990000, 'P1M')]), offer('hafif_plus@uc-aylik', [faz('$19.99', 19990000, 'P3M')]), offer('hafif_plus@yillik', [faz('$39.99', 39990000, 'P1Y')])].concat(deneme ? [deneme7] : []) };
   const z = { approved() { return z; }, verified() { return z; }, receiptUpdated() { return z; }, productUpdated() { return z; }, finished() { return z; } };
   window.CdvPurchase = { Platform: { GOOGLE_PLAY: 'g', APPLE_APPSTORE: 'a' }, ProductType: { PAID_SUBSCRIPTION: 's' }, ErrorCode: { PAYMENT_CANCELLED: 6777006 },
@@ -81,14 +81,14 @@ const TR_HARF = /[çğışöüÇĞİŞÖÜ]/;
       return { var: !!document.querySelector('#paywall'), btn: q('#pwBuy'), then: q('#pwThen'), not: q('#pwNot'), x: !!document.querySelector('#pwX'), uc: !!document.querySelector('[data-pw="uc-aylik"]'),
         sec: (document.querySelector('[data-pw][aria-checked="true"]') || {}).dataset?.pw, restore: !!document.querySelector('#pwRestore'), linkler: [...document.querySelectorAll('#paywall a')].map(a => a.href) }; });
     ok('en-US: kurulumun sonunda ödeme ekranı açıldı, yıllık seçili', pw.var && pw.sec === 'yillik', pw);
-    ok('en-US: "Start your 7-day free trial" / "Then $39.99/year. Cancel anytime." / "Not now"', /Start your 7-day free trial/i.test(pw.btn || '') && pw.then === 'Then $39.99/year. Cancel anytime.' && /^Not now$/i.test(pw.not || ''), pw);
+    ok('en-US: "Start your 3-day free trial" / "Then $39.99/year. Cancel anytime." / "Not now"', /Start your 3-day free trial/i.test(pw.btn || '') && pw.then === 'Then $39.99/year. Cancel anytime.' && /^Not now$/i.test(pw.not || ''), pw);
     ok('en-US: 3 aylık plan gizli, kapat düğmesi ve Geri yükle var', !pw.uc && pw.x && pw.restore, pw);
     ok('en-US: Kullanım koşulları ve İngilizce gizlilik bağlantısı', pw.linkler.some(u => u.includes('play.google.com/about/play-terms')) && pw.linkler.some(u => /hafif-gizlilik\/en\//.test(u)), pw.linkler);
     const ekran = await p.evaluate(() => document.querySelector('#paywall').innerText);
     ok('en-US: ödeme ekranında Türkçe harf ve ₺ yok', !TR_HARF.test(ekran) && !ekran.includes('₺'), ekran.split('\n').filter(s => TR_HARF.test(s) || s.includes('₺')));
     await p.click('#pwBuy'); await p.waitForTimeout(400);
     const sat = await p.evaluate(() => ({ s: window.__siparis, q: JSON.parse(localStorage.getItem('hf-say-q') || '[]').map(x => x.o).filter(o => ['satin_alma', 'deneme_basladi', 'odeme_ekrani', 'kurulum_bitti'].includes(o.e)) }));
-    ok('en-US: denemeyle sipariş deneme7 teklifinden verildi', sat.s === 'hafif_plus@yillik@deneme7', sat.s);
+    ok('en-US: denemeyle sipariş deneme3 teklifinden verildi', sat.s === 'hafif_plus@yillik@deneme3', sat.s);
     ok('sayım: odeme_ekrani kaynak=onboarding, satin_alma teklif=deneme, deneme_basladi, hepsinde dil=en',
       sat.q.some(o => o.e === 'odeme_ekrani' && o.kaynak === 'onboarding') && sat.q.some(o => o.e === 'satin_alma' && o.teklif === 'deneme') && sat.q.some(o => o.e === 'deneme_basladi') && sat.q.every(o => o.dil === 'en'), sat.q);
     const tl = await p.evaluate(() => window.__hf.trialLeft());
@@ -102,7 +102,7 @@ const TR_HARF = /[çğışöüÇĞİŞÖÜ]/;
   { const { p, ctx, hatalar } = await ac(b, { locale: 'en-GB', S: null, deneme: true, ios: true });
     await p.evaluate(() => { const H = window.__hf; H.OB = Object.assign(H.OB || {}, { step: 9, uses: false, kg: '93', goal: '80', h: '170', age: '40' }); H.finishOnboard(); }); await p.waitForTimeout(900);
     const pw = await p.evaluate(() => ({ then: (document.querySelector('#pwThen') || {}).innerText, kart: window.__hf.S.profile.kartDeneme, btn: (document.querySelector('#pwBuy') || {}).innerText, linkler: [...document.querySelectorAll('#paywall a')].map(a => a.href) }));
-    ok('iPhone en-GB: tanıtım teklifiyle ödeme ekranı, Apple EULA bağlantısı', pw.kart === 1 && /7-day free trial/i.test(pw.btn || '') && pw.linkler.some(u => u.includes('apple.com/legal')) && (pw.then || '').includes('£34.99'), pw);
+    ok('iPhone en-GB: tanıtım teklifiyle ödeme ekranı, Apple EULA bağlantısı', pw.kart === 1 && /3-day free trial/i.test(pw.btn || '') && pw.linkler.some(u => u.includes('apple.com/legal')) && (pw.then || '').includes('£34.99'), pw);
     ok('iPhone en-GB: sayfa hatası yok', !hatalar.length, hatalar); await ctx.close(); }
 
   // 3) en-US, mağazada deneme yok: uygulama içi 7 gün deneme, kart denemesi yok

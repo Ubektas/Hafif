@@ -2646,7 +2646,7 @@ const plusOwnedNow=st=>IOS()?(Object.values(IOS_IDS).some(id=>st.owned(id))||Dat
 const IOS_AY={hafif_plus_aylik:1,hafif_plus_uc_aylik:3,hafif_plus_yillik:12};
 function plusNote(t){if(!IOS()||!t)return;const id=((t.products||[])[0]||{}).id,m=IOS_AY[id];if(!m)return;
   const b=t.purchaseDate?new Date(t.purchaseDate):new Date();if(isNaN(b))return;const u=new Date(b);u.setMonth(u.getMonth()+m);let v=u.getTime()+3*864e5;
-  const dB=S&&S.profile&&S.profile.denemeBas;if(dB&&id==="hafif_plus_yillik"&&Math.abs(diffDays(dB,ymd(b.getTime())))<=1)v=b.getTime()+8*864e5; /* ücretsiz deneme işlemi: 7 gün + 1 gün pay; ücretli yenileme ayrı işlem olarak gelip uzatır */
+  const dB=S&&S.profile&&S.profile.denemeBas;if(dB&&id==="hafif_plus_yillik"&&Math.abs(diffDays(dB,ymd(b.getTime())))<=1)v=b.getTime()+((pwTrialGun(pwOffer("yillik"))||3)+1)*864e5; /* ücretsiz deneme işlemi: deneme günü (mağaza teklifinden, 3) + 1 gün pay; ücretli yenileme ayrı işlem olarak gelip uzatır */
   if(v>plusUntilLocal()){try{localStorage.setItem("hf-plus-until",String(v))}catch(e){}}}
 function iapInit(){
   const st=IAP();if(!st||st.__hf)return;st.__hf=1;const C=window.CdvPurchase,PF=IOS()?C.Platform.APPLE_APPSTORE:C.Platform.GOOGLE_PLAY;
@@ -2673,7 +2673,7 @@ const PLANS_EN={aylik:{US:"$7.99",GB:"£6.99"},yillik:{US:"$39.99",GB:"£34.99"}
 const pwPlans=()=>EN_ON()?PLANS.filter(P=>P.k!=="uc-aylik"):PLANS;
 const pwYedek=P=>EN_ON()&&PLANS_EN[P.k]?PLANS_EN[P.k][I18.reg==="US"?"US":"GB"]:P.p;
 function pwTrialGun(o){const ph=o&&o.pricingPhases[0];if(!ph||ph.paymentMode!=="FreeTrial")return 0;const m=/P(\d+)([DWM])/.exec(ph.billingPeriod||"");return m?+m[1]*(m[2]==="W"?7:m[2]==="M"?30:1):7}
-/* İngilizce yeni kurulum: mağazada yıllık deneme teklifi varsa kartlı mağaza denemesi (uygulama içi 7 gün yerine) */
+/* İngilizce yeni kurulum: mağazada yıllık deneme teklifi (3 gün) varsa kartlı mağaza denemesi (uygulama içi 7 gün yerine) */
 const kartUygun=()=>EN_ON()&&NATIVE()&&pwTrialGun(pwOffer("yillik"))>0;
 function pwTrial(o){const ph=o&&o.pricingPhases[0];if(!ph||ph.paymentMode!=="FreeTrial")return "";const m=/P(\d+)([DWM])/.exec(ph.billingPeriod||"");if(!m)return "ücretsiz deneme";return `${+m[1]*(m[2]==="W"?7:1)} ${m[2]==="M"?"ay":"gün"} ücretsiz`}
 let pwSel="yillik";
