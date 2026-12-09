@@ -34,6 +34,8 @@
 		FF176A49A142C7AEF89E8BFF /* hafif_figtree_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8463B5657CE04F55E74C6351 /* hafif_figtree_bold.ttf */; };
 		FFA856565BFE5A2F61A847C5 /* HafifNiyet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AD1A9D16CD96BD5E3A833EF /* HafifNiyet.swift */; };
 		A1D17E0001F0C0DE00000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1D17E0001F0C0DE00000002 /* InfoPlist.strings */; };
+		A1D17E0001F0C0DE00000011 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1D17E0001F0C0DE00000013 /* Localizable.strings */; };
+		A1D17E0001F0C0DE00000012 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1D17E0001F0C0DE00000013 /* Localizable.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -89,6 +91,8 @@
 		FC68EB0AF532CFC21C3344DD /* Pods-App.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.debug.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.debug.xcconfig"; sourceTree = "<group>"; };
 		A1D17E0001F0C0DE00000003 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A1D17E0001F0C0DE00000004 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A1D17E0001F0C0DE00000014 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D17E0001F0C0DE00000015 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -174,6 +178,7 @@
 				DD5099D1F96925A02920E8A5 /* HafifVeri.swift */,
 				89E173FE654B51277E7BBDCA /* HafifGorunum.swift */,
 				6AD1A9D16CD96BD5E3A833EF /* HafifNiyet.swift */,
+				A1D17E0001F0C0DE00000013 /* Localizable.strings */,
 				03A6E5E92C1EDDF008EE7873 /* HafifWidgetBundle.swift */,
 				A2EA93AD06C3E3ED0B1604BE /* hafif_outfit_bold.ttf */,
 				8463B5657CE04F55E74C6351 /* hafif_figtree_bold.ttf */,
@@ -277,6 +282,7 @@
 			files = (
 				504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */,
 				A1D17E0001F0C0DE00000001 /* InfoPlist.strings in Resources */,
+				A1D17E0001F0C0DE00000011 /* Localizable.strings in Resources */,
 				50B271D11FEDC1A000F3C39B /* public in Resources */,
 				504EC30F1FED79650016851F /* Assets.xcassets in Resources */,
 				50379B232058CBB4000EE86E /* capacitor.config.json in Resources */,
@@ -293,6 +299,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F8F9FA64B0A36B492ECAB7EF /* hafif_outfit_bold.ttf in Resources */,
+				A1D17E0001F0C0DE00000012 /* Localizable.strings in Resources */,
 				21BA688FEB402F24B2DA3212 /* hafif_figtree_bold.ttf in Resources */,
 				145535854B4F819F359DF5DA /* hafif_figtree_medium.ttf in Resources */,
 			);
@@ -397,6 +404,15 @@
 				A1D17E0001F0C0DE00000004 /* tr */,
 			);
 			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		A1D17E0001F0C0DE00000013 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A1D17E0001F0C0DE00000014 /* en */,
+				A1D17E0001F0C0DE00000015 /* tr */,
+			);
+			name = Localizable.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
