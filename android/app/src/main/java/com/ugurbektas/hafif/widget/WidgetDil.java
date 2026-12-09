@@ -97,6 +97,7 @@ final class WidgetDil {
         if (v == null) for (String[] k : K) { if (s.matches(k[0])) { v = s.replaceAll(k[0], k[1]); v = parca(v); break; } }
         if (v == null) v = parca(s);
         v = v.replaceAll("%(\\d+)", "$1%");
+        v = v.replaceAll("(?U)\\bHafif\\b", "Light"); // İngilizcede uygulamanın adı
         if (lb) v = v.replaceAll("(?U)\\bkg\\b", "lb");
         if (oz) {
             Matcher m = Pattern.compile("(\\d+) ml").matcher(v);

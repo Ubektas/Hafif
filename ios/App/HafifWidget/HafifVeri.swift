@@ -155,6 +155,7 @@ enum Dil {
         var o = v ?? s
         if o.hasPrefix("Yeni iğne: ") { o = "Next shot: " + o.dropFirst(11) }
         o = o.replacingOccurrences(of: "%(\\d+)", with: "$1%", options: .regularExpression)
+        o = o.replacingOccurrences(of: "\\bHafif\\b", with: "Light", options: .regularExpression) // İngilizcede uygulamanın adı
         if lb { o = o.replacingOccurrences(of: "\\bkg\\b", with: "lb", options: .regularExpression) }
         if oz {
             o = o.replacingOccurrences(of: " L", with: " fl oz")

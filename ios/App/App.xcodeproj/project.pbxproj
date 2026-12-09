@@ -33,6 +33,7 @@
 		F8F9FA64B0A36B492ECAB7EF /* hafif_outfit_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2EA93AD06C3E3ED0B1604BE /* hafif_outfit_bold.ttf */; };
 		FF176A49A142C7AEF89E8BFF /* hafif_figtree_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8463B5657CE04F55E74C6351 /* hafif_figtree_bold.ttf */; };
 		FFA856565BFE5A2F61A847C5 /* HafifNiyet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AD1A9D16CD96BD5E3A833EF /* HafifNiyet.swift */; };
+		A1D17E0001F0C0DE00000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1D17E0001F0C0DE00000002 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -86,6 +87,8 @@
 		DD5099D1F96925A02920E8A5 /* HafifVeri.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HafifVeri.swift; sourceTree = "<group>"; };
 		F032BDF2ED4AC29C9A08E93D /* hafif_figtree_medium.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = hafif_figtree_medium.ttf; sourceTree = "<group>"; };
 		FC68EB0AF532CFC21C3344DD /* Pods-App.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.debug.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.debug.xcconfig"; sourceTree = "<group>"; };
+		A1D17E0001F0C0DE00000003 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A1D17E0001F0C0DE00000004 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -147,6 +150,7 @@
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
 				504EC3131FED79650016851F /* Info.plist */,
+				A1D17E0001F0C0DE00000002 /* InfoPlist.strings */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
 				9BFAEB3734C2C52783719DE0 /* HafifWidgetPlugin.swift */,
@@ -252,6 +256,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				tr,
 				Base,
 			);
 			mainGroup = 504EC2FB1FED79650016851F;
@@ -271,6 +276,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */,
+				A1D17E0001F0C0DE00000001 /* InfoPlist.strings in Resources */,
 				50B271D11FEDC1A000F3C39B /* public in Resources */,
 				504EC30F1FED79650016851F /* Assets.xcassets in Resources */,
 				50379B232058CBB4000EE86E /* capacitor.config.json in Resources */,
@@ -382,6 +388,15 @@
 				504EC3111FED79650016851F /* Base */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		A1D17E0001F0C0DE00000002 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A1D17E0001F0C0DE00000003 /* en */,
+				A1D17E0001F0C0DE00000004 /* tr */,
+			);
+			name = InfoPlist.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */

@@ -41,7 +41,7 @@ async function ac(b, { locale, S, deneme = false, ios = false, zaman = T0 + 'T10
   await p.route('https://sayac.test/**', r => r.fulfill({ status: 204, body: '' }));
   await p.route('https://hafif-sayac.ub-ugurbektas.workers.dev/**', r => r.fulfill({ status: 204, body: '' }));
   await p.clock.setFixedTime(new Date(zaman));
-  await p.addInitScript(S => { if (S && !localStorage.getItem('doz-defteri')) localStorage.setItem('doz-defteri', JSON.stringify(S)); }, S || null);
+  await p.addInitScript(S => { if (S && !localStorage.getItem('doz-defteri') && (performance.getEntriesByType('navigation')[0] || {}).type !== 'reload') localStorage.setItem('doz-defteri', JSON.stringify(S)); }, S || null);
   await p.addInitScript(sahte, { deneme, ios, gbp: locale === 'en-GB' });
   await p.goto(URL_); await p.waitForSelector('#view', { state: 'attached' });
   await p.evaluate(() => document.dispatchEvent(new Event('deviceready'))); await p.waitForTimeout(1200);
@@ -64,6 +64,7 @@ const TR_HARF = /[çğışöüÇĞİŞÖÜ]/;
     await p.evaluate(() => window.__hf.openPaywall('kilit')); await p.waitForTimeout(300);
     const pw = await p.evaluate(() => ({ uc: !!document.querySelector('[data-pw="uc-aylik"]'), btn: document.querySelector('#pwBuy').innerText }));
     ok('tr-TR: ödeme ekranında 3 aylık plan duruyor', pw.uc, pw);
+    ok('tr-TR: uygulamanın adı Hafif (ödeme ekranı Hafif Plus)', await p.evaluate(() => /HAF[İI]F PLUS/i.test(document.querySelector('#paywall').innerText)));
     ok('tr-TR: sayfa hatası yok', !hatalar.length, hatalar); await ctx.close(); }
 
   // 2) en-US yeni kurulum, mağazada deneme var: kurulum biter → ödeme ekranı, kart denemesi
@@ -85,6 +86,7 @@ const TR_HARF = /[çğışöüÇĞİŞÖÜ]/;
     ok('en-US: 3 aylık plan gizli, kapat düğmesi ve Geri yükle var', !pw.uc && pw.x && pw.restore, pw);
     ok('en-US: Kullanım koşulları ve İngilizce gizlilik bağlantısı', pw.linkler.some(u => u.includes('play.google.com/about/play-terms')) && pw.linkler.some(u => /hafif-gizlilik\/en\//.test(u)), pw.linkler);
     const ekran = await p.evaluate(() => document.querySelector('#paywall').innerText);
+    ok('en-US: ödeme ekranında Light Plus yazıyor, Hafif yok', /Light Plus/.test(ekran) && !/Hafif/.test(ekran), ekran.slice(0, 120));
     ok('en-US: ödeme ekranında Türkçe harf ve ₺ yok', !TR_HARF.test(ekran) && !ekran.includes('₺'), ekran.split('\n').filter(s => TR_HARF.test(s) || s.includes('₺')));
     await p.click('#pwBuy'); await p.waitForTimeout(400);
     const sat = await p.evaluate(() => ({ s: window.__siparis, q: JSON.parse(localStorage.getItem('hf-say-q') || '[]').map(x => x.o).filter(o => ['satin_alma', 'deneme_basladi', 'odeme_ekrani', 'kurulum_bitti'].includes(o.e)) }));
@@ -115,7 +117,8 @@ const TR_HARF = /[çğışöüÇĞİŞÖÜ]/;
   // 4) en-US ekranlar: lb, fl oz, 12 saat, pazar başlangıcı, Türkçe kalmamış
   { const { p, ctx, hatalar } = await ac(b, { locale: 'en-US', S: hesap() });
     for (const t of ['ozet', 'kilo', 'igne', 'ayar']) { await sekme(p, t); const a = await gorunen(p); const tr = a.filter(s => TR_HARF.test(s));
-      ok(`en-US ${t}: görünen metinde Türkçe harf yok`, !tr.length, tr.slice(0, 8)); }
+      ok(`en-US ${t}: görünen metinde Türkçe harf yok`, !tr.length, tr.slice(0, 8));
+      const ad = a.filter(s => /\bHafif\b/.test(s)); ok(`en-US ${t}: uygulamanın adı Light (Hafif yazmıyor)`, !ad.length && (t !== 'ozet' || a.some(s => /\bLight\b/.test(s))), ad.slice(0, 5)); }
     await sekme(p, 'kilo'); const k = (await gorunen(p)).join(' ');
     ok('en-US Kilo: 88.5 kg → 195.1 lb gösteriliyor', /195[.,]1\s?lb/.test(k) && !/\bkg\b/.test(k), k.slice(0, 300));
     await sekme(p, 'ozet'); const o = (await gorunen(p)).join(' ');

@@ -9,6 +9,7 @@ Bu dosya, Hafif üzerinde çalışan yeni bir Claude oturumunun kaldığı yerde
 - Mağaza denemesi: İngilizce + mağazada deneme teklifi uygunsa (`kartUygun`) kurulum sonunda ödeme ekranı (`openPaywall("onboarding")`), `P.kartDeneme=1`; uygulama içi deneme ve 6./8. gün bildirimleri yok. Play: `yillik` taban planında `deneme3` teklifi (3 gün); iOS: Introductory Offer 3 gün ücretsiz.
 - Sayım: ortak `dil` alanı, `deneme_basladi`, `satin_alma.teklif`, `odeme_ekrani.kaynak=onboarding`, yeni KAYNAKLAR. **Sunucu (sunucu/sayac) uygulamadan ÖNCE yayınlanmalı**, yoksa yeni alanlı olaylar 400 alır.
 - Widget: Android `WidgetDil.java`, iOS `Dil` (HafifVeri.swift içinde); JS `widgetData()` `dil/reg/lb/oz` gönderir.
+- Ad: İngilizcede uygulamanın adı **Light** (mağaza: "Light: Weight & GLP-1 Tracker"), Türkçede Hafif. Web: `enAd()` tx sonunda; Android `values-en/strings.xml`; iOS `en.lproj/InfoPlist.strings`; widget çevirilerinde de. Paket adı ve abonelik kimlikleri değişmedi.
 - Gizlilik: `magaza/gizlilik/index.html` güncel, `magaza/gizlilik/en/` yeni; hafif-gizlilik reposuna kullanıcı onayıyla yayımlanacak.
 
 ## Proje

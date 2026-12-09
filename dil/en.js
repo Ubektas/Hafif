@@ -1147,6 +1147,10 @@ const EN={
 "Haftan":"Your week",
 "Haftan · {d} – {d}":"Your week · {d1} – {d2}",
 "BU HAFTANIN TEK HEDEFİ":"THIS WEEK'S ONE GOAL",
+"Hafif: Kilo ve İğne Takibi":"Light: Weight & GLP-1 Tracker",
+"Hafif: Kilo ve GLP-1 Takibi":"Light: Weight & GLP-1 Tracker",
+"Google Play'de":"On Google Play",
+"App Store'da":"On the App Store",
 };
 const EN_RE=[
 [/^(.+): (Yok|Hafif|Orta|Şiddetli)$/,m=>(tx(m[1]))+": "+{Yok:"None",Hafif:"Mild",Orta:"Moderate","Şiddetli":"Severe"}[m[2]]],

@@ -1241,7 +1241,7 @@ const cmu=n=>I18.inc?n/INCM:n, cmIn=v=>I18.inc?v*INCM:v, CU=()=>I18.inc?"in":"cm
 const dc=v=>EN_ON()?String(v).replace(",","."):String(v).replace(".",",");
 const EN_NUM=/[−\-+]?\d+(?:[.,:]\d+)*/g;
 const EN_HARF=/[A-Za-zÇĞİÖŞÜçğıöşüÂâÎî]/;
-const EN_SADE=/^[\s\d.,:;%+−\-–—→←↑↓/·×()\[\]#★☆✓✔•|"'’!?…]*(kg|g|mg|ml|L|lb|lbs|oz|fl oz|cm|ft|in|kcal|BMI|PDF|Plus|Hafif|Health Connect|GLP-1|[A-Z])?[\s\d.,:%+−\-–→/·×()]*$/;
+const EN_SADE=/^[\s\d.,:;%+−\-–—→←↑↓/·×()\[\]#★☆✓✔•|"'’!?…]*(kg|g|mg|ml|L|lb|lbs|oz|fl oz|cm|ft|in|kcal|BMI|PDF|Plus|Hafif|Light|Health Connect|GLP-1|[A-Z])?[\s\d.,:%+−\-–→/·×()]*$/;
 let EN_UP=null,EN_DEG=null;
 function enTam(k){if(EN[k]!=null)return EN[k];
   if(EN_HARF.test(k)&&k===k.toLocaleUpperCase("tr-TR").replace(/\{N(\d?)\}/g,"{n$1}").replace(/\{D(\d?)\}/g,"{d$1}")&&k!==k.toLocaleLowerCase("tr-TR")){
@@ -1262,6 +1262,8 @@ function enCevir(k){let v=enTam(k);if(v!=null)return v;
   if(k.includes(": ")){const i=k.indexOf(": "),a=enCevir(k.slice(0,i)),b=enCevir(k.slice(i+2))??(EN_SADE.test(k.slice(i+2))?k.slice(i+2):null);if(a!=null&&b!=null)return a+": "+b}
   return null}
 const EN_ZATEN=s=>!/[ÇĞİÖŞÜçğıöşü₺]/.test(s)&&/\b(the|you|your|a|of|to|and|is|at|with|every|this|it|in|on|month|year|week|add|water)\b/i.test(s);
+/* İngilizcede uygulamanın adı "Light" (Türkçede Hafif) */
+const enAd=s=>String(s).replace(/\bHafif\b/g,"Light").replace(/\bHAF[İI]F\b/g,"LIGHT");
 function enDeger(s){if(!EN_DEG){EN_DEG=new Set();for(const a in EN)EN_DEG.add(EN[a])}return EN_DEG.has(s)}
 /* tx: tek bir metni çevir (Türkçede aynen döner) */
 function tx(s,sessiz){if(!EN_ON()||s==null)return s;s=String(s);if(!EN_HARF.test(s)&&!s.includes("%")&&!/\d,\d/.test(s))return s;
@@ -1272,6 +1274,7 @@ function tx(s,sessiz){if(!EN_ON()||s==null)return s;s=String(s);if(!EN_HARF.test
   v=v.replace(/(\d),(\d{1,2})(?!\d)/g,"$1.$2");
   v=v.replace(/(^|[^\d.,])1 (shot|weigh-in|day|supplement|week|month|measurement|entry|photo|glass)(e?s)\b/g,(m,a,w)=>a+"1 "+w).replace(/(^|[^\d.,])1 entrie\b/g,"$11 entry");
   if(I18.oz)v=v.replace(/\bml\b/g,"fl oz").replace(/\bL\b/g,"fl oz");
+  v=enAd(v);
   if(I18.lb)v=v.replace(/\bkg\b/g,"lb").replace(/\bKG\b/g,"LB");if(I18.inc)v=v.replace(/\bcm\b/g,"in");
   return a+v+(b&&!/\s$/.test(v)?b:"")}
 /* ekrana basılan metni çevir */
@@ -2441,6 +2444,10 @@ const EN={
 "Haftan":"Your week",
 "Haftan · {d} – {d}":"Your week · {d1} – {d2}",
 "BU HAFTANIN TEK HEDEFİ":"THIS WEEK'S ONE GOAL",
+"Hafif: Kilo ve İğne Takibi":"Light: Weight & GLP-1 Tracker",
+"Hafif: Kilo ve GLP-1 Takibi":"Light: Weight & GLP-1 Tracker",
+"Google Play'de":"On Google Play",
+"App Store'da":"On the App Store",
 };
 const EN_RE=[
 [/^(.+): (Yok|Hafif|Orta|Şiddetli)$/,m=>(tx(m[1]))+": "+{Yok:"None",Hafif:"Mild",Orta:"Moderate","Şiddetli":"Severe"}[m[2]]],
@@ -2691,7 +2698,7 @@ function pwPlansHtml(){
 function pwCta(){const o=pwOffer(pwSel),tr=pwTrial(o),P=PLANS.find(x=>x.k===pwSel),last=o&&o.pricingPhases[o.pricingPhases.length-1];
   if(EN_ON()){const td=pwTrialGun(o),pr=last?last.price:pwYedek(P),per=P.mo===1?"month":"year";
     const renew=IOS()?"Payment is charged to your Apple ID. The subscription renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel in Settings → Apple ID → Subscriptions.":"The subscription renews automatically unless canceled. Manage or cancel anytime in Google Play → Subscriptions.";
-    return td?{btn:`Start your ${td}-day free trial`,then:`Then ${pr}/${per}. Cancel anytime.`,fine:`Free for ${td} days, then ${pr} per ${per}. ${renew}`}:{btn:"Get Hafif Plus",then:`${pr}/${per}. Cancel anytime.`,fine:renew}}
+    return td?{btn:`Start your ${td}-day free trial`,then:`Then ${pr}/${per}. Cancel anytime.`,fine:`Free for ${td} days, then ${pr} per ${per}. ${renew}`}:{btn:"Get Light Plus",then:`${pr}/${per}. Cancel anytime.`,fine:renew}}
   return {btn:tr?tr.charAt(0).toLocaleUpperCase("tr-TR")+tr.slice(1)+" dene":"Hafif Plus'a geç",fine:`${tr?`Deneme bitince ${last?last.price:P.p} alınır. `:""}Abonelik, iptal edilmedikçe ${P.mo===1?"her ay":P.mo===3?"3 ayda bir":"yılda bir"} ${IOS()?"Apple hesabından otomatik yenilenir. İstediğin zaman Ayarlar → Apple Kimliği → Abonelikler'den iptal edebilirsin.":"Google Play hesabından otomatik yenilenir. İstediğin zaman Google Play → Abonelikler'den iptal edebilirsin."}`}}
 function pwRefresh(){const w=$("#paywall");if(!w)return;$("#pwPlans").innerHTML=pwPlansHtml();const c=pwCta();$("#pwBuy").textContent=c.btn;$("#pwFine").textContent=c.fine;const th=$("#pwThen");if(th)th.textContent=c.then||"";bindPw()}
 function bindPw(){document.querySelectorAll("[data-pw]").forEach(b=>b.addEventListener("click",()=>{pwSel=b.dataset.pw;pwRefresh()}))}
@@ -2701,7 +2708,7 @@ function openPaywall(src){
   {const st=IAP();if(st&&st.update&&!pwOffer(pwSel))st.update().catch(()=>{})} /* uygulama açıkken ürünler yayına girdiyse yeniden çek */
   const d=document.createElement("div");d.id="paywall";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Hafif Plus");
   const c=pwCta();
-  d.innerHTML=`<div class="pwtop"><button type="button" class="pwx" id="pwX" aria-label="Kapat">✕</button>${bfGoster()?`<span class="bfetk">Black Friday · %40</span>`:""}<span class="pwk">✦ Hafif Plus</span>${EN_ON()&&pwTrialGun(pwOffer("yillik"))?`<h1 data-notr>Try Hafif Plus<br>free for ${pwTrialGun(pwOffer("yillik"))} days.</h1>`:`<h1>Kilo vermenin<br>en hafif yolu.</h1>`}<p>${(()=>{const ne=SHOTS()?"Vücuttaki ilaç düzeyi, tüm grafikler ve doktor raporu":"Kilo trendi, fotoğraf karşılaştırma, vücut kompozisyonu ve doktor raporu";return src==="trialSoon"?`7 günlük ücretsiz Plus dönemin yarın bitiyor. ${ne} için devam et.`:src==="trialEnd"?`7 günlük ücretsiz Plus dönemin bitti. ${ne} için devam et.`:SHOTS()?"İlaç düzeyi, tüm grafikler, doktor raporu ve yan etki analizi tek abonelikte.":"Kilo trendi, tüm grafikler, fotoğraf karşılaştırma ve doktor raporu tek abonelikte."})()}</p></div>
+  d.innerHTML=`<div class="pwtop"><button type="button" class="pwx" id="pwX" aria-label="Kapat">✕</button>${bfGoster()?`<span class="bfetk">Black Friday · %40</span>`:""}<span class="pwk">✦ ${EN_ON()?"Light":"Hafif"} Plus</span>${EN_ON()&&pwTrialGun(pwOffer("yillik"))?`<h1 data-notr>Try Light Plus<br>free for ${pwTrialGun(pwOffer("yillik"))} days.</h1>`:`<h1>Kilo vermenin<br>en hafif yolu.</h1>`}<p>${(()=>{const ne=SHOTS()?"Vücuttaki ilaç düzeyi, tüm grafikler ve doktor raporu":"Kilo trendi, fotoğraf karşılaştırma, vücut kompozisyonu ve doktor raporu";return src==="trialSoon"?`7 günlük ücretsiz Plus dönemin yarın bitiyor. ${ne} için devam et.`:src==="trialEnd"?`7 günlük ücretsiz Plus dönemin bitti. ${ne} için devam et.`:SHOTS()?"İlaç düzeyi, tüm grafikler, doktor raporu ve yan etki analizi tek abonelikte.":"Kilo trendi, tüm grafikler, fotoğraf karşılaştırma ve doktor raporu tek abonelikte."})()}</p></div>
     <div class="pwb">
       <div class="pwf">
         ${SHOTS()?`<div><i style="background:var(--shot-soft);color:var(--shot)">${UI_I(UIC.igne,18)}</i><span>Vücuttaki ilaç düzeyi<br><small>Tahmini mg, birikim ve tüm evrelerin ipuçları</small></span></div>`:""}
@@ -2740,7 +2747,7 @@ function rateApp(){say("degerlendirme",{yer:"ayarlar"});
   setTimeout(()=>{document.removeEventListener("visibilitychange",vz);if(!gitti)window.open(STORE_WEB,"_blank")},1500)}
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   if(t.closest("[data-rateapp]")){rateApp();return}
-  if(t.closest("[data-geribildirim]")){say("ozellik",{ad:"geri_bildirim"});const pl=IOS()?"iPhone":NATIVE()?"Android":"Web",s=(EN_ON()?"Hafif feedback":"Hafif geri bildirim")+" · "+SAY_SURUM+" · "+pl;window.open("mailto:apphafif@gmail.com?subject="+encodeURIComponent(s),"_system");return}
+  if(t.closest("[data-geribildirim]")){say("ozellik",{ad:"geri_bildirim"});const pl=IOS()?"iPhone":NATIVE()?"Android":"Web",s=(EN_ON()?"Light feedback":"Hafif geri bildirim")+" · "+SAY_SURUM+" · "+pl;window.open("mailto:apphafif@gmail.com?subject="+encodeURIComponent(s),"_system");return}
   if(t.closest("[data-instagram]")){say("ozellik",{ad:"instagram"});window.open(INSTA_URL,"_blank");return}
   if(t.closest("[data-bfx]")){e.stopPropagation();try{localStorage.setItem("hf-bf-x",today())}catch(_){}const b=t.closest(".bfband");if(b)b.remove();return}
   if(t.closest("[data-bf]"))openPaywall("bf")});
