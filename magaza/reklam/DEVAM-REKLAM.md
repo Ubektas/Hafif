@@ -20,6 +20,7 @@ Bu dosya yeni oturumun başlangıç noktası.
 - **Karşılaştırma:** **Dün** ve **geçen haftanın aynı günü**, aynı saate kadar. Her gün içi ekranı `gun-ici.md`'ye ekle; kesin günü `google-ads.md`'ye işle; commit + push.
 - **Sürekli güncelleme yok** (kullanıcı kararı, 4 Ara). Uygulama değişiklikleri tek pakette toplanır.
 - **Gizlilik:** Kendi anonim sayacımız var (aşağıda). Tek tek kullanıcıyı tanımaya çalışma; panoda <5 sayılar "<5" gösterilir. Kullanıcı arkadaşını bulmak istedi (5 Ara); uyarıp arkadaşa doğrudan sormasını önerdim.
+- **"Yeni kullanıcı" sayısı = mağaza (ASC Trends Units / Play yeni edinme), sayaç değil** (kullanıcı uyarısı, 9 Ara). Sayaçtaki `kurulum_bitti` yeniden kurulum, ikinci cihaz vb. de sayar; ona "kurulum" de, "yeni kişi" deme.
 - **Uygulama oturumundan gelen raporları** istenirse bağımsız kontrol ediyorum: geçici worktree, Playwright, testler. **Yayın/push/deploy yok.**
 
 ## Durum özeti (5 Ara)
