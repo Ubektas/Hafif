@@ -27,10 +27,10 @@ a{color:var(--accent)}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V12a8 8 0 0 1 8-8h6v6a8 8 0 0 1-8 8H7"/><path d="M9 15l6-6"/></svg>
     <h1>Hafif – Gizlilik Politikası</h1>
   </header>
-  <p class="muted">Son güncelleme: 7 Aralık 2026 · <a href="en/">English</a></p>
+  <p class="muted">Son güncelleme: 10 Aralık 2026 · <a href="en/">English</a></p>
 
   <div class="card">
-    <strong>Kısaca:</strong> Girdiğin sağlık verileri (kilo, doz, ilaç, yan etkiler, ölçüler, beslenme, fotoğraflar, notlar) yalnızca kendi telefonunda saklanır; hiçbir sunucuya gönderilmez ve kimseyle paylaşılmaz. Hesap yok. Uygulamanın hangi özelliklerinin kullanıldığını anlamak için, istersen kapatabileceğin <a href="#istatistik">anonim kullanım istatistiği</a> tutarız; bunda sağlık verin ve kimliğin yoktur.
+    <strong>Kısaca:</strong> Girdiğin sağlık verileri (kilo, doz, ilaç, yan etkiler, ölçüler, beslenme, fotoğraflar, notlar) yalnızca kendi telefonunda saklanır; hiçbir sunucuya gönderilmez ve kimseyle paylaşılmaz. Hesap yok. Uygulamanın hangi özelliklerinin kullanıldığını anlamak için, istersen kapatabileceğin <a href="#istatistik">anonim kullanım istatistiği</a> tutarız; bunda sağlık verin ve kimliğin yoktur. Barkod okuttuğunda yalnızca barkod numarası ürün bilgisi için <a href="#barkod">Open Food Facts</a>'e gider.
   </div>
 
   <h2>Hangi verileri giriyorsun?</h2>
@@ -79,6 +79,10 @@ a{color:var(--accent)}
   <p>Hafif Plus'ı satın alırsan ödeme tamamen mağaza üzerinden yapılır: Android'de Google Play, iPhone'da App Store. Kart ve ödeme bilgilerini yalnızca Google ya da Apple görür. Hafif, aboneliğinin etkin olup olmadığını telefonundaki mağazadan öğrenir ve bu bilgiyi yalnızca cihazında saklar. Satın alma bilgilerin bizim bir sunucumuza gönderilmez.</p>
   <p>Aboneliğini istediğin zaman iptal edebilirsin: Android'de Google Play → Abonelikler, iPhone'da Ayarlar → [adın] → Abonelikler. iPhone'da abonelik, iptal edilmedikçe dönem sonundan en az 24 saat önce otomatik yenilenir ve ücret Apple hesabından alınır.</p>
 
+  <h2 id="barkod">Barkod tarama (Hafif Plus)</h2>
+  <p>Paketli bir ürünün barkodunu okuttuğunda barkod görüntüsü telefonda çözülür; görüntü kaydedilmez ve gönderilmez. Android'de tarama ekranını Google Play hizmetleri açar (Hafif kamera izni istemez); iPhone'da tarama Google'ın ML Kit kütüphanesiyle telefonda yapılır ve kamera izni sorulur. Google, ML Kit'in çalışması ve iyileştirilmesi için cihaz ve kütüphane kullanımına dair teknik bilgiler (ör. cihaz modeli, işletim sistemi sürümü, performans ölçümleri) toplayabilir; bu bilgiler Google'ın koşullarına tabidir ve sağlık verilerini içermez.</p>
+  <p>Ürünün adını ve proteinini bulmak için yalnızca okunan <strong>barkod numarası</strong> açık ürün veritabanı <a href="https://world.openfoodfacts.org/">Open Food Facts</a>'e şifreli bağlantıyla (HTTPS) gönderilir. Bu istekte kilon, protein miktarın ya da başka hiçbir kişisel bilgin yer almaz; Open Food Facts bağlantı sırasında IP adresini görür ve kendi <a href="https://world.openfoodfacts.org/privacy">gizlilik politikasına</a> tabidir. Bulunan ürün bilgisi telefonunda saklanır, aynı ürün tekrar okutulduğunda internete gidilmez. Veritabanında olmayan bir ürün için yazdığın değer yalnızca telefonunda kalır; Open Food Facts'e gönderilmez.</p>
+
   <h2 id="istatistik">Anonim kullanım istatistikleri</h2>
   <p>Hafif'i geliştirmek için uygulamanın nasıl kullanıldığını yalnızca sayı olarak görmek istiyoruz: kaç kişinin kurulumu bitirdiği, hatırlatıcıları açtığı, ertesi gün geri geldiği, hangi özelliklerin kullanıldığı. Bunun için uygulama, telefonunda bekletip toplu hâlde kendi sunucumuza şu bilgileri gönderir:</p>
   <ul>
@@ -91,7 +95,7 @@ a{color:var(--accent)}
   <p><strong>Kapatmak:</strong> Ayarlar → Gizlilik → "Anonim kullanım istatistiği" anahtarını kapatırsan telefonunda bekleyen sayılar silinir ve bundan sonra hiçbir şey gönderilmez. İstediğin zaman yeniden açabilirsin.</p>
 
   <h2>Verileri kimlerle paylaşıyoruz?</h2>
-  <p>Hiç kimseyle. Hafif'te reklam, izleme ya da çökme raporlama aracı ve üçüncü taraf analiz yazılımı (SDK) bulunmaz; üçüncü taraf hizmetlere veri aktarılmaz. Yukarıdaki anonim sayılar yalnızca bizim sunucumuza gider.</p>
+  <p>Hiç kimseyle. Hafif'te reklam, izleme ya da çökme raporlama aracı ve üçüncü taraf analiz yazılımı (SDK) bulunmaz. Sağlık verilerin hiçbir üçüncü tarafa aktarılmaz. Yukarıdaki anonim sayılar yalnızca bizim sunucumuza gider. Tek istisna barkod taramadır: yalnızca sen barkod okuttuğunda barkod numarası Open Food Facts'e gider ve tarama Google'ın ML Kit kütüphanesiyle yapılır (yukarıdaki "Barkod tarama" bölümü).</p>
   <p>Uygulama zaman zaman mağazanın kendi değerlendirme penceresini (Google Play ya da App Store) gösterebilir. Bu pencere mağaza tarafından sunulur; Hafif'in verilerin bu pencereyle paylaşılmaz.</p>
 
   <h2>Dışa aktarma ve paylaşma</h2>
@@ -106,8 +110,8 @@ a{color:var(--accent)}
   <p>Ayarlar → "Geri bildirim gönder" telefonundaki e-posta uygulamasını açar; konu satırında yalnızca uygulama sürümü ve platform yer alır, sağlık verilerin eklenmez. E-postayı göndermeyi sen seçersen e-posta adresini ve yazdıklarını yalnızca sana yanıt vermek için kullanırız.</p>
 
   <h2>İzinler</h2>
-  <p>Android'de uygulama internet iznini içerir; bunu yalnızca mağaza (abonelik) bağlantısı ve yukarıda anlatılan anonim kullanım sayıları için kullanır, girdiğin verileri göndermek için kullanmaz. Health Connect izinleri (adım, kilo, yağ oranı okuma) yalnızca sen bağlanmayı seçersen, bildirim izni de yalnızca hatırlatıcıları açarsan istenir. Konum, rehber veya mikrofon gibi izinler istenmez.</p>
-  <p>iPhone'da Hafif, Apple Sağlık izinlerini (adım, kilo, yağ oranı okuma) yalnızca sen bağlanmayı seçersen, bildirim iznini yalnızca hatırlatıcıları açarsan ister. İlerleme fotoğrafı çekmek ya da galeriden seçmek istediğinde kamera ve fotoğraf izni sorulur; fotoğraflar yalnızca telefonunda kalır, galerine yalnızca sen kaydet dersen paylaşım görseli eklenir.</p>
+  <p>Android'de uygulama internet iznini içerir; bunu yalnızca mağaza (abonelik) bağlantısı, yukarıda anlatılan anonim kullanım sayıları ve barkodla ürün arama için kullanır, girdiğin verileri göndermek için kullanmaz. Health Connect izinleri (adım, kilo, yağ oranı okuma) yalnızca sen bağlanmayı seçersen, bildirim izni de yalnızca hatırlatıcıları açarsan istenir. Barkod taramada kamerayı Google Play hizmetleri açar; Hafif kamera izni istemez. Konum, rehber veya mikrofon gibi izinler istenmez.</p>
+  <p>iPhone'da Hafif, Apple Sağlık izinlerini (adım, kilo, yağ oranı okuma) yalnızca sen bağlanmayı seçersen, bildirim iznini yalnızca hatırlatıcıları açarsan ister. İlerleme fotoğrafı çekmek, galeriden seçmek ya da barkod okutmak istediğinde kamera ve fotoğraf izni sorulur; barkod okunurken görüntü kaydedilmez; fotoğraflar yalnızca telefonunda kalır, galerine yalnızca sen kaydet dersen paylaşım görseli eklenir.</p>
 
   <h2>Çocuklar</h2>
   <p>Hafif yetişkinlere yönelik bir sağlık takip uygulamasıdır ve 18 yaşından küçükler için tasarlanmamıştır.</p>

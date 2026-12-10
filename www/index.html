@@ -1,4 +1,27 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Günlük koyu kartlar */
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Barkod */
+.dkft button svg{vertical-align:-3px;margin-right:6px;opacity:.85}
+.dkft .bpl,.bscan .bpl{font-style:normal;font-size:11px;color:#FFD9A8;margin-left:4px;vertical-align:2px}
+.bscan{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:var(--protein-soft);color:var(--protein);cursor:pointer}
+.bscan span{flex:1;display:flex;flex-direction:column;gap:2px;color:var(--fg)}.bscan b{font-size:15px}.bscan small{font-size:12.5px;color:var(--muted)}
+.bscan .bpl{flex:none;font-size:11.5px;font-weight:700;color:var(--protein);vertical-align:0}
+.bson{display:flex;flex-direction:column;gap:6px}.bson .eyebrow{margin-bottom:2px}
+.bson button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:14px;background:var(--sunk);cursor:pointer;font-size:14px}
+.bson button b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.bson button>span{flex:none;color:var(--muted);font-size:13px}
+.usb{display:flex;flex-direction:column;gap:14px}
+.uara{display:flex;align-items:center;gap:10px;padding:18px 0 4px;font-size:15px}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--protein-soft);border-top-color:var(--protein);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.ukod{font:500 12.5px ui-monospace,Menlo,monospace;color:var(--muted);letter-spacing:.04em}
+.uhd{display:flex;flex-direction:column;gap:3px}.uhd b{font-size:18px;line-height:1.25}.uhd small{font-size:13.5px;color:var(--muted)}
+.u100{display:flex;align-items:baseline;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--protein-soft)}.u100 span{font-size:14px}.u100 b{font-size:20px;color:var(--protein)}.u100 small{font-size:12.5px;color:var(--muted)}
+.uq{display:flex;flex-direction:column;gap:8px}.uq>label{font-size:13px;font-weight:600;color:var(--muted)}
+.uq .inl{position:relative}.uq .ub{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+.uch{display:flex;flex-wrap:wrap;gap:6px}.uch button{all:unset;padding:7px 11px;border-radius:999px;border:1px solid var(--line);font-size:13px;cursor:pointer}.uch button.on{border-color:var(--protein);color:var(--protein);background:var(--protein-soft)}
+.umsg{margin:0;font-size:14.5px;line-height:1.45}
+.uel{display:flex;flex-direction:column;gap:12px}.uel label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.uel input{font-size:16px;padding:13px 14px}.uq .inl{margin:0}.uq .inl input{flex:1;padding:13px 44px 13px 14px;font-size:16px}
+.uoff{margin:2px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted)}.uoff a{color:inherit}
+@container (max-width:300px){.dkft button{font-size:13.5px}.dkft button svg{display:none}}
+/* Günlük koyu kartlar */
 .dkc{position:relative;border-radius:26px;overflow:hidden;color:#fff;padding:20px 20px 0;background:#0E2A25;box-shadow:0 12px 26px -16px rgba(4,30,26,.55);container-type:inline-size}
 :root[data-hf="dark"] .dkc{background:#123630;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
 .dkc .eb{font:600 12px var(--f-body);letter-spacing:.12em;color:rgba(255,255,255,.62);text-transform:uppercase}
@@ -2544,6 +2567,46 @@ const EN={
 "Bir bardak daha.":"One more glass.",
 "{n} bardak daha.":"{n} more glasses.",
 "Elle gir":"Enter amount",
+"Barkod":"Barcode",
+"Barkodlu ürün":"Scanned product",
+"Barkod numarası":"Barcode number",
+"Bul":"Find",
+"Paketteki çizgilerin altındaki {n} ya da {n} haneli numara.":"The {n}- or {n}-digit number under the bars on the pack.",
+"Ürün aranıyor…":"Looking up product…",
+"Ürün bilgisi:":"Product data:",
+"(ODbL). Gönüllülerce girilir; değeri paketle karşılaştır.":"(ODbL). Added by volunteers; check it against the pack.",
+"protein":"protein",
+"{n} g'da":"per {n} g",
+"{n} ml'de":"per {n} ml",
+"Ne kadar yedin?":"How much did you have?",
+"1 porsiyon":"1 serving",
+"Paketin tamamı":"Whole pack",
+"g protein ekle":"g protein",
+"barkodla":"scanned",
+"Barkod tara":"Scan barcode",
+"Paketli ürünün proteinini otomatik bul":"Get a packaged food's protein automatically",
+"Son taranan":"Recently scanned",
+"Değeri düzelt":"Edit value",
+"Ürün adı":"Product name",
+"{n} g'daki protein (g)":"Protein per {n} g (g)",
+"{n} ml'deki protein (g)":"Protein per {n} ml (g)",
+"ör. Süzme yoğurt":"e.g. Greek yogurt",
+"Paketteki değeri yaz.":"Enter the value from the pack.",
+"İnternete bağlanılamadı. Paketteki değeri yazarsan bu ürünü hatırlarız.":"Couldn't connect. Enter the value from the pack and we'll remember this product.",
+"Bu ürünün protein bilgisi yok. Paketteki değeri bir kez yaz, sonra hatırlarız.":"No protein info for this product. Enter the value from the pack once and we'll remember it.",
+"Bu ürün veritabanında yok. Paketteki değeri bir kez yaz, sonra hatırlarız.":"This product isn't in the database. Enter the value from the pack once and we'll remember it.",
+"Bu üründe protein yok.":"This product has no protein.",
+"Barkod tarayıcı indiriliyor. Birkaç saniye sonra tekrar dene.":"Downloading the barcode scanner. Try again in a few seconds.",
+"Barkod için kamera izni gerekli. Ayarlar'dan açabilirsin.":"Scanning needs camera access. You can turn it on in Settings.",
+"Barkod okunamadı. Numarayı elle yazabilirsin.":"Couldn't read the barcode. You can type the number.",
+"Elle yaz":"Type it",
+"Barkod {n}–{n} haneli olur":"Barcodes have {n}–{n} digits",
+"Miktarı g olarak yaz":"Enter the amount in g",
+"Miktarı ml olarak yaz":"Enter the amount in ml",
+"Bu miktarda proteini {n} g'dan az":"Less than {n} g of protein in this amount",
+"Protein miktarı çok yüksek":"That's too much protein",
+"{n} g'da {n}–{n} g arası bir değer yaz":"Enter a value between {n} and {n} g per {n} g",
+"Aldığın vitamin ve takviyeleri ekle; Hafif zamanında hatırlatsın.":"Add the vitamins and supplements you take; Light will remind you on time.",
 "Su: {n} / {n} ml":"Water: {n} / {n} ml",
 "Su şişesi":"Water bottle",
 "Boş şişeyi doldur":"Fill an empty bottle",
@@ -2580,7 +2643,7 @@ const EN_RE=[
 [/^hatırlatıcı kurulu · sıradaki: (.+)$/,m=>"reminders set · next: "+tx(m[1])],
 [/^yarın (.+), (.+)$/,m=>"tomorrow "+m[1]+", "+tx(m[2])],
 [/^bugün (\S+), (.+)$/,m=>"today "+m[1]+", "+tx(m[2])],
-[/^Son girişi geri al \((.+), (\+?[\d.,]+) g protein\)$/,m=>"Undo last entry ("+tx(m[1])+", "+m[2]+" g protein)"],
+[/^Son girişi geri al \((.+), (\+?[\d.,]+) g protein\)$/,m=>"Undo last entry ("+tx(m[1],1)+", "+m[2]+" g protein)"],
 [/^([\d.,]+) mg · (.+)$/,m=>m[1]+" mg · "+tx(m[2])],
 [/^([\d.,]+) g · (.+)$/,m=>m[1]+" g · "+tx(m[2])],
 ];
@@ -3825,8 +3888,8 @@ function pListHtml(){
   const rows=Object.entries(G).sort((a,b)=>b[1][b[1].length-1][0]-a[1][a[1].length-1][0]);
   const hm=ts=>new Date(ts).toLocaleTimeString(LOC,{hour:"2-digit",minute:"2-digit"});
   const html=rows.slice(0,pAll?99:4).map(([k,xs])=>{const f=foodOf(k),last=xs[xs.length-1],g=xs.reduce((a,x)=>a+x[2],0),n=xs.length;
-    const det=!f?(n>1?n+" giriş":"elle girildi"):f.pick?n+" "+(f.u||"adet"):n>1?(f.d==="1 adet"?n+" adet":n+" × "+f.d):f.d;
-    return `<div class="pli"><span class="ic">${icon(k==="_"?"genel":k,28)}</span><div class="tx"><b>${f?f.n:"Diğer"}</b><small>${det} · ${n>1?"son ":""}${hm(last[0])}</small></div><em>+${ml(g)} g</em><button type="button" class="x" data-pdel="${last[0]}" aria-label="${n>1?"Birini sil":"Sil"}">${n>1?"−":"×"}</button></div>`}).join("");
+    const det=!f?(n>1?n+" giriş":"elle girildi"):f.b?(n>1?n+" giriş":"barkodla"):f.pick?n+" "+(f.u||"adet"):n>1?(f.d==="1 adet"?n+" adet":n+" × "+f.d):f.d;
+    return `<div class="pli"><span class="ic">${icon(k==="_"?"genel":k,28)}</span><div class="tx"><b${f&&f.b?" data-notr":""}>${f?esc(f.n):"Diğer"}</b><small>${det} · ${n>1?"son ":""}${hm(last[0])}</small></div><em>+${ml(g)} g</em><button type="button" class="x" data-pdel="${last[0]}" aria-label="${n>1?"Birini sil":"Sil"}">${n>1?"−":"×"}</button></div>`}).join("");
   return html+(rows.length>4?`<button type="button" class="linkbtn" id="pMore" style="align-self:center;margin-top:6px">${pAll?"Daha az göster":`+${rows.length-4} yiyecek daha`}</button>`:"");
 }
 function pSugg(){
@@ -3839,6 +3902,8 @@ function openProteinSheet(){
   $("#sheetRoot").innerHTML=`<div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="Protein ekle"><div class="grab"></div>
     <header><h2>Protein ekle</h2><button class="del" data-x>Kapat</button></header>
     <div style="display:flex;flex-direction:column;gap:14px">
+      <button type="button" class="bscan" id="sBar">${BAR_I(22)}<span><b>Barkod tara</b><small>Paketli ürünün proteinini otomatik bul</small></span>${PLUS()?"":`<i class="bpl">✦ Plus</i>`}</button>
+      ${urunSon().length?`<div class="bson"><div class="eyebrow">Son taranan</div>${urunSon().map(([c,u])=>`<button type="button" data-urun="${esc(c)}"><b data-notr>${esc(u.n||"Barkodlu ürün")}</b><span><span data-notr>${ml(u.son)} ${u.b}</span> · +${urunG(u,u.son)} g</span></button>`).join("")}</div>`:""}
       <div class="fgrid">${FOODS.map(f=>`<button type="button" data-sfood="${f.k}" style="--fc:${FIC[f.k]}">${icon(f.k,40)}<b>${f.n}</b><span>${f.pick?f.d:f.g+" g"}</span></button>`).join("")}</div>
       <div class="pick" id="barPick" hidden></div>
       <form id="pForm" class="inl"><input id="p-in" inputmode="numeric" placeholder="Başka bir şey: gram yaz" autocomplete="off"><button type="submit">Ekle</button></form>
@@ -3847,6 +3912,8 @@ function openProteinSheet(){
   root.querySelector(".scrim").addEventListener("click",e=>{if(e.target.classList.contains("scrim"))closeSheet()});
   root.querySelector("[data-x]").addEventListener("click",closeSheet);
   const done=(g,k)=>{closeSheet();const geri=addProtein(g,k);if(geri)toast(kayitMsg(`+${g} g protein eklendi`),["Geri al",geri])};
+  $("#sBar").addEventListener("click",()=>{closeSheet();barkodBasla()});
+  root.querySelectorAll("[data-urun]").forEach(b=>b.addEventListener("click",()=>{const c=b.dataset.urun,u=S.urun[c];if(!PLUS()){openPaywall("barkod");return}done(urunG(u,u.son),"b:"+c)}));
   root.querySelectorAll("[data-sfood]").forEach(b=>b.addEventListener("click",()=>{const f=FOODS.find(x=>x.k===b.dataset.sfood);
     if(f.pick){openPick(f);return}done(f.g,f.k)}));
   let pf=null;
@@ -3945,7 +4012,8 @@ const MEALS_ALL=()=>[...MEALS,...MEALS_EN];
 /* widget için her öğüne bir ya da iki emoji */
 const MEAL_E={en_greek:"🥣🫐",en_eggs:"🍳🍞",en_cottage:"🧀🍓",en_oats:"🥣🥛",en_eggmuffin:"🍳🥪",en_chicken:"🍗🥗",en_salmon:"🐟🥦",en_tunasalad:"🐟🥗",en_lentil:"🍲🥣",en_turkey:"🍲🌶️",en_beef:"🥩🍚",en_shrimp:"🍤🥗",en_chsoup:"🍲🍗",en_tofu:"🥢🥦",en_shake:"🥤🍌",en_jerky:"🥩",en_string:"🧀🍎",en_milk:"🥛🥚",en_edamame:"🫛",en_bar:"🍫",menemen:"🍳🧀",omlet:"🍳🧀",sucuklu:"🍳🌭",yulaf:"🥣🍯",lortost:"🥪🧀",haslama:"🥚🥛",tavuksis:"🍗🍚",kofte:"🍖🥗",mercorba:"🍲🥛",fasulye:"🍲🥒",nohut:"🍲🥛",tonsalata:"🐟🥗",somon:"🐟🥦",levrek:"🐟🥗",tavuksote:"🍗🥛",tavukbut:"🍗🥗",etsote:"🥩🥗",ispanak:"🥬🥛",manti:"🥟🥛",lahmacun:"🌯🥛",karniyarik:"🍆🥛",tavukcorba:"🍲🍋",ezogelin:"🍲🥛",ayranyum:"🥛🥚",yogurtbal:"🥣🍯",kefir:"🥛🍓",lordomates:"🧀🍅",shakemuz:"🥤🍌",yesilmer:"🥗🥛"};
 const mealOf=k=>{const m=k&&k.slice(0,2)==="m:"&&MEALS_ALL().find(x=>x.id===k.slice(2));return m?{k,n:m.n,d:m.p,g:m.g}:null};
-const foodOf=k=>FOODS.find(x=>x.k===k)||mealOf(k);
+const urunOf=k=>{const c=k&&k.slice(0,2)==="b:"&&k.slice(2),u=c&&S.urun&&S.urun[c];return c?{k,n:u&&u.n||"Barkodlu ürün",d:u&&u.m||"",g:0,b:1}:null};
+const foodOf=k=>FOODS.find(x=>x.k===k)||mealOf(k)||urunOf(k);
 let mealOff=0;
 function mealPick(rem,off,forceSlot){
   const h=new Date().getHours(),slot=forceSlot||(h<11?"k":h>=21?"a":"o"),cap={k:30,o:40,a:20}[slot],tg=Math.max(10,Math.min(rem,cap));
@@ -4141,6 +4209,82 @@ function dkSetRing(el,f){const g=Math.max(0,Math.min(1,f));el.querySelectorAll("
 function dkVakit(tip,vak){const o=vak.map(v=>[v[0],0]);for(const x of dayRec(GD()).log){if(x[1]!==tip)continue;const h=new Date(x[0]).getHours();const i=vak.findIndex(v=>h<v[1]);o[i<0?vak.length-1:i][1]+=x[2]}return o.filter(v=>v[1]>0)}
 function protSeri(){const pg=pGoal();let n=0,d=today();if(dayRec(d).p<pg)d=addDays(d,-1);for(let i=0;i<400&&dayRec(d).p>=pg;i++){n++;d=addDays(d,-1)}return n}
 function protHafta(){const pg=pGoal();return weekOf(today()).filter(d=>d<=today()&&dayRec(d).p>=pg).length}
+/* ---------- Barkod (Plus). Tarama telefonda yapılır: Android'de Google Play hizmetlerinin tarayıcısı (kamera izni istemez),
+   iPhone'da ML Kit (kamera izni). Ürün bilgisi Open Food Facts'ten gelir; internete giden yalnızca barkod numarasıdır.
+   Bulunan ürün S.urun'da saklanır: aynı ürün ikinci kez internetsiz eklenir. Veritabanında olmayan ürünün değeri bir kez elle yazılır. */
+const BAR_I=(sz=18)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg>`;
+const BKS=()=>NATIVE()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.BarcodeScanner||null;
+const ond=x=>(+x).toLocaleString(LOC,{maximumFractionDigits:1});
+const urunG=(u,q)=>Math.round((u.p||0)*q/100);
+const urunSon=()=>Object.entries(S.urun||{}).filter(([,u])=>u.p>0&&u.son>0&&urunG(u,u.son)>0).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).slice(0,3);
+const barkodTemiz=c=>String(c||"").replace(/\D/g,"");
+async function barkodBasla(){
+  if(!PLUS()){openPaywall("barkod");return}
+  const B=BKS();if(!B){urunSheet(null);return} /* web ve testler: numarayı elle yaz */
+  try{
+    if(!IOS()){const a=await B.isGoogleBarcodeScannerModuleAvailable().catch(()=>({available:true}));
+      if(!a.available){B.installGoogleBarcodeScannerModule().catch(()=>{});toast("Barkod tarayıcı indiriliyor. Birkaç saniye sonra tekrar dene.");return}}
+    else{const p=await B.checkPermissions();if(p.camera!=="granted"){const q=await B.requestPermissions();if(q.camera!=="granted"){toast("Barkod için kamera izni gerekli. Ayarlar'dan açabilirsin.");return}}}
+    const r=await B.scan({formats:["EAN_13","EAN_8","UPC_A","UPC_E"]});
+    const c=barkodTemiz(r&&r.barcodes&&r.barcodes[0]&&(r.barcodes[0].rawValue||r.barcodes[0].displayValue));if(c)urunAc(c);
+  }catch(e){const m=String(e&&e.message||e||"");if(!/cancel/i.test(m))toast("Barkod okunamadı. Numarayı elle yazabilirsin.",["Elle yaz",()=>urunSheet(null)])}
+}
+/* Android: tarayıcı açıkken sistem uygulamayı kapatırsa sonuç uygulama dönünce gelir */
+if(NATIVE()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App){try{window.Capacitor.Plugins.App.addListener("appRestoredResult",ev=>{if(!ev||ev.pluginId!=="BarcodeScanner"||ev.methodName!=="scan"||!ev.success)return;const b=ev.data&&ev.data.barcodes&&ev.data.barcodes[0],c=barkodTemiz(b&&b.rawValue);if(c)setTimeout(()=>urunAc(c),600)})}catch(_){}}
+async function offAra(c){
+  const u=`https://world.openfoodfacts.org/api/v2/product/${c}.json?fields=product_name,product_name_tr,product_name_en,brands,nutriments,serving_quantity,product_quantity,quantity`;
+  const H=NATIVE()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp;let j;
+  if(H){const r=await H.get({url:u,headers:{"User-Agent":"Hafif/2 (mobile app)"},connectTimeout:9000,readTimeout:9000});
+    if(r.status===404)return null;if(r.status!==200)throw new Error("http "+r.status);j=typeof r.data==="string"?JSON.parse(r.data):r.data}
+  else{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),9000);try{const r=await fetch(u,{signal:ac.signal});if(r.status===404)return null;if(!r.ok)throw new Error("http "+r.status);j=await r.json()}finally{clearTimeout(t)}}
+  if(!j||j.status!==1||!j.product)return null;
+  const p=j.product,n=p.nutriments||{},ad=(EN_ON()?(p.product_name_en||p.product_name):(p.product_name_tr||p.product_name))||p.product_name||"";
+  let pr=n.proteins_100g;if(pr==null&&(n.proteins_unit||"g")==="g")pr=n.proteins_100g;
+  const ml_=/\d\s*(ml|cl|l)\b/i.test(p.quantity||"");
+  return {n:String(ad).trim().slice(0,60),m:String(p.brands||"").split(",")[0].trim().slice(0,40),p:pr!=null&&isFinite(+pr)?Math.round(+pr*10)/10:null,
+    por:+p.serving_quantity>0?Math.round(+p.serving_quantity):null,pk:+p.product_quantity>0?Math.round(+p.product_quantity):null,b:ml_?"ml":"g",kay:"off"}
+}
+async function urunAc(c){
+  S.urun=S.urun||{};const eski=S.urun[c];
+  if(eski&&eski.p>0){urunSheet(c,eski);return}
+  urunSheet(c,null,"ara");
+  let u=null,hata=false;try{u=await offAra(c)}catch(_){hata=true}
+  const sh=$("#urunSh");if(sh&&sh.dataset.c!==c||!sh&&$("#sheetRoot").innerHTML)return; /* başka bir sayfa açıldıysa karışma; ekran yenilenip sayfa kapandıysa sonucu yine göster */
+  urunSheet(c,u?Object.assign({},eski||{},u):eski||null,hata?"hata":u&&u.p!=null?"":"yok");
+}
+function urunSheet(c,u,durum){
+  const ilk=!c, bir=u&&u.b||"g";
+  const q0=u&&(u.son||u.por||(u.pk&&u.pk<=250?u.pk:null))||100;
+  const ch=u&&u.p>0?[...new Map([[u.por,"1 porsiyon"],[u.pk,"Paketin tamamı"],[100,""]].filter(([q])=>q>0).map(([q,t])=>[q,t])).entries()]:[];
+  $("#sheetRoot").innerHTML=`<div class="scrim" data-close><div class="sheet" id="urunSh" data-c="${esc(c||"")}" role="dialog" aria-modal="true" aria-label="Barkod"><div class="grab"></div>
+    <header><h2>${ilk?"Barkod numarası":"Barkodlu ürün"}</h2><button class="del" data-x>Kapat</button></header>
+    <div class="usb">${ilk?`<form id="bcForm" class="inl"><input id="bc-in" data-notr inputmode="numeric" placeholder="8690000000000" autocomplete="off" aria-label="Barkod numarası"><button type="submit">Bul</button></form><p class="muted" style="font-size:13px;margin:0">Paketteki çizgilerin altındaki 8 ya da 13 haneli numara.</p>`
+    :durum==="ara"?`<div class="uara"><span class="spin" aria-hidden="true"></span><span>Ürün aranıyor…</span></div><div class="ukod" data-notr>${esc(c)}</div>`
+    :u&&u.p===0&&durum!=="duz"?`<div class="uhd"><b data-notr>${esc(u.n||"Barkodlu ürün")}</b><span class="ukod" data-notr>${esc(c)}</span></div><p class="umsg">Bu üründe protein yok.</p>`
+    :u&&u.p>0&&durum!=="duz"?`<div class="uhd"><b data-notr>${esc(u.n||"Barkodlu ürün")}</b>${u.m?`<small data-notr>${esc(u.m)}</small>`:""}<span class="ukod" data-notr>${esc(c)}</span></div>
+      <div class="u100"><span><b>${ond(u.p)} g</b> protein</span><small>${bir==="ml"?"100 ml'de":"100 g'da"}</small></div>
+      <div class="uq"><label for="uq-in">Ne kadar yedin?</label><div class="inl"><input id="uq-in" inputmode="decimal" value="${q0}" autocomplete="off"><span class="ub">${bir}</span></div>
+        ${ch.length?`<div class="uch">${ch.map(([q,t])=>`<button type="button" data-uq="${q}"${q===q0?' class="on"':""}>${t?`<span>${t}</span> · `:""}<span data-notr>${q} ${bir}</span></button>`).join("")}</div>`:""}</div>
+      <button type="button" class="btn" id="uAdd" style="background:var(--protein)">+ <span id="uG">${urunG(u,q0)}</span> g protein ekle</button>
+      ${u.kay==="el"?`<button type="button" class="linkbtn" id="uDuz" style="align-self:center">Değeri düzelt</button>`:""}`
+    :`<p class="umsg">${durum==="duz"?"Paketteki değeri yaz.":durum==="hata"?"İnternete bağlanılamadı. Paketteki değeri yazarsan bu ürünü hatırlarız.":u?"Bu ürünün protein bilgisi yok. Paketteki değeri bir kez yaz, sonra hatırlarız.":"Bu ürün veritabanında yok. Paketteki değeri bir kez yaz, sonra hatırlarız."}</p>
+      <form id="uElForm" class="uel"><label>Ürün adı<input id="ue-n" value="${esc(u&&u.n||"")}" maxlength="60" placeholder="ör. Süzme yoğurt" autocomplete="off"></label>
+        <label>${bir==="ml"?"100 ml'deki protein (g)":"100 g'daki protein (g)"}<input id="ue-p" inputmode="decimal" value="${u&&u.p!=null?ond(u.p):""}" autocomplete="off" placeholder="ör. 8,5"></label>
+        <button type="submit" class="btn" style="background:var(--protein)">Kaydet</button></form>`}
+    <p class="uoff">Ürün bilgisi: <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener" data-notr>Open Food Facts</a> (ODbL). Gönüllülerce girilir; değeri paketle karşılaştır.</p>
+    </div></div></div>`;
+  const root=$("#sheetRoot");
+  root.querySelector(".scrim").addEventListener("click",e=>{if(e.target.classList.contains("scrim"))closeSheet()});
+  root.querySelector("[data-x]").addEventListener("click",closeSheet);
+  const f=$("#bcForm");if(f){$("#bc-in").focus();f.addEventListener("submit",e=>{e.preventDefault();const v=barkodTemiz($("#bc-in").value);if(v.length<8||v.length>14){toast("Barkod 8–14 haneli olur");return}urunAc(v)})}
+  const qi=$("#uq-in");if(qi){const up=()=>{const q=num(qi.value);$("#uG").textContent=q>0?urunG(u,q):0;root.querySelectorAll("[data-uq]").forEach(b=>b.classList.toggle("on",+b.dataset.uq===q))};
+    qi.addEventListener("input",up);root.querySelectorAll("[data-uq]").forEach(b=>b.addEventListener("click",()=>{qi.value=b.dataset.uq;up()}));
+    $("#uAdd").addEventListener("click",()=>{const q=num(qi.value),g=q>0?urunG(u,q):0;if(!(q>0&&q<=3000)){toast("Miktarı "+bir+" olarak yaz");return}if(!(g>=1)){toast("Bu miktarda proteini 1 g'dan az");return}if(g>300){toast("Protein miktarı çok yüksek");return}
+      S.urun[c]=Object.assign({},u,{son:q,t:Date.now()});closeSheet();addProtein(g,"b:"+c)})}
+  const d=$("#uDuz");if(d)d.addEventListener("click",()=>urunSheet(c,Object.assign({},u),"duz"));
+  const ef=$("#uElForm");if(ef){ef.addEventListener("submit",e=>{e.preventDefault();const p=num($("#ue-p").value);if(!(p>0&&p<=100)){toast("100 g'da 0–100 g arası bir değer yaz");return}
+    const n=$("#ue-n").value.trim().slice(0,60);S.urun[c]=Object.assign({b:"g"},u||{},{n:n||(u&&u.n)||"",p:Math.round(p*10)/10,kay:"el",t:Date.now()});save();urunSheet(c,S.urun[c])})}
+}
 function protCard(fromP){
   const r=dayRec(GD()),pg=pGoal(),p=fromP!=null?fromP:r.p,done=r.p>=pg,rem=Math.max(0,Math.round(pg-r.p));
   let txt="";if(done){const s=protSeri(),h=protHafta();txt=`<span>${h>1?`Bu hafta ${h}. kez.`:"Bu haftanın ilki."}</span>${s>1?` <span>Seri: ${s} gün.</span>`:""}`}
@@ -4152,7 +4296,7 @@ function protCard(fromP){
       <div class="dktx">${done?`<div class="k ok">Halka kapandı</div>`:`<div class="k"><b>${ml(rem)}</b><small>g kaldı</small></div>`}${txt?`<p>${txt}</p>`:""}
         ${vk.length?`<div class="dkml">${vk.map(([n,v])=>`<span>${n}<b>${ml(v)} g</b></span>`).join("")}</div>`:""}</div></div>
     ${done?"":`<div class="dkmeals">${mealSec()}</div>`}
-    <div class="dkft"><button type="button" id="pOpen">Protein ekle</button><button type="button" id="pListBtn" aria-expanded="${pAcik}">Kayıtlar${pItems().length?` · ${pItems().length}`:""}</button></div>
+    <div class="dkft"><button type="button" id="pOpen">Protein ekle</button><button type="button" id="pBar">${BAR_I(17)}<span>Barkod</span>${PLUS()?"":`<i class="bpl" aria-hidden="true">✦</i>`}</button><button type="button" id="pListBtn" aria-expanded="${pAcik}">Kayıtlar${pItems().length?` · ${pItems().length}`:""}</button></div>
     <div class="dklist" id="pList"${pAcik?"":" hidden"}>${pListHtml()}</div>
   </div>`;
 }
@@ -4160,7 +4304,7 @@ let pAcik=false;
 function bindProt(){
   const c=$("#todayCard");if(!c)return;
   c.querySelectorAll("[data-food]").forEach(b=>b.addEventListener("click",()=>{const f=FOODS.find(x=>x.k===b.dataset.food);addProtein(fG(f),f.k)}));
-  $("#pOpen").addEventListener("click",openProteinSheet);bindMeals();
+  $("#pOpen").addEventListener("click",openProteinSheet);$("#pBar").addEventListener("click",barkodBasla);bindMeals();
   $("#pListBtn").addEventListener("click",()=>{pAcik=!pAcik;$("#pList").hidden=!pAcik;$("#pListBtn").setAttribute("aria-expanded",pAcik)});
   bindPDel();
 }
@@ -6712,7 +6856,7 @@ function sayFark(){try{if(!loaded||!S.profile.onboarded)return;const y=sayAnlik(
   gun(O.sp,y.sp,"takviye");yeni(O.m,y.m,k=>say("kayit",{tur:"olcu",gecmis:gm(k)}));gun(O.se,y.se,"yan_etki");gun(O.ap,y.ap,"istah");
   yeni(O.ph,y.ph,k=>say("kayit",{tur:"foto",gecmis:gm(k)}));gun(O.no,y.no,"not");gun(O.ex,y.ex,"egzersiz");sayOnceki=y}catch(_){}}
 function sayBildirim(a){try{const n=a.notification||{},id=+n.id;let g=SAY_BILDIRIM(id);if(!g&&id>=9000&&id<9900)g=SAY_TUR_GRUP[n.actionTypeId]||null;if(g)say("bildirim_dokunus",{grup:g})}catch(_){}}
-function sayOdeme(src){return src==="trialSoon"||src==="trialEnd"||src==="onboarding"?src:src==="kilit"||src==="pdf"||src==="foto"?"kilit":src==="bf"?"bant":src==="ayarlar"?"ayarlar":"diger"}
+function sayOdeme(src){return src==="trialSoon"||src==="trialEnd"||src==="onboarding"?src:src==="kilit"||src==="pdf"||src==="foto"||src==="barkod"?"kilit":src==="bf"?"bant":src==="ayarlar"?"ayarlar":"diger"}
 /* "Bugün" kartı yuvasında eski kullanıcılara bir kez: anonim sayım bilgisi (× ya da 3 farklı günde görüldükten sonra çıkmaz) */
 function sayKart(){const P=S.profile;if(!P.onboarded||P.sayimNotu||P.sayimKartX||!sayAcik())return "";const G=P.sayimKartG||[];
   if(!G.includes(today())){if(G.length>=3)return "";P.sayimKartG=[...G,today()];save()}

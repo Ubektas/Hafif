@@ -1,1 +1,2 @@
 "CFBundleDisplayName" = "Light";
+"NSCameraUsageDescription" = "Light uses the camera to take progress photos and to read barcodes on packaged foods. Photos stay on this phone; no image is saved while scanning.";

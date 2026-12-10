@@ -1,1 +1,2 @@
 "CFBundleDisplayName" = "Hafif";
+"NSCameraUsageDescription" = "İlerleme fotoğrafı çekmek ve paketli ürünlerin barkodunu okumak için. Fotoğraflar yalnızca bu telefonda kalır; barkod okunurken görüntü kaydedilmez.";

@@ -27,10 +27,10 @@ a{color:var(--accent)}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V12a8 8 0 0 1 8-8h6v6a8 8 0 0 1-8 8H7"/><path d="M9 15l6-6"/></svg>
     <h1>Light – Privacy Policy</h1>
   </header>
-  <p class="muted">Light - Weight &amp; GLP-1 Tracker (Hafif in Turkish) · Last updated: December 9, 2026 · <a href="../">Türkçe</a></p>
+  <p class="muted">Light - Weight &amp; GLP-1 Tracker (Hafif in Turkish) · Last updated: December 10, 2026 · <a href="../">Türkçe</a></p>
 
   <div class="card">
-    <strong>In short:</strong> The health data you enter (weight, dose, medication, side effects, measurements, nutrition, photos, notes) is stored only on your own phone; it is never sent to any server and never shared with anyone. There is no account. To understand which features of the app are used, we keep <a href="#statistics">anonymous usage statistics</a>, which you can turn off; they contain no health data and nothing that identifies you.
+    <strong>In short:</strong> The health data you enter (weight, dose, medication, side effects, measurements, nutrition, photos, notes) is stored only on your own phone; it is never sent to any server and never shared with anyone. There is no account. To understand which features of the app are used, we keep <a href="#statistics">anonymous usage statistics</a>, which you can turn off; they contain no health data and nothing that identifies you. When you scan a barcode, only the barcode number goes to <a href="#barcode">Open Food Facts</a> to look up the product.
   </div>
 
   <h2>What data do you enter?</h2>
@@ -80,6 +80,10 @@ a{color:var(--accent)}
   <p>If you buy Light Plus, payment is handled entirely by the store: Google Play on Android, the App Store on iPhone. Only Google or Apple sees your card and payment details. Light learns whether your subscription is active from the store on your phone and keeps this information only on your device. Your purchase information is not sent to any server of ours.</p>
   <p>Where a free trial is offered, the trial is also handled by the store: you won't be charged during the trial, and the subscription starts automatically when it ends unless you cancel before then. You can cancel at any time: on Android in Google Play → Subscriptions, on iPhone in Settings → [your name] → Subscriptions. On iPhone, the subscription renews automatically unless canceled at least 24 hours before the end of the current period, and payment is charged to your Apple account.</p>
 
+  <h2 id="barcode">Barcode scanning (Light Plus)</h2>
+  <p>When you scan the barcode of a packaged food, the barcode image is decoded on your phone; the image is never saved or sent. On Android, the scanning screen is provided by Google Play services (Light does not ask for camera permission); on iPhone, scanning runs on your phone with Google's ML Kit library and the camera permission is requested. Google may collect technical information about the device and the library's use (e.g. device model, OS version, performance metrics) to operate and improve ML Kit; this is subject to Google's terms and never includes your health data.</p>
+  <p>To find the product's name and protein, only the scanned <strong>barcode number</strong> is sent over an encrypted connection (HTTPS) to the open product database <a href="https://world.openfoodfacts.org/">Open Food Facts</a>. The request contains no weight, protein amounts or any other personal information; Open Food Facts sees your IP address while connecting and is subject to its own <a href="https://world.openfoodfacts.org/privacy">privacy policy</a>. The product details found are stored on your phone, so scanning the same product again does not use the internet. A value you enter for a product missing from the database stays only on your phone; it is not sent to Open Food Facts.</p>
+
   <h2 id="statistics">Anonymous usage statistics</h2>
   <p>To improve Light, we want to see how the app is used, only as counts: how many people finish setup, turn on reminders, come back the next day and use which features. For this, the app keeps the following on your phone and sends it in batches to our own server:</p>
   <ul>
@@ -92,7 +96,7 @@ a{color:var(--accent)}
   <p><strong>Turning it off:</strong> If you turn off Settings → Privacy → "Anonymous usage statistics", the counts waiting on your phone are deleted and nothing is sent from then on. You can turn it back on at any time.</p>
 
   <h2>Who do we share data with?</h2>
-  <p>No one. Light contains no advertising, tracking or crash reporting tools and no third-party analytics software (SDKs); no data is transferred to third-party services. The anonymous counts above go only to our own server.</p>
+  <p>No one. Light contains no advertising, tracking or crash reporting tools and no third-party analytics software (SDKs). Your health data is never transferred to any third party. The anonymous counts above go only to our own server. The one exception is barcode scanning: only when you scan a barcode, the barcode number goes to Open Food Facts, and scanning uses Google's ML Kit library (see "Barcode scanning" above).</p>
   <p>From time to time the app may show the store's own review prompt (Google Play or the App Store). This prompt is provided by the store; your Light data is not shared with it.</p>
 
   <h2>Exporting and sharing</h2>
@@ -107,8 +111,8 @@ a{color:var(--accent)}
   <p>Settings → "Send feedback" opens the email app on your phone; the subject line contains only the app version and platform, and none of your health data is added. If you choose to send the email, we use your email address and what you write only to reply to you.</p>
 
   <h2>Permissions</h2>
-  <p>On Android, the app includes the internet permission; it uses it only for the store (subscription) connection and the anonymous usage counts described above, never to send the data you enter. Health Connect permissions (reading steps, weight, body fat) are requested only if you choose to connect, and the notification permission only if you turn on reminders. Permissions such as location, contacts or microphone are never requested.</p>
-  <p>On iPhone, Light requests Apple Health permissions (reading steps, weight, body fat) only if you choose to connect, and the notification permission only if you turn on reminders. When you want to take a progress photo or choose one from your library, camera and photo permissions are requested; photos stay only on your phone, and a share image is added to your library only if you choose to save it.</p>
+  <p>On Android, the app includes the internet permission; it uses it only for the store (subscription) connection, the anonymous usage counts described above and looking up scanned products, never to send the data you enter. Health Connect permissions (reading steps, weight, body fat) are requested only if you choose to connect, and the notification permission only if you turn on reminders. For barcode scanning, the camera is opened by Google Play services; Light does not ask for camera permission. Permissions such as location, contacts or microphone are never requested.</p>
+  <p>On iPhone, Light requests Apple Health permissions (reading steps, weight, body fat) only if you choose to connect, and the notification permission only if you turn on reminders. When you want to take a progress photo, choose one from your library or scan a barcode, camera and photo permissions are requested; no image is saved while scanning; photos stay only on your phone, and a share image is added to your library only if you choose to save it.</p>
 
   <h2>Children</h2>
   <p>Light is a health tracking app for adults and is not designed for anyone under 18.</p>

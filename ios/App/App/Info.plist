@@ -36,7 +36,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>İlerleme fotoğrafı ve adım kartı için fotoğraf çekebilirsin. Fotoğraflar yalnızca bu telefonda kalır.</string>
+	<string>İlerleme fotoğrafı çekmek ve paketli ürünlerin barkodunu okumak için. Fotoğraflar yalnızca bu telefonda kalır; barkod okunurken görüntü kaydedilmez.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Hafif, günlük adımlarını, kilonu ve vücut yağ oranını Apple Sağlık'tan okuyarak ilerlemeni gösterir. Veriler yalnızca bu telefonda kalır.</string>
 	<key>NSHealthUpdateUsageDescription</key>
