@@ -7325,7 +7325,7 @@ function pwOffer(k){const st=IAP();if(!st)return null;
   const all=pr.offers.filter(o=>o.id===PLUS_ID+"@"+k||o.id.startsWith(PLUS_ID+"@"+k+"@"));
   return all.find(o=>o.pricingPhases[0]&&o.pricingPhases[0].paymentMode==="FreeTrial"&&o.canPurchase!==false)||all.find(o=>o.id===PLUS_ID+"@"+k)||all[0]||null}
 /* İngilizce: 3 aylık plan yok; mağaza fiyatı gelmezse bölgeye göre yedek fiyat */
-const PLANS_EN={aylik:{US:"$7.99",GB:"£6.99",EU:"€7.99"},yillik:{US:"$39.99",GB:"£34.99",EU:"€39.99"}};
+const PLANS_EN={aylik:{US:"$7.99",GB:"£6.99",EU:7.99},yillik:{US:"$39.99",GB:"£34.99",EU:39.99}};
 /* Türkiye dışı ödeme ekranı metinleri (mağaza kuralı gereği sabit, data-notr) */
 const PWT_S={
  en:{try:"Try {AD} Plus<br>free for {d} days.",start:"Start your {d}-day free trial",get:"Get {AD} Plus",then:"Then {p}/{per}. Cancel anytime.",now:"{p}/{per}. Cancel anytime.",free:"Free for {d} days, then {p} per {per}. ",month:"month",year:"year",pm:" / month",
@@ -7338,7 +7338,8 @@ const PWT_S={
   ios:"El pago se carga a tu ID de Apple. La suscripción se renueva automáticamente salvo que la canceles al menos 24 horas antes del final del periodo actual. Gestiónala o cancélala en Ajustes → ID de Apple → Suscripciones.",and:"La suscripción se renueva automáticamente salvo que la canceles. Gestiónala o cancélala cuando quieras en Google Play → Suscripciones."}};
 const PWT=(k,o={})=>(PWT_S[I18.lang]||PWT_S.en)[k].replace(/\{(\w+)\}/g,(m,x)=>x==="AD"?AD():o[x]!=null?o[x]:m);
 const pwPlans=()=>CEV()?PLANS.filter(P=>P.k!=="uc-aylik"):PLANS;
-const pwYedek=P=>CEV()&&PLANS_EN[P.k]?PLANS_EN[P.k][EN_ON()?(I18.reg==="US"?"US":"GB"):"EU"]:P.p;
+const pwEur=v=>v.toLocaleString(LOC,{style:"currency",currency:"EUR"});
+const pwYedek=P=>{if(!(CEV()&&PLANS_EN[P.k]))return P.p;const v=PLANS_EN[P.k][EN_ON()?(I18.reg==="US"?"US":"GB"):"EU"];return typeof v==="number"?pwEur(v):v};
 function pwTrialGun(o){const ph=o&&o.pricingPhases[0];if(!ph||ph.paymentMode!=="FreeTrial")return 0;const m=/P(\d+)([DWM])/.exec(ph.billingPeriod||"");return m?+m[1]*(m[2]==="W"?7:m[2]==="M"?30:1):7}
 /* İngilizce yeni kurulum: mağazada yıllık deneme teklifi (3 gün) varsa kartlı mağaza denemesi (uygulama içi 7 gün yerine) */
 const kartUygun=()=>CEV()&&NATIVE()&&pwTrialGun(pwOffer("yillik"))>0;
@@ -7350,7 +7351,7 @@ function pwSave(P,last){const m=pwOffer("aylik"),ml=m&&m.pricingPhases[m.pricing
 function pwPlansHtml(){
   return pwPlans().map(P=>{const o=pwOffer(P.k),last=o&&o.pricingPhases[o.pricingPhases.length-1],price=last?last.price:pwYedek(P),tr=pwTrial(o),sub=pwSave(P,last);
     let per=P.m;if(last&&P.mo>1&&last.priceMicros)per=(last.priceMicros/1e6/P.mo).toLocaleString(LOC,{style:"currency",currency:last.currency||"TRY"})+(CEV()?PWT("pm"):" / ay");
-    else if(!last&&CEV()){const s=pwYedek(P);per=P.mo===1?PWT("pm").trim():s.charAt(0)+(Math.floor(parseFloat(s.slice(1))/P.mo*100)/100).toFixed(2)+PWT("pm")}
+    else if(!last&&CEV()){const s=pwYedek(P);const e=EN_ON()?null:PLANS_EN[P.k]&&PLANS_EN[P.k].EU;per=P.mo===1?PWT("pm").trim():typeof e==="number"?pwEur(Math.floor(e/P.mo*100)/100)+PWT("pm"):s.charAt(0)+(Math.floor(parseFloat(s.slice(1))/P.mo*100)/100).toFixed(2)+PWT("pm")}
     const bdg=P.best?`EN AVANTAJLI${tr?" · "+tr.toLocaleUpperCase("tr-TR"):""}`:tr?tr.toLocaleUpperCase("tr-TR"):"";
     const old=P.k==="yillik"&&bfGoster()&&last&&last.priceMicros&&(last.currency||"TRY")==="TRY"&&last.priceMicros/1e6<BF.eski-0.005;
     return `<button type="button" class="pwp" role="radio" data-pw="${P.k}" aria-checked="${P.k===pwSel}">${bdg?`<span class="bdg">${bdg}</span>`:""}<span class="rd"></span><span><b>${P.n}</b><small>${sub}</small></span><span class="pr">${old?`<s class="bfold">${BF.eskiTx}</s>`:""}<b>${price}</b><small>${per}</small></span></button>`}).join("");
