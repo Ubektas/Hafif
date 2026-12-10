@@ -460,7 +460,7 @@ input[type=range].wr::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
 .gpast{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--accent-soft);color:var(--head);border-radius:16px;padding:10px 12px;font-size:13.5px}
 .gpast span{display:flex;align-items:center;gap:6px;min-width:0}.gpast span svg{flex:none;color:var(--accent)}.gpast button{flex:none;border:0;border-radius:99px;background:var(--accent);color:var(--accent-ink);font:700 12.5px var(--f-body);padding:6px 12px;cursor:pointer}
 .bmis{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 0;border-top:1px solid var(--line);font-size:14px}.bmis b{font:700 18px var(--f-display);color:var(--head)}
-.kflat{display:flex;flex-direction:column;gap:16px}.kflat .card{background:none;box-shadow:none;border:0;padding:0;border-radius:0}.kflat>.card+.card,.kflat #compWrap+.card{border-top:1px solid var(--line);padding-top:16px}.kmf [data-kmfp] .card>div:first-child h2{display:none}
+.kflat{display:flex;flex-direction:column;gap:16px}.kflat .card{background:none;box-shadow:none;border:0;padding:0;border-radius:0}.kflat>.card+.card,.kflat .compa+.card{border-top:1px solid var(--line);padding-top:16px}.kmf [data-kmfp] .card>div:first-child h2{display:none}
 .bmigo{flex:1;display:flex;align-items:center;justify-content:space-between;border:0;background:none;font:600 14px var(--f-body);color:var(--accent);cursor:pointer;padding:0}.bmigo svg{width:16px;height:16px}
 .ob4opt{border:1px solid var(--line);border-radius:14px;padding:4px 12px 10px;margin-top:6px}.ob4opt summary{cursor:pointer;font:600 14px var(--f-body);padding:8px 0;color:var(--fg)}
 /* Black Friday bandı ve ödeme ekranı etiketi */
@@ -724,6 +724,11 @@ input,select{border-radius:13px;background:var(--sunk);border-color:transparent;
 input:focus{background:var(--surface);border-color:var(--accent);outline:none}
 @media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dasharray:none;stroke-dashoffset:0}.fade,.pop2,.gb,.enter>*{animation:none}}
 
+.compa .ca-big{font-family:var(--f-display);font-weight:700;font-size:40px;letter-spacing:-.03em;line-height:1;margin-top:16px;color:var(--fg)}.compa .ca-big small{font-family:var(--f-body);font-size:15px;font-weight:500;color:var(--muted);margin-left:5px;letter-spacing:0}
+.compa .ca-bar{display:flex;gap:3px;height:12px;margin:14px 0 12px}.compa .ca-bar i{display:block;border-radius:7px;min-width:6px;background:var(--accent)}.compa .ca-bar i+i{background:var(--protein)}
+.compa .ca-leg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.compa .ca-bar+.ca-leg{margin-top:0}.compa .ca-leg div{background:var(--sunk);border-radius:14px;padding:10px 12px;min-width:0}
+.compa .ca-leg span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}.compa .ca-leg span i{width:8px;height:8px;border-radius:50%;background:var(--accent)}.compa .ca-leg div+div span i{background:var(--protein)}
+.compa .ca-leg b{display:block;font-size:16px;font-weight:700;margin-top:2px;color:var(--fg)}
 #compWrap{touch-action:pan-y}
 .comp .hdots{margin-top:2px}
 .chalka{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center}
@@ -2759,6 +2764,9 @@ const EN={
 "Şimdi":"Now",
 "Yağdan":"From fat",
 "verilen kilonun":"of the weight lost",
+"akıllı tartı":"smart scale",
+"kg verdin":"kg lost",
+"kg aldın":"kg gained",
 "Kas kütlesi":"Muscle mass",
 "{d} tarihinde {n} kg":"{n} kg on {d}",
 "İlk ölçüm":"First reading",
@@ -3626,7 +3634,7 @@ function vOzetMain(){
 function musCard(){
   const m=sortedW().filter(x=>x.mus!=null); if(!m.length) return "";
   const A=m[0],B=m[m.length-1],d=B.mus-A.mus;
-  return `<div class="card musc"><div><span class="eyebrow" style="color:var(--fat)">Kas kütlesi</span><div class="musv">${kg(B.mus)}<small>kg</small></div><span class="muted" style="font-size:12.5px">${m.length>1?`${fmtShort(A.date)} tarihinde ${kg(A.mus)} kg`:"İlk ölçüm · "+fmtShort(B.date)}</span></div>
+  return `<div class="card musc"><div><span class="eyebrow">Kas kütlesi</span><div class="musv">${kg(B.mus)}<small>kg</small></div><span class="muted" style="font-size:12.5px">${m.length>1?`${fmtShort(A.date)} tarihinde ${kg(A.mus)} kg`:"İlk ölçüm · "+fmtShort(B.date)}</span></div>
     ${m.length>1?`<span class="dchip ${d>0?"down":d<0?"up":""}">${sgn(d)} kg</span>`:""}
     ${m.length>1&&d<0?`<p class="muted" style="margin:0;font-size:12.5px;flex-basis:100%">Kilo verirken kası korumak için proteinini hedefte tut ve haftada birkaç gün direnç egzersizi yap.</p>`:""}</div>`;
 }
@@ -3660,8 +3668,14 @@ function bindEx(){
 function compCard(){
   const fw=sortedW().filter(x=>x.fat!=null); if(fw.length<2) return musCard();
   const A=fw[0],B=fw[fw.length-1], fA=A.kg*A.fat/100, fB=B.kg*B.fat/100;
-  const dKg=A.kg-B.kg, dFat=fA-fB, dLean=dKg-dFat, share=dKg>0?Math.max(0,Math.min(100,dFat/dKg*100)):null;
-  const mu=musCard();return mu?`<div class="card kflat"><div id="compWrap">${compHtml({A,B,fA,fB,dKg,dFat,dLean,share})}</div>${mu}</div>`:`<div id="compWrap">${compHtml({A,B,fA,fB,dKg,dFat,dLean,share})}</div>`;
+  const dKg=A.kg-B.kg, dFat=fA-fB, dLean=dKg-dFat;
+  const sg=v=>(v>=0?"−":"+")+p1w(Math.abs(v));
+  const ok=dKg>0&&dFat>=0&&dLean>=0, sf=ok?Math.round(dFat/dKg*100):null;
+  const c=`<div class="compa"><h2>Vücut kompozisyonu</h2><span class="muted" style="font-size:12.5px">${fmtShort(A.date)} – ${fmtShort(B.date)} · akıllı tartı</span>
+    <div class="ca-big num">${sg(dKg)}<small>kg ${dKg>=0?"verdin":"aldın"}</small></div>
+    ${ok?`<div class="ca-bar" aria-hidden="true"><i style="flex:${sf}"></i><i style="flex:${100-sf}"></i></div>`:""}
+    <div class="ca-leg"><div><span><i></i>Yağ</span><b class="num">${sg(dFat)} kg${ok?` · %${sf}`:""}</b></div><div><span><i></i>Yağsız</span><b class="num">${sg(dLean)} kg${ok?` · %${100-sf}`:""}</b></div></div></div>`;
+  const mu=musCard();return `<div class="card${mu?" kflat":""}">${c}${mu||""}</div>`;
 }
 /* Özet: bugünün halkaları (protein, su, takviye) */
 function todayRings(){

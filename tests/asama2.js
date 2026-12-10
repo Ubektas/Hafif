@@ -202,8 +202,8 @@ const ozetSira = p => p.evaluate(() => [...document.querySelector('#view section
     ok('Kilo: boy yoksa "Boyunu gir, BMI\'ni görelim"', (await metin(p, '.bmis')).includes("Boyunu gir")); await ctx.close(); }
   { const S = uzun(); S.weights[1].fat = 40; S.weights[S.weights.length - 1].fat = 30;
     const { p, ctx } = await ac(b, { S, health: true, abone: true }); await p.click('.tab[data-tab="kilo"]'); await p.waitForTimeout(500);
-    const t = await p.evaluate(() => { const x = [...document.querySelectorAll('#view svg text')].find(e => /78,9 kg/.test(e.textContent)); if (!x) return null; const r = x.getBBox(), sv = x.ownerSVGElement.viewBox.baseVal; return { txt: x.textContent, x: r.x, w: r.width, sv: sv.width }; });
-    ok('vücut kompozisyonu: "Şimdi 78,9 kg" kesilmeden yazılıyor', t && t.txt === '78,9 kg' && t.x >= 0 && t.x + t.w <= t.sv + 1, t); await ctx.close(); }
+    const t = await p.evaluate(() => { const c = document.querySelector('#view .compa'); if (!c) return null; const r = c.getBoundingClientRect(); return { big: c.querySelector('.ca-big').textContent, bar: c.querySelectorAll('.ca-bar i').length, leg: [...c.querySelectorAll('.ca-leg b')].map(e => e.textContent), tasma: [...c.querySelectorAll('*')].some(e => { const q = e.getBoundingClientRect(); return q.right > r.right + 1 || q.left < r.left - 1; }) }; });
+    ok('vücut kompozisyonu: verilen kilo, yağ/yağsız payı tek çubukta, taşma yok', t && /kg verdin/.test(t.big) && t.bar === 2 && t.leg.length === 2 && /%/.test(t.leg[0]) && !t.tasma, t); await ctx.close(); }
 
   // 10) Karanlık tema, 360 px, Plus abonesi
   for (const [ad, o] of [['karanlık', { koyu: 1 }], ['360 px', { w: 360 }], ['Plus abonesi', { abone: true }]]) {
