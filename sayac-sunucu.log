@@ -1,0 +1,24 @@
+
+ ⛅️ wrangler 4.173.1
+────────────────────
+Your Worker has access to the following bindings:
+Binding                               Resource                  Mode
+env.DB (hafif-sayac)                  D1 Database               local
+env.APPLE_PT ("129732609")            Environment Variable      local
+env.OKUMA_ANAHTARI ("(hidden)")       Environment Variable      local
+
+Using custom certificate at  /tmp/sayac/sv.key
+⎔ Starting local server...
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mScheduled Workers are not automatically triggered during local development.[0m
+
+  To manually trigger a scheduled event, run:
+    curl "http://127.0.0.1:8787/cdn-cgi/local/scheduled"
+  For more details, see [4mhttps://developers.cloudflare.com/workers/configuration/cron-triggers/#test-cron-triggers-locally[0m
+
+
+[wrangler:info] Ready on https://127.0.0.1:8787
+[wrangler:info] POST /v1/o 200 OK (37ms)
+[wrangler:info] POST /v1/o 200 OK (5ms)
+[wrangler:info] POST /v1/o 200 OK (14229ms)
+[wrangler:info] GET /v1/rapor 200 OK (537ms)
+[wrangler:info] GET /v1/rapor 200 OK (9ms)
