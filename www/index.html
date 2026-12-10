@@ -27,6 +27,14 @@
 .dkchips button b{color:#FFD9A8;font-weight:700}
 .dklist{margin:0 -20px;padding:6px 20px 14px;background:rgba(0,0,0,.14);display:flex;flex-direction:column;gap:2px}
 .dklist .pli{color:#fff}.dklist .pli small,.dklist .pempty2{color:rgba(255,255,255,.6)}.dklist .pli em{color:#FFD9A8}.dklist .pli .x{color:rgba(255,255,255,.7);background:rgba(255,255,255,.08)}.dklist .linkbtn{color:#9FF0D6}
+.dkmeals{margin:16px -20px 0;padding:14px 20px 4px;border-top:1px solid rgba(255,255,255,.1)}
+.dkmeals .meals{margin:0;gap:7px}
+.dkmeals .mealh .eyebrow{color:#FFD9A8!important}
+.dkmeals .mealh .linkbtn{color:rgba(255,255,255,.75);text-decoration-color:rgba(255,255,255,.35)}
+.dkmeals .meal{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#fff;box-shadow:none}
+.dkmeals .meal b{color:#fff}.dkmeals .meal small{color:rgba(255,255,255,.58)}.dkmeals .meal em{color:#FFD9A8}
+.dkmeals .meal:active{background:rgba(255,255,255,.1)}
+.dkmeals .muted{color:rgba(255,255,255,.5)!important}
 /* su şişesi */
 .dkbtl{position:relative;height:236px;aspect-ratio:270/884;flex:none;margin:-6px 18px -10px 22px;--top:calc(93.3% - 68.1% * var(--f))}
 .dkbtl img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
@@ -3965,7 +3973,7 @@ function bindMeals(){
 function vGunluk(){
   const sp=supps().length;
   const past=GD()!==today();
-  return `<section>${past?`<div class="gpast"><span>${UI_I(UIC.takvim||'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',16)}<b>${esc(gunBaslik(GD()))}</b> gösteriliyor</span><button type="button" data-gun="bugun">Bugüne dön</button></div>`:""}${protCard()}<div class="card">${mealSec()}</div>${waterCard()}
+  return `<section>${past?`<div class="gpast"><span>${UI_I(UIC.takvim||'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',16)}<b>${esc(gunBaslik(GD()))}</b> gösteriliyor</span><button type="button" data-gun="bugun">Bugüne dön</button></div>`:""}${protCard()}${waterCard()}
     <div id="secSupp" class="gsupp">${sp?suppCard():`<div class="card empty"><h2>Takviyeler</h2><p class="muted" style="margin:0">Aldığın vitamin ve takviyeleri ekle; Hafif zamanında hatırlatsın.</p><button type="button" class="btn suppadd" data-suppadd>Takviye ekle</button></div>`}</div>
     <div class="card"><span class="eyebrow">Son 7 gün</span><div class="wk2" id="week" style="margin-top:8px">${weekHtml()}</div><button class="linkbtn" id="undo" hidden>${undoText()}</button></div></section>`;
 }
@@ -4111,7 +4119,7 @@ function setWAmt(v){
 }
 function bindToday(){
   if(!$("#todayCard"))return;
-  bindProt();bindMeals();bindWater();dkCol();
+  bindProt();bindWater();dkCol();
   const u=$("#undo");if(u)u.addEventListener("click",undoLast);
 }
 /* ---------- Günlük: koyu kartlar (protein halkası, su şişesi, takviye takvimi) ---------- */
@@ -4136,14 +4144,14 @@ function protHafta(){const pg=pGoal();return weekOf(today()).filter(d=>d<=today(
 function protCard(fromP){
   const r=dayRec(GD()),pg=pGoal(),p=fromP!=null?fromP:r.p,done=r.p>=pg,rem=Math.max(0,Math.round(pg-r.p));
   let txt="";if(done){const s=protSeri(),h=protHafta();txt=`<span>${h>1?`Bu hafta ${h}. kez.`:"Bu haftanın ilki."}</span>${s>1?` <span>Seri: ${s} gün.</span>`:""}`}
-  else{const R=mealPick(rem,mealOff),m=R.L.find(x=>x.g>=rem)||R.L[0];txt=!r.p?"Güne bir protein kaynağıyla başla.":m?(m.g>=rem?`<b class="nm">${esc(m.n)}</b> <span>halkayı kapatır.</span>`:`<b class="nm">${esc(m.n)}</b> · +${m.g} g`):""}
+  else txt=!r.p?"Güne bir protein kaynağıyla başla.":"";
   const vk=dkVakit("p",[["Kahvaltı",11],["Öğle",16],["Akşam",21],["Gece",24]]);
   return `<div class="dkc dkp${done?" done":""}" id="todayCard">
     <div class="eb">${done?"Protein · tamam":GD()===today()?"Protein · bugün":`<span>Protein</span> · <span>${esc(gunBaslik(GD()))}</span>`}</div>
     <div class="dkmid">${dkRing(p/pg,done&&fromP==null,ml(p),`/ ${pg} g`)}
-      <div class="dktx">${done?`<div class="k ok">Halka kapandı</div>`:`<div class="k"><b>${ml(rem)}</b><small>g kaldı</small></div>`}<p>${txt}</p>
+      <div class="dktx">${done?`<div class="k ok">Halka kapandı</div>`:`<div class="k"><b>${ml(rem)}</b><small>g kaldı</small></div>`}${txt?`<p>${txt}</p>`:""}
         ${vk.length?`<div class="dkml">${vk.map(([n,v])=>`<span>${n}<b>${ml(v)} g</b></span>`).join("")}</div>`:""}</div></div>
-    <div class="dkchips">${pSugg().map(f=>`<button type="button" data-food="${f.k}">${icon(f.k,18)}${f.n.replace(" göğsü","").replace(" balığı","").replace("Kırmızı ","").replace("Protein shake","Shake")} <b>${f.g} g</b></button>`).join("")}</div>
+    ${done?"":`<div class="dkmeals">${mealSec()}</div>`}
     <div class="dkft"><button type="button" id="pOpen">Protein ekle</button><button type="button" id="pListBtn" aria-expanded="${pAcik}">Kayıtlar${pItems().length?` · ${pItems().length}`:""}</button></div>
     <div class="dklist" id="pList"${pAcik?"":" hidden"}>${pListHtml()}</div>
   </div>`;
@@ -4152,7 +4160,7 @@ let pAcik=false;
 function bindProt(){
   const c=$("#todayCard");if(!c)return;
   c.querySelectorAll("[data-food]").forEach(b=>b.addEventListener("click",()=>{const f=FOODS.find(x=>x.k===b.dataset.food);addProtein(fG(f),f.k)}));
-  $("#pOpen").addEventListener("click",openProteinSheet);
+  $("#pOpen").addEventListener("click",openProteinSheet);bindMeals();
   $("#pListBtn").addEventListener("click",()=>{pAcik=!pAcik;$("#pList").hidden=!pAcik;$("#pListBtn").setAttribute("aria-expanded",pAcik)});
   bindPDel();
 }
