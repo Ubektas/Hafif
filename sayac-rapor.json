@@ -1,0 +1,294 @@
+{
+ "satirlar": [
+  {
+   "gun": "2026-12-11",
+   "olay": "acilis",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=en",
+   "adet": 3
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "degerlendirme",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "60+",
+   "h": "2020-W01",
+   "ek": "dil=tr&tetik=gun3&yer=otomatik",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "deneme_bitti",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "60+",
+   "h": "2020-W01",
+   "ek": "dil=tr",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "hatirlatici_adimi",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&sonuc=acildi",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "ilk_hafta",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&madde=hatirlatici",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "ilk_hafta",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&madde=tarti",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&gecmis=hayir&tur=egzersiz",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&gecmis=hayir&tur=foto",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&gecmis=hayir&tur=igne",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&gecmis=hayir&tur=istah",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&gecmis=hayir&tur=kilo",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&gecmis=hayir&tur=ogun",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&gecmis=hayir&tur=olcu",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&gecmis=hayir&tur=su",
+   "adet": 4
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&gecmis=hayir&tur=yan_etki",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kayit",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "60+",
+   "h": "2020-W01",
+   "ek": "dil=tr&gecmis=hayir&tur=kilo",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kurulum_basladi",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=en",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kurulum_basladi",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "kurulum_bitti",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&hedef=var&igne=evet&yedekten=hayir",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "odeme_ekrani",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "60+",
+   "h": "2020-W01",
+   "ek": "dil=tr&kaynak=kilit",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "odeme_ekrani",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "60+",
+   "h": "2020-W01",
+   "ek": "dil=tr&kaynak=trialEnd",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "ozellik",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "ad=paylas&dil=tr",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "ozellik",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "ad=pdf_rapor&dil=tr",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "ozellik",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "ad=tema&dil=tr",
+   "adet": 4
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "ozellik",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "ad=yedek_al&dil=tr",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "rozet",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=en&tur=kilo",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "rozet",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&tur=erken",
+   "adet": 1
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "rozet",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&tur=kilo",
+   "adet": 2
+  },
+  {
+   "gun": "2026-12-11",
+   "olay": "rozet",
+   "p": "test",
+   "v": "2.0.20",
+   "g": "0",
+   "h": "2026-W50",
+   "ek": "dil=tr&tur=seri",
+   "adet": 2
+  }
+ ]
+}
