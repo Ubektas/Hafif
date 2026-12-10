@@ -3124,12 +3124,14 @@ function plusCard(){
 
 /* görünüm: sistem / açık / koyu */
 const darkMQ=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
-function applyTheme(){const t=(S.profile&&S.profile.theme)||"sys",d=t==="dark"||(t==="sys"&&darkMQ&&darkMQ.matches);
+/* yeni kullanıcı açık temayla başlar (Ayarlar'dan değiştirir); seçim yapmamış eski kullanıcılar sistemde kalır */
+const temaSec=()=>{const P=S.profile||{};return P.theme||(P.onboarded?"sys":"light")};
+function applyTheme(){const t=temaSec(),d=t==="dark"||(t==="sys"&&darkMQ&&darkMQ.matches);
   document.documentElement.dataset.hf=d?"dark":"light";const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#08171A":"#F1F5F3";
   /* Android: durum ve gezinme çubuğu simgeleri temaya uysun (koyu temada açık renk simgeler) */
   if(applyTheme.d!==d){applyTheme.d=d;try{const P=window.Capacitor&&window.Capacitor.Plugins,W=P&&P.HafifWidget;if(W&&W.bars)W.bars({dark:d}).catch(()=>{});else if(P&&P.SystemBars)P.SystemBars.setStyle({style:d?"DARK":"LIGHT"}).catch(()=>{})}catch(_){}}}
 if(darkMQ&&darkMQ.addEventListener)darkMQ.addEventListener("change",()=>{applyTheme();if(typeof GLASS!=="undefined")render()});
-function themeCard(){const t=S.profile.theme||"sys";
+function themeCard(){const t=temaSec();
   return `<div class="card" style="display:flex;flex-direction:column;gap:10px"><div><h2>Görünüm</h2><span class="muted" style="font-size:12.5px">Koyu tema gece gözünü yormaz.</span></div>
     <div class="seg3" role="radiogroup" aria-label="Görünüm">${[["sys","Sistem"],["light","Açık"],["dark","Koyu"]].map(([k,n])=>`<button type="button" role="radio" data-theme-set="${k}" aria-checked="${k===t}">${n}</button>`).join("")}</div></div>`+dilKart()}
 function dilKart(){const l=dilTercih();
@@ -7018,7 +7020,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   if(t.closest("[data-sayx]")){S.profile.sayimKartX=today();save();render();return}
   if(t.closest("[data-sayayar]")){sayAyaraGit();return}
   if(t.closest("[data-krange],[data-kbar]"))say("ozellik",{ad:"grafik_araligi"});
-  const th=t.closest("[data-theme-set]");if(th&&th.dataset.themeSet!==(S.profile.theme||"sys"))say("ozellik",{ad:"tema"});
+  const th=t.closest("[data-theme-set]");if(th&&th.dataset.themeSet!==temaSec())say("ozellik",{ad:"tema"});
   if(t.closest("#wkShare"))say("ozellik",{ad:"paylas"});
   const gs=t.closest("[data-gun],[data-gunsec]");if(!sayGunSecildi&&gs&&!gs.disabled&&(gs.dataset.gun==="-1"||(gs.dataset.gunsec&&gs.dataset.gunsec<today()))){sayGunSecildi=true;say("ozellik",{ad:"gun_secici"})}},true);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){sayAcilis();sayGonder(false)}else sayGonder(true)});
@@ -7333,6 +7335,7 @@ function openOnboard(){say("kurulum_basladi");sayKaynakOku();
 function finishOnboard(){
   obCollect();
   const P=S.profile, k=wNum(OB.kg), g=wNum(OB.goal), h=hNum(OB.h), age=num(OB.age), pr=num(OB.prot), wa=num(OB.water);
+  if(!P.theme)P.theme="light";
   P.onboarded=true; P.usesShots=OB.uses!==false; P.disclaimer=today(); P.since=P.since||today(); if(!P.kurulumTs)P.kurulumTs=Date.now(); P.sayimNotu=1;
   if(P.usesShots){
     P.drug=(OB.drug||"").trim()||null; P.intervalDays=P.intervalDays||7;
