@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Léger</string>
+    <string name="title_activity_main">Léger</string>
+    <string name="w_name_1">Léger · Cycle</string>
+    <string name="w_desc_1">Ton cycle d\'injection et la phase du jour</string>
+    <string name="w_name_2">Léger · Prochaine injection</string>
+    <string name="w_desc_2">Jours restants, dose et site</string>
+    <string name="w_name_3">Léger · Aujourd\'hui</string>
+    <string name="w_desc_3">Eau, protéines et pas réunis</string>
+    <string name="w_name_4">Léger · Poids</string>
+    <string name="w_desc_4">Poids actuel et évolution</string>
+    <string name="w_name_5">Léger · Courbe de poids</string>
+    <string name="w_desc_5">Ton poids sur les 30 derniers jours</string>
+    <string name="w_name_6">Léger · Objectif</string>
+    <string name="w_desc_6">Reste avant l\'objectif et prochain badge</string>
+    <string name="w_name_7">Léger · Eau</string>
+    <string name="w_desc_7">Verre et eau en un geste</string>
+    <string name="w_name_8">Léger · Protéines</string>
+    <string name="w_desc_8">Protéines restantes et blocs</string>
+    <string name="w_name_9">Léger · Pas</string>
+    <string name="w_desc_9">Pas du jour et 7 derniers jours</string>
+    <string name="w_name_10">Léger · Compléments</string>
+    <string name="w_desc_10">Prochain moment et tout pris</string>
+    <string name="w_name_11">Léger · Que manger ?</string>
+    <string name="w_desc_11">Une idée de repas selon l\'heure, à ajouter en un geste</string>
+    <string name="w_name_12">Léger · Tableau</string>
+    <string name="w_desc_12">Ton parcours, ta journée et la suite au même endroit</string>
+</resources>

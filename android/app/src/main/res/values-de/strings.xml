@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Leicht</string>
+    <string name="title_activity_main">Leicht</string>
+    <string name="w_name_1">Leicht · Zyklus</string>
+    <string name="w_desc_1">Dein Spritzenzyklus und die heutige Phase</string>
+    <string name="w_name_2">Leicht · Nächste Spritze</string>
+    <string name="w_desc_2">Tage bis dahin, Dosis und Stelle</string>
+    <string name="w_name_3">Leicht · Heute</string>
+    <string name="w_desc_3">Wasser, Protein und Schritte zusammen</string>
+    <string name="w_name_4">Leicht · Gewicht</string>
+    <string name="w_desc_4">Aktuelles Gewicht und Veränderung</string>
+    <string name="w_name_5">Leicht · Gewichtskurve</string>
+    <string name="w_desc_5">Dein Gewicht der letzten 30 Tage</string>
+    <string name="w_name_6">Leicht · Zielfortschritt</string>
+    <string name="w_desc_6">Rest bis zum Ziel und nächstes Abzeichen</string>
+    <string name="w_name_7">Leicht · Wasser</string>
+    <string name="w_desc_7">Glas und Wasser mit einem Tipp</string>
+    <string name="w_name_8">Leicht · Protein</string>
+    <string name="w_desc_8">Restliches Protein und Blöcke</string>
+    <string name="w_name_9">Leicht · Schritte</string>
+    <string name="w_desc_9">Tägliche Schritte und die letzten 7 Tage</string>
+    <string name="w_name_10">Leicht · Supplements</string>
+    <string name="w_desc_10">Nächste Zeit und alle genommen</string>
+    <string name="w_name_11">Leicht · Was soll ich essen?</string>
+    <string name="w_desc_11">Eine Mahlzeit-Idee zur Tageszeit, mit einem Tipp hinzufügen</string>
+    <string name="w_name_12">Leicht · Übersicht</string>
+    <string name="w_desc_12">Dein Gewichtsweg, heute und was als Nächstes kommt</string>
+</resources>

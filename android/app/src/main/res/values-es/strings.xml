@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ligero</string>
+    <string name="title_activity_main">Ligero</string>
+    <string name="w_name_1">Ligero · Ciclo</string>
+    <string name="w_desc_1">Tu ciclo de inyección y la fase de hoy</string>
+    <string name="w_name_2">Ligero · Próxima inyección</string>
+    <string name="w_desc_2">Días que faltan, dosis y zona</string>
+    <string name="w_name_3">Ligero · Hoy</string>
+    <string name="w_desc_3">Agua, proteína y pasos juntos</string>
+    <string name="w_name_4">Ligero · Peso</string>
+    <string name="w_desc_4">Peso actual y cambio</string>
+    <string name="w_name_5">Ligero · Gráfico de peso</string>
+    <string name="w_desc_5">Tu peso de los últimos 30 días</string>
+    <string name="w_name_6">Ligero · Progreso</string>
+    <string name="w_desc_6">Lo que falta para tu meta y la próxima insignia</string>
+    <string name="w_name_7">Ligero · Agua</string>
+    <string name="w_desc_7">Vaso y agua con un toque</string>
+    <string name="w_name_8">Ligero · Proteína</string>
+    <string name="w_desc_8">Proteína restante y bloques</string>
+    <string name="w_name_9">Ligero · Pasos</string>
+    <string name="w_desc_9">Pasos diarios y los últimos 7 días</string>
+    <string name="w_name_10">Ligero · Suplementos</string>
+    <string name="w_desc_10">Próxima toma y todo tomado</string>
+    <string name="w_name_11">Ligero · ¿Qué como?</string>
+    <string name="w_desc_11">Una idea de comida según la hora, añádela con un toque</string>
+    <string name="w_name_12">Ligero · Panel</string>
+    <string name="w_desc_12">Tu camino, tu día y lo siguiente en un solo lugar</string>
+</resources>

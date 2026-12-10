@@ -1,0 +1,2 @@
+"CFBundleDisplayName" = "Léger";
+"NSCameraUsageDescription" = "Léger utilise l’appareil photo pour les photos de progression et pour lire les codes-barres des aliments emballés. Les photos restent sur ce téléphone ; aucune image n’est enregistrée pendant le scan.";

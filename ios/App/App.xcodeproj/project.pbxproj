@@ -93,6 +93,12 @@
 		A1D17E0001F0C0DE00000004 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A1D17E0001F0C0DE00000014 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A1D17E0001F0C0DE00000015 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D17E0001F0C0DE00000021 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A1D17E0001F0C0DE00000022 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A1D17E0001F0C0DE00000023 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A1D17E0001F0C0DE00000024 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D17E0001F0C0DE00000025 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D17E0001F0C0DE00000026 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -262,6 +268,9 @@
 			knownRegions = (
 				en,
 				tr,
+				de,
+				fr,
+				es,
 				Base,
 			);
 			mainGroup = 504EC2FB1FED79650016851F;
@@ -402,6 +411,9 @@
 			children = (
 				A1D17E0001F0C0DE00000003 /* en */,
 				A1D17E0001F0C0DE00000004 /* tr */,
+				A1D17E0001F0C0DE00000021 /* de */,
+				A1D17E0001F0C0DE00000022 /* fr */,
+				A1D17E0001F0C0DE00000023 /* es */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
@@ -411,6 +423,9 @@
 			children = (
 				A1D17E0001F0C0DE00000014 /* en */,
 				A1D17E0001F0C0DE00000015 /* tr */,
+				A1D17E0001F0C0DE00000024 /* de */,
+				A1D17E0001F0C0DE00000025 /* fr */,
+				A1D17E0001F0C0DE00000026 /* es */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
