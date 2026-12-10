@@ -104,7 +104,7 @@
   /* Layout: one-column phone app; light porcelain ground with emerald-tinted neutrals; the summary hero is the one dark "Zümrüt" piece and buttons echo it */
   --bg:#F1F5F3; --glow:#DDEFE7; --surface:#FFFFFF; --surface-2:#FFFFFF; --sunk:#EDF3F0; --fg:#0B2420; --muted:#5F726C; --line:#E0E8E4;
   --accent:#0E7C66; --accent-soft:#E1F3EC; --accent-ink:#FFFFFF; --fat:#7A63B8; --fat-soft:#EEEAF8; --shot:#27407A; --shot-soft:#E6EBF5; --protein-ink:#8A5A10; --mint:#9FF0D6;
-  --emerald-1:#126B58; --emerald-2:#0B3B33; --head:#0B3B33; --chipbg:rgba(255,255,255,.75); --warnbg:#FFF4E5; --warnfg:#8A5A10;
+  --emerald-1:#126B58; --emerald-2:#0B3B33; --bar-lbl:#0B3B33; --head:#0B3B33; --chipbg:rgba(255,255,255,.75); --warnbg:#FFF4E5; --warnfg:#8A5A10;
   --supp:#B8577A; --supp-soft:#F7E8EE; --step-ring:#1C8EA6; --cs1:#D3E6DE; --cs2:#9CCDBB; --cst:#0B3B33; --cl:#7FD3B8; --cb1:#F4EFFF; --cb2:#E6DCFB; --good:#12855D; --bad:#D04545; --water:#2E8BC0; --water-2:#7CC0E8; --water-soft:#E4F1F8; --protein:#C27A12; --protein-soft:#FBF0DC;
   --shadow:0 1px 2px rgba(11,36,32,.04),0 14px 34px -18px rgba(11,59,51,.22);
   --f-display:"Outfit", ui-rounded, system-ui, sans-serif;
@@ -115,7 +115,7 @@
 :root[data-hf="dark"]{
   --bg:#08171A; --glow:#0E2D27; --surface:#10221F; --surface-2:#132824; --sunk:#0B1C19; --fg:#E4F1EC; --muted:#8FA8A1; --line:#1D3631;
   --accent:#43C9A0; --accent-soft:#103A30; --accent-ink:#04201A; --fat:#A493DD; --fat-soft:#241F38; --shot:#5571C2; --shot-soft:#172038; --protein-ink:#F0C27A; --mint:#9FF0D6;
-  --emerald-1:#167A64; --emerald-2:#0C4A3F; --head:#CFEDE3; --chipbg:rgba(255,255,255,.06); --warnbg:#3A2A10; --warnfg:#F3C77B;
+  --emerald-1:#167A64; --emerald-2:#0C4A3F; --bar-lbl:#7FD9BD; --head:#CFEDE3; --chipbg:rgba(255,255,255,.06); --warnbg:#3A2A10; --warnfg:#F3C77B;
   --supp:#E28BAE; --supp-soft:#3A1C28; --step-ring:#3DB5C4; --cs1:#24443C; --cs2:#2F5A4F; --cst:#E4F1EC; --cl:#3F9C80; --cb1:#2A2340; --cb2:#231D36; --good:#3FC48F; --bad:#F06B6B; --water:#4FA6D6; --water-2:#7CC0E8; --water-soft:#10293A; --protein:#D9952F; --protein-soft:#33260F;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -18px rgba(0,0,0,.6);
   color-scheme:dark; --seinsfg:#B9C6F2; --step:#5EEAD4; --step-2:#2DD4BF; --step-soft:#0E3340;
@@ -217,6 +217,8 @@ section{display:flex;flex-direction:column;gap:14px}
 .stat{background:var(--sunk);border-radius:14px;padding:12px}
 .stat .v{font-family:var(--f-num);font-size:17px;margin-top:2px}
 .chart{width:100%;height:auto;display:block}
+.chsc{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px);mask-image:linear-gradient(90deg,transparent 0,#000 22px)}.chsc::-webkit-scrollbar{display:none}
+.chsc .chart{max-width:none}.chsc .chart[data-sid]{touch-action:pan-x pan-y}
 .legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
 .legend span::before{content:"";display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--accent)}
 .legend span.s::before{background:var(--shot);width:3px;height:10px}
@@ -2567,6 +2569,22 @@ const EN={
 "Bir bardak daha.":"One more glass.",
 "{n} bardak daha.":"{n} more glasses.",
 "Elle gir":"Enter amount",
+"Hedefine ulaştın.":"You reached your goal.",
+"Şimdi kazancını korumak sırada.":"Now it's about keeping your progress.",
+"Hafif Plus aktif":"Light Plus active",
+"Koruma dönemi":"Maintenance",
+"{n}. gün":"day {n}",
+"{n} kg altında":"{n} kg below",
+"{n} kg üstünde":"{n} kg above",
+"Koruma aralığı {n}–{n} kg, şu an {n} kg":"Maintenance range {n}–{n} kg, now {n} kg",
+"toplam":"total",
+"Şimdi amaç kilonu bu aralıkta tutmak. Haftada birkaç tartı yeter; aralığın dışına çıkarsan Hafif nazikçe haber verir.":"Now the goal is to keep your weight in this range. A few weigh-ins a week is enough; if you drift outside it, Light will gently let you know.",
+"Koruma aralığı":"Maintenance range",
+"±{n} kg":"±{n} kg",
+"son 30 günün tartılarından aralıkta olan":"of your weigh-ins in the last 30 days were in range",
+"Doktorunla konuşmak için not":"Note to discuss with your doctor",
+"ör. dozu azaltmak ya da iğne aralığını açmak hakkında sor":"e.g. ask about lowering the dose or spacing out your shots",
+"Yeni hedef koy":"Set a new goal",
 "son: {n} gün üst üste tam takviye · {d}":"last: Full supplements {n} days in a row · {d}",
 "✦ Light Plus":"✦ Light Plus",
 "Barkod":"Barcode",
@@ -5925,7 +5943,7 @@ function chartCard(){
   const modes=MODES.filter(([k])=>SHOTS()||(k!=="igne"&&k!=="ilac")); if(!modes.some(([k])=>k===chartMode))chartMode="egri";
   let sub={egri:SHOTS()?"Her tartı, iğne günleri işaretli":"Her tartı ve hedef çizgin",igne:"İki iğne arasında verilen kilo",hafta:"Haftalık ortalamaya göre değişim",trend:"7 günlük ortalama ve 4 haftalık tahmin",ilac:"Tahmini ilaç düzeyi ile kilo aynı grafikte",yag:"Vücut yağ oranı ve yağ kütlesi"}[chartMode];
   let body, legend;
-  /* İğne ve Haftalık: son 8 çubuk / 3 ay / tümü; çok çubukta değerler gizlenir, dokununca görünür */
+  /* İğne ve Haftalık: son 8 çubuk / 3 ay / tümü; her çubuğun değeri yazılır, çoksa grafik yana kayar */
   const barSec=it=>kBar==="8"?it.slice(-8):kBar==="3a"?it.filter(x=>x.d>=addDays(today(),-91)):it;
   if(chartMode==="igne"){body=chartBars(barSec(shotRows().filter(r=>r.loss!=null).map(r=>({label:fmtShort(r.date),v:r.loss,live:r.current,d:r.date}))));legend=`<span class="b">Verilen kilo</span><span class="b live">Süren aralık</span>`}
   else if(chartMode==="hafta"){body=chartBars(barSec(weekly()));legend=`<span class="b">Önceki haftaya göre</span>`}
@@ -5950,23 +5968,26 @@ function weekly(){
 }
 function chartBars(items){
   if(!items.length)return `<p class="muted" style="margin:0">Bu görünüm için en az iki iğne ya da iki hafta veri gerekiyor.</p>`;
-  const W=340,H=190,L=8,R=8,T=22,B=26;
-  const mx=Math.max(1,...items.map(i=>Math.abs(i.v)));
-  const hasUp=items.some(i=>i.v>0);
-  const zero=hasUp?T+(H-T-B)*0.3:T;
-  const scale=(H-B-zero)/mx;
-  const bw=(W-L-R)/items.length,dense=items.length>10,every=dense?Math.ceil(items.length/6):1;
-  const gid="g"+(++GID);
-  const sid=SCRUB.push({W,H,L,R,T,B,pick:vx=>{const i=Math.max(0,Math.min(items.length-1,Math.floor((vx-L)/bw))),it=items[i],h=Math.abs(it.v)*scale;
+  /* Her çubuğun değeri yazılır. Çubuk çoksa değer dikey yazılır; sığmayacak kadar çoksa grafik yana kayar (açılışta son dönem görünür). */
+  const n=items.length,dense=n>8,SL=22,L=8,R=8,T=12,B=26,H=dense?220:190;
+  const W=Math.max(340,L+R+n*SL),kay=W>340;
+  const bw=(W-L-R)/n,LB=dense?32:16;
+  const mxD=Math.max(.1,...items.map(i=>i.v<0?-i.v:0)),mxU=Math.max(0,...items.map(i=>i.v)),hasUp=mxU>0;
+  const zero=hasUp?T+LB+(H-T-B-2*LB)*Math.min(.4,Math.max(.12,mxU/(mxU+mxD))):T+4;
+  const scale=Math.min((H-B-zero-LB)/mxD,hasUp?(zero-T-LB)/mxU:1e9);
+  const gid="g"+(++GID),every=Math.max(1,Math.ceil(36/bw));
+  const sid=SCRUB.push({W,H,L,R,T,B,pick:vx=>{const i=Math.max(0,Math.min(n-1,Math.floor((vx-L)/bw))),it=items[i],w=Math.min(bw*.6,22),h=Math.max(w,Math.abs(it.v)*scale);
     return {x:L+i*bw+bw/2,y:it.v<0?zero+h:zero-h,title:sgn(it.v)+" kg",sub:it.label+(it.live?" · sürüyor":"")}}})-1;
   const bars=items.map((it,i)=>{
-    const x=L+i*bw+bw*0.2, w=bw*0.6, h=Math.abs(it.v)*scale;
-    const y=it.v<0?zero:zero-h;
-    const ly=it.v<0?zero-7:zero+15;
-    return `<rect class="${A("gb"+(it.v>0?" gbp":""))}" style="animation-delay:${i*60}ms" x="${x}" y="${y}" width="${w}" height="${Math.max(2,h)}" rx="${Math.min(8,w/2)}" fill="${it.v<=0?`url(#${gid})`:"var(--bad)"}" opacity="${it.live?.42:1}"/>
-      ${dense?"":`<text class="${A("fade")}" x="${x+w/2}" y="${Math.min(ly,H-B-2)}" text-anchor="middle" font-size="11" font-weight="700" font-family="Figtree, sans-serif" fill="${it.v<=0?"var(--emerald-2)":"var(--bad)"}">${sgn(it.v)}</text>`}
-      ${(items.length-1-i)%every===0?`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="Figtree, sans-serif">${it.label}</text>`:""}`}).join("");
-  return `<svg class="chart" data-sid="${sid}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Dönemlere göre kilo değişimi"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E9C7D"/><stop offset="1" stop-color="#8FDDC4"/></linearGradient></defs><line x1="${L}" x2="${W-R}" y1="${zero}" y2="${zero}" stroke="var(--line)" stroke-width="1.5"/>${bars}</svg>`;
+    const w=Math.min(bw*.6,22),x=L+i*bw+(bw-w)/2,cx=x+w/2,h=Math.max(w,Math.abs(it.v)*scale); /* en kısa çubuk bir daire: basık elips olmaz */
+    const y=it.v<=0?zero:zero-h,renk=it.v<=0?"var(--bar-lbl)":"var(--bad)";
+    const ty=it.v<=0?zero+h+(dense?5:14):zero-h-(dense?5:6);
+    const lbl=dense?`<text class="${A("fade")}" transform="translate(${cx+3.7},${ty}) rotate(-90)" text-anchor="${it.v<=0?"end":"start"}" font-size="11" font-weight="700" font-family="Figtree, sans-serif" fill="${renk}">${sgn(it.v)}</text>`
+      :`<text class="${A("fade")}" x="${cx}" y="${ty}" text-anchor="middle" font-size="11" font-weight="700" font-family="Figtree, sans-serif" fill="${renk}">${sgn(it.v)}</text>`;
+    return `<rect class="${A("gb"+(it.v>0?" gbp":""))}" style="animation-delay:${Math.min(i,20)*40}ms" x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}" fill="${it.v<=0?`url(#${gid})`:"var(--bad)"}" opacity="${it.live?.42:1}"/>${lbl}
+      ${(n-1-i)%every===0?`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="Figtree, sans-serif">${it.label}</text>`:""}`}).join("");
+  const svg=`<svg class="chart" data-sid="${sid}" viewBox="0 0 ${W} ${H}"${kay?` style="width:${(W/340*100).toFixed(2)}%"`:""} role="img" aria-label="Dönemlere göre kilo değişimi"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E9C7D"/><stop offset="1" stop-color="#8FDDC4"/></linearGradient></defs><line x1="${L}" x2="${W-R}" y1="${zero}" y2="${zero}" stroke="var(--line)" stroke-width="1.5"/>${bars}</svg>`;
+  return kay?`<div class="chsc">${svg}</div>`:svg;
 }
 function chartTrend(){
   const w=sortedW(); const W=340,H=190,L=34,R=8,T=12,B=24;
@@ -7355,6 +7376,7 @@ function bindView(){
   v.querySelectorAll("[data-edit-w]").forEach(b=>b.addEventListener("click",()=>openSheet("weight",b.dataset.editW)));
   v.querySelectorAll("[data-edit-shot]").forEach(b=>b.addEventListener("click",()=>openSheet("shot",b.dataset.editShot)));
   v.querySelectorAll("svg[data-sid]").forEach(bindScrub);
+  v.querySelectorAll(".chsc").forEach(e=>{e.scrollLeft=e.scrollWidth}); /* kayan grafik son dönemden başlar */
   bindToday(); bindIgne(); bindKilo();
   const pf=$("#pvFree");if(pf)pf.addEventListener("change",()=>{S.profile.pvFree=pf.checked;save();render()});
   const pm=$("#plManage");if(pm)pm.addEventListener("click",()=>{const st=IAP();if(st&&st.manageSubscriptions)st.manageSubscriptions().catch(()=>{})});

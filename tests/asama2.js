@@ -193,8 +193,10 @@ const ozetSira = p => p.evaluate(() => [...document.querySelector('#view section
     const n8 = await p.evaluate(() => document.querySelectorAll('#view svg.chart rect[opacity]').length);
     ok('Haftalık: varsayılan "Son 8" çubuk', n8 === 8 && !!(await p.$('[data-kbar="8"][aria-checked="true"]')), n8);
     await p.click('[data-kbar="all"]'); await p.waitForTimeout(400);
-    const tum = await p.evaluate(() => ({ n: document.querySelectorAll('#view svg.chart rect[opacity]').length, deger: [...document.querySelectorAll('#view svg.chart text')].filter(t => /^[−+]/.test(t.textContent)).length }));
-    ok('Haftalık "Tümü": tüm haftalar, değer yazıları gizli (dokununca)', tum.n > 10 && tum.deger === 0, tum); await ctx.close(); }
+    const tum = await p.evaluate(() => ({ n: document.querySelectorAll('#view svg.chart rect[opacity]').length, deger: [...document.querySelectorAll('#view svg.chart text')].filter(t => /^[−+]/.test(t.textContent)).length, dikey: document.querySelectorAll('#view svg.chart text[transform*="rotate(-90)"]').length,
+      kay: (e => e ? [e.scrollWidth > e.clientWidth, e.scrollLeft + e.clientWidth >= e.scrollWidth - 2] : null)(document.querySelector('#view .chsc')) }));
+    ok('Haftalık "Tümü": tüm haftalar, her çubuğun değeri dikey yazılı', tum.n > 10 && tum.deger === tum.n && tum.dikey === tum.n, tum);
+    ok('Haftalık "Tümü": sığmayınca yana kayar, son haftadan başlar', tum.n <= 14 ? tum.kay === null : JSON.stringify(tum.kay) === '[true,true]', tum); await ctx.close(); }
   { const { p, ctx } = await ac(b, { S: uzun({ profile: { heightCm: null } }), health: true });
     await p.click('.tab[data-tab="kilo"]'); await p.waitForTimeout(400);
     ok('Kilo: boy yoksa "Boyunu gir, BMI\'ni görelim"', (await metin(p, '.bmis')).includes("Boyunu gir")); await ctx.close(); }
