@@ -1,26 +1,26 @@
-# {AD} – Almanca mağaza metinleri (de-DE)
+# Leicht – Almanca mağaza metinleri (de-DE)
 
-Play'de "Deutsch – de-DE", App Store'da "German" yerelleştirmesi olarak yapıştırılır. {AD} yerine Almanca uygulama adı yazılır (henüz kararlaştırılmadı). Hitap "du". İlaç/marka adı yok, kilo verdirme vaadi yok, tıbbi iddia yok (Almanya'da Heilmittelwerbegesetz'e de dikkat).
+Play'de "Deutsch – de-DE", App Store'da "German" yerelleştirmesi olarak yapıştırılır. Türkçe sayfa değişmez (Hafif). Hitap "du". İlaç/marka adı yok, kilo verdirme vaadi yok, tıbbi iddia yok (Almanya'da Heilmittelwerbegesetz'e de dikkat).
 
-Karakter sayıları {AD} hariç verildi: "+ Ad" yazan alanlarda adın uzunluğunu ekle, sınırı aşmasın.
+
+Görseller: Play `magaza/de/play/01…08-*.png` (1080×1920), App Store 6,9" `magaza/de/ios/01…08-*.png` (1320×2868). Betik: `node magaza/kaynak/aso/tanitim-dil.js`.
 
 Görseller:
-- Metin çiftleri: `magaza/kaynak/aso/r-de.json` (Türkçe → Almanca, {AD} yer tutucusuyla)
+- Metin çiftleri: `magaza/kaynak/aso/r-de.json` (Türkçe → Almanca, Leicht yer tutucusuyla)
 
 ---
 
 # GOOGLE PLAY
 
-## App name (30 · 18 + Ad)
-{AD} – GLP-1 & Gewicht
+## App name (30 · 23)
+Leicht: GLP-1 & Gewicht
 
-(Ad en fazla 12 karakter olabilir. Ad 4 karakterse: "{AD} – Gewicht & GLP-1 Tracker" = 26 + Ad.)
 
 ## Short description (80 · 79)
 Spritztag, Dosis, Nebenwirkungen, Gewicht, Protein – mit Coach, der dich kennt.
 
 ## Full description (≤4000 · 3547 + 3×Ad)
-{AD} hält alles an einem Ort – mit GLP-1-Behandlung oder auf deinem eigenen Weg: Gewicht, wöchentliche Spritzen, Protein, Wasser, Supplements, Körpermaße und Schritte. Kein Konto; deine Daten bleiben auf deinem Handy.
+Leicht hält alles an einem Ort – mit GLP-1-Behandlung oder auf deinem eigenen Weg: Gewicht, wöchentliche Spritzen, Protein, Wasser, Supplements, Körpermaße und Schritte. Kein Konto; deine Daten bleiben auf deinem Handy.
 
 ALLES AUF EINEN BLICK
 • Fortschritt, Ziel, Protein und Wasser von heute, Schritte und nächste Spritze
@@ -80,18 +80,18 @@ DEINE DATEN GEHÖREN DIR
 • Keine Werbung, kein Tracking; funktioniert offline
 • Excel-Export und Sicherungsdatei; Umzug aufs neue Handy per Android-Backup
 
-{AD} PLUS
+Leicht PLUS
 Das Basis-Tracking ist immer kostenlos. Plus bietet Fortschrittsfotos, Dosisplan mit Erinnerungen, geschätzten Wirkstoffspiegel und Phasen-Tipps, Auswertungen zu Nebenwirkungen und Appetit, detaillierte Gewichtsdiagramme, Arztbericht (PDF) und Widgets.
 Monatliches oder jährliches Abo mit automatischer Verlängerung. Das Jahresabo beginnt für neue Abonnenten mit 3 Tagen Gratis-Test; kündigen kannst du jederzeit vor dessen Ende unter Google Play → Abos.
 
-Wichtig: {AD} ist ein persönliches Tracking-Tool, kein Medizinprodukt. Es empfiehlt keine Dosen, gibt keinen medizinischen Rat und ersetzt nicht deinen Arzt. Sprich immer mit deinem Arzt über Medikament, Dosis und Ziele.
+Wichtig: Leicht ist ein persönliches Tracking-Tool, kein Medizinprodukt. Es empfiehlt keine Dosen, gibt keinen medizinischen Rat und ersetzt nicht deinen Arzt. Sprich immer mit deinem Arzt über Medikament, Dosis und Ziele.
 
 ---
 
 # APP STORE
 
-## Name (30 · 18 + Ad)
-{AD} – GLP-1 & Gewicht
+## Name (30 · 23)
+Leicht: GLP-1 & Gewicht
 
 ## Subtitle (30 · 28)
 Spritztag, Dosis und Protein
@@ -100,7 +100,7 @@ Spritztag, Dosis und Protein
 Spritztag, Gewicht, Protein und Wasser an einem Ort. Ein Coach, der dich kennt, gibt zur rechten Zeit einen Tipp. Kein Konto; deine Daten bleiben auf deinem Handy.
 
 ## Keywords (≤100 bayt, virgülle, boşluksuz · 98 bayt)
-spritze,übelkeit,nebenwirkung,schritte,wasser,waage,taille,coach,erinnerung,supplement,diät,glp1
+spritze,übelkeit,nebenwirkung,schritte,wasser,waage,taille,coach,erinnerung,supplement,trinken,glp1
 
 (Ad, alt başlık ve başlıktaki kelimeler (glp-1, gewicht, spritztag, dosis, protein) tekrar yazılmadı. Umlautlu harfler 2 bayt sayılır.)
 
@@ -109,7 +109,7 @@ Yukarıdaki Play tam açıklamasının aynısı, şu dört değişiklikle:
 1. "Health Connect" geçen iki yerde "Apple Health" yaz.
 2. "Umzug aufs neue Handy per Android-Backup" yerine "Umzug aufs neue iPhone per iCloud-Backup" yaz.
 3. "Widgets für den Startbildschirm" satırını "Widgets für Home- und Sperrbildschirm; Wasser eintragen, ohne die App zu öffnen" yap.
-4. {AD} PLUS bölümünün son paragrafını şununla değiştir:
+4. Leicht PLUS bölümünün son paragrafını şununla değiştir:
 
 Monatliches oder jährliches Abo mit automatischer Verlängerung. Das Jahresabo beginnt für neue Abonnenten mit 3 Tagen Gratis-Test. Die Zahlung erfolgt bei Kaufbestätigung (bzw. nach dem Test) über deinen Apple Account. Das Abo verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird; die Verlängerung wird in den 24 Stunden davor berechnet. Verwalten oder kündigen: Einstellungen → [dein Name] → Abonnements.
 Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -122,5 +122,5 @@ Datenschutz: https://ubektas.github.io/hafif-gizlilik/de/
 |---|---|
 | Privacy Policy URL | https://ubektas.github.io/hafif-gizlilik/de/ (Almanca sayfa yoksa yayınla ya da /en/ kullan) |
 | Support URL | https://ubektas.github.io/hafif-gizlilik/de/ |
-| Play "What's new" | {AD} spricht jetzt Deutsch. Fehlerbehebungen. |
+| Play "What's new" | Leicht spricht jetzt Deutsch. Fehlerbehebungen. |
 | App Store "What's New" | aynısı |

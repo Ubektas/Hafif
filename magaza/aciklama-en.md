@@ -12,8 +12,8 @@ Görseller:
 
 # GOOGLE PLAY
 
-## App name (30 · 30)
-Light - Weight & GLP-1 Tracker
+## App name (30 · 29)
+Light: GLP-1 & Weight Tracker
 
 ## Short description (80 · 79)
 Shot day, doses, side effects, weight and protein, with a coach that knows you.
@@ -92,8 +92,8 @@ Important: Light is a personal tracking tool. It is not a medical device, does n
 
 # APP STORE
 
-## Name (30 · 30)
-Light - Weight & GLP-1 Tracker
+## Name (30 · 29)
+Light: GLP-1 & Weight Tracker
 
 ## Subtitle (30 · 30)
 Shot day, dose, protein, water
