@@ -172,14 +172,21 @@ header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:1
 .tile .v small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:3px;letter-spacing:0}
 .tile .s{font-size:12.5px;color:var(--muted)}
 .sync{font-size:12.5px;color:var(--muted)}
-.coach{position:relative;overflow:hidden;--c:var(--accent);--cs:var(--accent-soft);padding-left:24px}
-.coach::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.coach{position:relative;overflow:hidden;--c:var(--accent);--cs:var(--accent-soft)}.card.coach{padding:0}
 .cc-shot{--c:var(--shot);--cs:var(--shot-soft)}.cc-water{--c:var(--water);--cs:var(--water-soft)}.cc-protein{--c:var(--protein);--cs:var(--protein-soft)}
 .cc-warn{--c:var(--warnfg);--cs:var(--warnbg)}.cc-bad{--c:var(--bad);--cs:rgba(208,69,69,.1)}
-.coach-top{display:flex;align-items:center;gap:8px;font:700 12.5px var(--f-body);color:var(--c)}
-.coach-top svg{width:17px;height:17px;flex:none}
-.coach-x{margin-left:auto;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;padding:0 2px;cursor:pointer;margin-top:-4px}
-.coach h3{margin:8px 0 0;font:700 19px/1.2 var(--f-display);letter-spacing:-.01em;color:var(--head)}
+.coach-vis{position:relative;height:142px;background:var(--cs);color:var(--c);display:flex;align-items:center;justify-content:center;padding:30px 16px 12px;box-sizing:border-box}
+.coach-top{position:absolute;left:18px;right:46px;top:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 11.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.coach-x{position:absolute;right:10px;top:6px;border:0;background:transparent;color:var(--c);opacity:.7;font-size:24px;line-height:1;padding:4px 6px;cursor:pointer}
+.cv-ring{position:relative;width:100px;height:100px}.cv-ring svg{width:100%;height:100%}
+.cv-ring span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.cv-ring b{font:700 24px/1 var(--f-display);letter-spacing:-.02em}.cv-ring small{font-size:11.5px;opacity:.75;margin-top:3px}
+.cv-sp{width:100%;max-width:280px;height:96px}
+.cv-big{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;justify-content:center}.cv-big b{font:700 46px/1 var(--f-display);letter-spacing:-.02em}.cv-big small{font:600 16px var(--f-body);opacity:.75}
+.cv-ic{width:72px;height:72px;border-radius:50%;background:var(--surface);display:grid;place-items:center}.cv-ic svg{width:36px;height:36px}
+.cv-dots{display:flex;gap:6px;width:100%;max-width:290px;align-items:flex-end}.cv-dots span{flex:1;text-align:center;font:600 11px var(--f-body);color:var(--c);opacity:.85}
+.cv-dots i{display:block;height:46px;border-radius:10px;background:var(--surface);margin-bottom:5px}.cv-dots i.ok{background:var(--c)}.cv-dots .t i{box-shadow:inset 0 0 0 2.5px var(--c)}
+.coach-b{padding:14px 18px 18px}
+.coach h3{margin:0;font:700 18.5px/1.25 var(--f-display);letter-spacing:-.01em;color:var(--head)}
 .coach p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}.coach p b{color:var(--fg)}.coach p b.good{color:var(--good)}
 .coach ul{margin:8px 0 0;padding:0;list-style:none}.coach li{position:relative;padding-left:16px;font-size:14px;line-height:1.45;color:var(--muted);margin-top:4px}
 .coach li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--c)}
@@ -192,13 +199,15 @@ header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:1
 .coach-chk .no i{border:0;background:var(--warnbg);color:var(--warnfg);font:800 11px var(--f-body)}
 .coach-chk button.no{display:flex;align-items:center;gap:9px;font:500 13.5px var(--f-body);color:var(--fg);background:none;border:0;padding:0;text-align:left;cursor:pointer}
 .coach-chk button.no b{margin-left:auto;color:var(--c);font-size:17px;line-height:1;padding-left:8px}
-.coach-dots{display:flex;gap:5px;margin-top:12px}.coach-dots span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
-.coach-dots i{display:block;height:22px;border-radius:8px;background:var(--sunk);margin-bottom:4px}.coach-dots i.ok{background:var(--c)}.coach-dots .t i{box-shadow:inset 0 0 0 2px var(--c)}
-.coach-bar{height:8px;border-radius:6px;background:var(--sunk);margin-top:12px;overflow:hidden}.coach-bar i{display:block;height:100%;background:var(--c);border-radius:6px}
-.coach-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.coach-a button{border:0;border-radius:12px;padding:9px 14px;font:600 14px var(--f-body);background:var(--c);color:#fff;cursor:pointer}
+.coach-a{display:flex;gap:8px;margin-top:14px}
+.coach-a button{flex:1;border:0;border-radius:14px;padding:11px 12px;font:600 14px var(--f-body);background:var(--c);color:#fff;cursor:pointer}
 .coach-a button.g{background:var(--cs);color:var(--c)}
 :root[data-hf="dark"] .coach-a button:not(.g){color:#0B1C19}
+:root[data-hf="dark"] .cv-ic,:root[data-hf="dark"] .cv-dots i:not(.ok){background:rgba(255,255,255,.08)}
+.cdeck{display:flex;flex-direction:column;gap:8px}
+.cd-tr{display:flex;align-items:flex-start;gap:10px;min-height:0;overflow-y:hidden;transition:height .25s;box-sizing:border-box;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:-6px -16px;padding:6px 16px;scroll-padding:0 16px;overscroll-behavior-x:contain}.cd-tr::-webkit-scrollbar{display:none}
+.cd-tr>.coach{flex:none;width:calc(100% - 26px);scroll-snap-align:start;transition:opacity .25s}.cd-tr>.coach.off{opacity:.55}
+.cd-dots{display:flex;justify-content:center;gap:6px}.cd-dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .2s,background .2s}.cd-dots i.on{width:18px;background:var(--fg)}
 .coach-n{font-size:12.5px;color:var(--muted);margin-top:10px}@media (max-width:340px){.sync{display:none}}
 section{display:flex;flex-direction:column;gap:14px}
 .card{background:radial-gradient(130% 70% at 100% 0%,rgba(14,124,102,.06) 0%,transparent 55%),var(--surface);border:1px solid rgba(11,59,51,.05);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
@@ -2654,8 +2663,91 @@ const EN={
 "+{n} ml su":"+{n} ml water",
 "Ne yesem? · Öğle için":"What should I eat? · For lunch",
 "{n} bardak":"{n} glass(es)",
+"Önemli":"Important",
+"Kayıtlarımı gör":"See my logs",
+"Koç teşhis koymaz; yalnızca kayıtlarına bakarak yönlendirir.":"The coach doesn't diagnose; it only guides you based on your logs.",
+"Bu, beklenen yan etkilerin ötesinde olabilir. Kayıtlarını doktoruna göstermen işini kolaylaştırır.":"This may be beyond the expected side effects. Showing your logs to your doctor will make it easier.",
+"Hız":"Pace",
+"Son {n} günde {n} kg verdin; haftada vücut ağırlığının yaklaşık %{n}'i. Bu hız genelde önerilenden fazla. Doktoruna söylemen ve proteini aksatmaman iyi olur.":"You've lost {n2} kg in the last {n1} days, about %{n3} of your body weight a week. That's faster than usually recommended. Tell your doctor, and keep your protein up.",
+"Yarın {d}":"Tomorrow {d}",
+"Saat {d}":"At {d}",
+"Kaleminde doz kalmadı; yeni kalem gerekiyor.":"Your pen is empty; you need a new one.",
+"Kaleminde son doz kaldı; sonraki iğne için yeni kalem al.":"Your pen has one dose left; get a new pen for the next shot.",
+"Kaleminde {n} doz var.":"Your pen has {n} doses left.",
+"Bölgeyi her seferinde değiştirmek ciltte iz kalmasını önler.":"Rotating your site each time helps prevent skin marks.",
+"Yaptıktan sonra kaydetmeyi unutma; döngün ve hatırlatıcıların buna göre ayarlanır.":"Don't forget to log it afterwards; your cycle and reminders adjust to it.",
+"İğnen {n} gün gecikmiş görünüyor.":"Your shot looks {n} days late.",
+"Yaptıysan kaydetmeyi unutmuş olabilirsin. Yapmadıysan ne yapacağını doktoruna ya da eczacına sor.":"If you took it, you may have forgotten to log it. If you didn't, ask your doctor or pharmacist what to do.",
+"Duraklama":"Plateau",
+"Tartı {n} gündür {n} kg civarında.":"Your weight has been around {n2} kg for {n1} days.",
+"Normal; kilo verirken vücut ara ara su tutar, sonra tartı birden düşer.":"That's normal; while losing weight your body holds water now and then, then the scale suddenly drops.",
+"Bu arada belin {n} cm incelmiş; yağ kaybı sürüyor.":"Meanwhile your waist is down {n} cm; you're still losing fat.",
+"Bundan önceki {n} günde {n} kg vermiştin; duraklama bunun bir parçası.":"You lost {n2} kg in the {n1} days before this; the plateau is part of that.",
+"Son 7 gün":"Last 7 days",
+"Bu hafta protein hedefini {n} gün tamamladın":"You hit your protein goal {n} days this week",
+"Bu hafta su ortalaman {n} litre":"Your water average this week: {n} L",
+"Bu hafta su ortalaman {n} ml":"Your water average this week: {n} ml",
+"Son ölçünü {n} gün önce girdin":"You logged measurements {n} days ago",
+"Bu hafta {n} gün direnç egzersizi yaptın":"You did strength training {n} days this week",
+"Eğrime bak":"See my curve",
+"İki haftadan uzun sürdü; doktorunla konuşmak iyi olur.":"It's lasted over two weeks; it's a good idea to talk to your doctor.",
+"Asıl zor kısım kiloyu tutmak. Aralığın":"The hard part is keeping it off. Your range is",
+"; içinde kaldıkça her şey yolunda. Protein ve direnç egzersizi burada da en büyük yardımcın.":"; as long as you stay in it, you're on track. Protein and strength training are still your best allies.",
+"Koruma kartı":"Maintenance card",
+"Koruma":"Maintenance",
+"Son tartıların aralığın {n} kg üstünde.":"Your recent weigh-ins are {n} kg above your range.",
+"Son tartıların aralığın {n} kg altında.":"Your recent weigh-ins are {n} kg below your range.",
+"Telaş yok; birkaç günlük oynama olabilir. Proteini ve suyu sıkı tut, tartıyı her sabah aynı saatte yap. Bir hafta içinde inmezse doktorunla konuş; dozla ilgili kararı birlikte verirsiniz.":"No rush; a few days of ups and downs is normal. Keep protein and water steady and weigh yourself at the same time each morning. If it doesn't come down within a week, talk to your doctor; you'll decide on the dose together.",
+"Hedefinden fazla veriyorsun. İştahın çok azsa ya da halsizsen doktoruna söyle; dozu birlikte değerlendirirsiniz.":"You're losing more than your goal. If your appetite is very low or you feel weak, tell your doctor; you'll review the dose together.",
+"Doktor notu yaz":"Write a doctor note",
+"iğne günü":"shot day",
+"Bu evrede bulantı beklenen bir şey.":"Nausea is expected in this phase.",
+"Bugün midene yük bindirme.":"Go easy on your stomach today.",
+"Bugünkü tartı {n} kg fazla.":"Today's weigh-in is {n} kg higher.",
+"Bir önceki tartından bu kadar fark genelde yazım hatasından olur. Doğruysa sorun yok; günlük oynamalar haftalık gidişi bozmaz.":"A jump this big from your last weigh-in is usually a typo. If it's right, no problem; daily swings don't change your weekly trend.",
+"Düzelt":"Fix",
+"Doğru":"It's right",
+"{n} kg mı? Panik yok.":"{n} kg? Don't panic.",
+"Günlük tartı su, tuz ve sindirimle {n}–{n} kg oynayabilir. Haftalık gidişin hâlâ":"Your daily weight can swing {n}–{n} kg with water, salt and digestion. Your weekly trend is still",
+"haftada {n} kg":"{n} kg a week",
+"Rozet":"Milestone",
+"Hedefine {n} kg kaldı.":"{n} kg to your goal.",
+"İlk {n} kg'a {n} kg kaldı.":"{n2} kg to your first {n1} kg.",
+"{n} kg'ın altına {n} kg kaldı.":"{n2} kg until you're under {n1} kg.",
+"Bu hızla":"At this pace,",
+"civarı. Başladığından beri {n} kg verdin.":"or so. You've lost {n} kg since you started.",
+"Başladığından beri {n} kg verdin.":"You've lost {n} kg since you started.",
+"yolun":"there",
+"Akşama {n} g kaldı.":"{n} g left for this evening.",
+"Akşama {n} g kaldı. Yetişir.":"{n} g left for this evening. Very doable.",
+"{n} gündür su hedefindesin.":"You've hit your water goal {n} days in a row.",
+"Bugün de tamamlarsan {n}. gün olacak. {n} ml kaldı.":"Finish today too and it'll be day {n}. {n} ml to go.",
+"Bugün de tamamlarsan {n}. gün olacak; son iki ayın en uzun serisi. {n} ml kaldı.":"Finish today too and it'll be day {n}, your longest streak in two months. {n} ml to go.",
+"eksik":"missed",
+"kayıt yok":"no entry",
+"Haftalık özeti kapat":"Close weekly recap",
+"Bu haftanın tek hedefi":"This week's one goal",
+"Bu hafta {n} gün takviyelerinin hepsini al":"Take all your supplements {n} days this week",
+"Bu hafta {n} gün direnç egzersizi yap":"Do strength training {n} days this week",
+"Ritmi koru":"Keep the rhythm",
+"Geçen hafta en zayıf alanında bile {n} gün hedefini tutturdun. Aynen devam.":"Last week you hit your goal {n} days even in your weakest area. Keep it up.",
+"Geçen hafta {n} gün tamamladın":"Last week you did it {n} days",
+"Geçen hafta hiç tamamlamadın":"Last week you didn't do it at all",
+"Geçen hafta {n} gün hepsini aldın":"Last week you took them all {n} days",
+"Geçen hafta hiçbir gün hepsini almadın":"Last week you didn't take them all on any day",
+"Bir gün fazlası yeter.":"One more day is enough.",
+"Geçen hafta {n} gün yaptın. Kası korumak için {n}–{n} dakika yeter.":"Last week you did it {n} days. {n}–{n} minutes is enough to protect your muscle.",
+"Geçen hafta hiç yapmadın. Kası korumak için {n}–{n} dakika yeter.":"Last week you didn't do any. {n}–{n} minutes is enough to protect your muscle.",
 };
 const EN_RE=[
+[/^(\d+) gündür şiddetli (.+) kaydettin\. (.+)$/,m=>"You've logged severe "+m[2].split(", ").map(x=>tx(x.charAt(0).toLocaleUpperCase("tr-TR")+x.slice(1),1).toLowerCase()).join(", ")+" for "+m[1]+" days. "+tx(m[3])],
+[/^Son iğne: (.+?)\. Bölgeyi değiştirmek ciltte iz kalmasını önler\.(.*)$/,m=>"Last shot: "+tx(m[1])+". Rotating your site helps prevent skin marks."+(m[2].trim()?" "+tx(m[2].trim()):"")],
+[/^(Bölgeyi her seferinde değiştirmek ciltte iz kalmasını önler\.|Yaptıktan sonra kaydetmeyi unutma; döngün ve hatırlatıcıların buna göre ayarlanır\.) (Kaleminde .+)$/,m=>tx(m[1])+" "+tx(m[2])],
+[/^(Normal; kilo verirken vücut ara ara su tutar, sonra tartı birden düşer\.) (.+)$/,m=>tx(m[1])+" "+tx(m[2])],
+[/^Son (\d+) döngünde bulantı en çok (.+?) olmuş(?:, (\d+)\. günden itibaren hafiflemiş)?\. (.+)$/,m=>"Over your last "+m[1]+" cycles, nausea peaked "+m[2].replace(/iğneden sonraki ([\d. ve]+?)\.? (günlerde|günde)/,(x,a)=>{const d=a.split(/\.? ve /).map(y=>y.replace(".",""));return "on day"+(d.length>1?"s ":" ")+d.join(" and ")+" after the shot"}).replace("iğne gününde","on shot day").replace(" ve "," and ")+(m[3]?" and eased from day "+m[3]:"")+". "+tx(m[4])],
+[/^(.+) eşiğine ([\d.,]+) kg kaldı\.$/,m=>m[2]+" kg to "+tx(m[1])],
+[/^([MTWFS]): (hedef tamam|eksik|kayıt yok)$/,m=>m[1]+": "+tx(m[2])],
+[/^(Geçen hafta .+?)\. (Bir gün fazlası yeter\.|Küçük başla, ritim gelir\.)$/,m=>tx(m[1])+". "+tx(m[2])],
 [/^(.+): (Yok|Hafif|Orta|Şiddetli)$/,m=>(tx(m[1]))+": "+{Yok:"None",Hafif:"Mild",Orta:"Moderate","Şiddetli":"Severe"}[m[2]]],
 [/^Saat (.+) · sıradaki bölgen (.+)\. Kalemini ve iğne ucunu hazırla\.$/,m=>"At "+m[1]+" · your next site is "+tx(m[2])+". Get your pen and needle ready."],
 [/^([\d.,]+) mg · önerilen bölge: (.+)\. Yaptıktan sonra kaydetmeyi unutma\.$/,m=>m[1]+" mg · suggested site: "+tx(m[2])+". Don't forget to log it afterwards."],
@@ -3151,7 +3243,7 @@ function coachCards(){
     const exN=D7.filter(d=>S.ex&&S.ex[d]).length,lsS=SHOTS()?sortedS().pop():null,shOk=lsS&&diffDays(lsS.date,td)<=(P.intervalDays||7)+1;
     /* durum listesi (işaretlenecek kutu değil); geride olan satır, düzeltilecek yere götürür */
     const chk=[[pn>=5,pn?`Bu hafta protein hedefini ${pn} gün tamamladın`:"Bu hafta protein hedefini hiç tamamlamadın","go:besin"],
-      [wa>=wg7*.9,`Bu hafta su ortalaman ${(wa/1000).toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1})} litre`,"go:besin"],
+      [wa>=wg7*.9,I18.oz?`Bu hafta su ortalaman ${mlu(wa)} ml`:`Bu hafta su ortalaman ${(wa/1000).toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1})} litre`,"go:besin"],
       [mOk,mOk?(diffDays(lm.date,td)?`Son ölçünü ${diffDays(lm.date,td)} gün önce girdin`:"Ölçünü bugün girdin"):"Bu ay hiç ölçü girişi yapmadın","meas"],
       [exN>=exGoal(),exN?`Bu hafta ${exN} gün direnç egzersizi yaptın`:"Bu hafta hiç direnç egzersizi yapmadın"]];
     if(SHOTS()&&lsS)chk.push([shOk,shOk?"Bu hafta iğneni zamanında yaptın":"Bu haftaki iğnen gecikmiş görünüyor"]);
@@ -3201,6 +3293,7 @@ function coachCards(){
     out.push({id:"su",c:"water",ic:"damla",k:"Su",t:`${st} gündür su hedefindesin.`,
       b:`Bugün de tamamlarsan ${st+1+"."} gün olacak${best>=3&&st+1>best?"; son iki ayın en uzun serisi":""}. ${mlu(wg-(r.w||0))} ml kaldı.`,
       dots:[...Array(7)].map((_,i)=>{const d=addDays(td,i-6);return [DAYN[toD(d).getDay()],(dayRec(d).w||0)>=wg,d===td]}),a:[["+250 ml","water:250"],["+500 ml","water:500"]]})}
+  out.forEach(c=>{c.vis=coachVis(c)});
   return out;
 }
 function coachPick(){
@@ -3228,23 +3321,55 @@ function plateauInfo(){
   else{const prev=D.filter(x=>x.date<first.date&&diffDays(x.date,first.date)<=35)[0];if(prev&&prev.kg-L.kg>=0.8)ev=`Bundan önceki ${diffDays(prev.date,first.date)} günde ${kg(prev.kg-L.kg)} kg vermiştin; duraklama bunun bir parçası.`}
   return {n:run.length,kg:L.kg,span,days:span+1,ev};
 }
-function coachHtml(card){
+/* Koç kartı (şablon 2 · önce veri): üstte kartın konusuna göre büyük bir görsel, altta metin ve tam genişlik düğmeler */
+function coachSpark(id){
+  const td=today(),m=new Map();for(const x of sortedW())if(x.date>=addDays(td,-20))m.set(x.date,x.kg);
+  const D=[...m.entries()];if(D.length<3)return "";
+  const KM=id.startsWith("koruma")?maintInfo():null,PL=id==="plato"?plateauInfo():null;
+  const vs=D.map(d=>d[1]).concat(KM?[KM.lo,KM.hi]:[]),mn=Math.min(...vs),mx=Math.max(...vs),rg=Math.max(mx-mn,.6);
+  const W=260,H=96,x0=diffDays(D[0][0],td)?D[0][0]:td,span=Math.max(1,diffDays(x0,td));
+  const X=d=>8+diffDays(x0,d)/span*(W-16),Y=v=>10+(mx+(rg-(mx-mn))/2-v)/rg*(H-20);
+  const pts=D.map(([d,v])=>`${X(d).toFixed(1)},${Y(v).toFixed(1)}`);
+  const hl=PL?pts.slice(-Math.min(PL.n,pts.length)):id==="tarti"?pts.slice(-2):id==="hizli"?pts:[];
+  const L=pts[pts.length-1].split(",");
+  return `<svg class="cv-sp" viewBox="0 0 ${W} ${H}" aria-hidden="true">${KM?`<rect x="0" y="${Y(KM.hi).toFixed(1)}" width="${W}" height="${(Y(KM.lo)-Y(KM.hi)).toFixed(1)}" rx="8" fill="currentColor" opacity=".13"/>`:""}<polyline points="${pts.join(" ")}" fill="none" stroke="currentColor" stroke-opacity="${hl.length&&hl.length<pts.length?.35:1}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${hl.length&&hl.length<pts.length?`<polyline points="${hl.join(" ")}" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`:""}<circle cx="${L[0]}" cy="${L[1]}" r="5.5" fill="currentColor"/></svg>`;
+}
+const coachRing=(f,big,sub)=>{const C=2*Math.PI*44,v=Math.max(0,Math.min(1,f));
+  return `<div class="cv-ring"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="10"/>${v>0?`<circle cx="52" cy="52" r="44" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*v).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 52 52)"/>`:""}</svg><span><b>${big}</b><small>${sub}</small></span></div>`};
+function coachVis(c){
+  const id=c.id,td=today();
+  if(id==="protein"){const r=dayRec(td),g=pGoal();return coachRing((r.p||0)/g,`${Math.round(r.p||0)} g`,`/ ${Math.round(g)} g`)}
+  if(id==="esik"&&c.bar!=null)return coachRing(c.bar,`%${Math.round(c.bar*100)}`,"yolun");
+  if(id==="su"&&c.dots)return `<div class="cv-dots">${c.dots.map(([n,ok,t])=>`<span${t?' class="t"':""}><i${ok?' class="ok"':""}></i>${n}</span>`).join("")}</div>`;
+  if(["plato","tarti","hizli","koruma","koruma1"].includes(id)){const sp=coachSpark(id);if(sp)return sp}
+  const ls=sortedS().pop();
+  if(ls&&(id==="yarin"||id==="bugun")){const t=EN_ON()?enSaat(shotTime(ls)):shotTime(ls),m=/^(.+) ([AP]M)$/.exec(t);return `<div class="cv-big"><b data-notr>${m?m[1]:t}</b>${m?`<small data-notr>${m[2]}</small>`:""}<small>${id==="yarin"?"yarın":"bugün"}</small></div>`}
+  if(ls&&id==="gecikti"){const n=-diffDays(today(),addDays(ls.date,S.profile.intervalDays||7));return `<div class="cv-big"><b>+${n}</b><small>gün</small></div>`}
+  return `<div class="cv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${COACH_IC[c.ic]||""}</svg></div>`;
+}
+function coachHtml(card,mark=true){
   const c=card||coachPick();if(!c)return "";
-  const L=S.coach&&S.coach.last||{};if(L[c.id]!==today()){S.coach=S.coach||{};S.coach.last=Object.assign({},L,{[c.id]:today()})}
+  const L=S.coach&&S.coach.last||{};if(mark&&L[c.id]!==today()){S.coach=S.coach||{};S.coach.last=Object.assign({},L,{[c.id]:today()})}
   return `<div class="card coach cc-${c.c}" data-coach="${c.id}">
-    <div class="coach-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${COACH_IC[c.ic]||""}</svg><span>${esc(c.k)}</span>${c.safe?"":`<button type="button" class="coach-x" data-coach-act="x" aria-label="Bugünlük kapat">×</button>`}</div>
-    <h3>${esc(c.t)}</h3>${c.b?`<p>${c.b}</p>`:""}
+    <div class="coach-vis"><span class="coach-top">${esc(c.k)}</span>${c.safe?"":`<button type="button" class="coach-x" data-coach-act="x" aria-label="Bugünlük kapat">×</button>`}${c.vis||coachVis(c)}</div>
+    <div class="coach-b"><h3>${esc(c.t)}</h3>${c.b?`<p>${c.b}</p>`:""}
     ${c.l?`<ul>${c.l.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
     ${c.ch&&c.ch.length?`<div class="coach-ch">${c.ch.map(([e,n,g,k])=>`<button type="button" data-coach-act="prot:${k}">${icon(k,18)}${esc(n)} <b>+${g} g</b></button>`).join("")}</div>`:""}
     ${c.chk?`<div class="coach-chk"><em>Son 7 gün</em>${c.chk.map(([ok,t,a])=>!ok&&a?`<button type="button" class="no" data-coach-act="${a}"><i>!</i>${esc(t)}<b>›</b></button>`:`<span class="${ok?"ok":"no"}"><i>${ok?DZ_CHK:"!"}</i>${esc(t)}</span>`).join("")}</div>`:""}
-    ${c.dots?`<div class="coach-dots">${c.dots.map(([n,ok,t])=>`<span${t?' class="t"':""}><i${ok?' class="ok"':""}></i>${n}</span>`).join("")}</div>`:""}
-    ${c.bar!=null?`<div class="coach-bar"><i style="width:${Math.round(c.bar*100)}%"></i></div>`:""}
     ${c.a&&c.a.length?`<div class="coach-a">${c.a.map(([t,a],i)=>`<button type="button" class="${i?"g":""}" data-coach-act="${a}">${esc(t)}</button>`).join("")}</div>`:""}
-    ${c.n?`<div class="coach-n">${esc(c.n)}</div>`:""}
+    ${c.n?`<div class="coach-n">${esc(c.n)}</div>`:""}</div>
   </div>`;
 }
+/* Birden fazla kart varsa yatay kaydırmalı deste; güvenlik kartı varsa yalnız o gösterilir */
+function coachDecks(){
+  const td=today(),C=S.coach||{},x=C.d===td?C.x||[]:[],last=C.last||{};
+  const first=coachPick();if(!first)return "";if(first.safe)return coachHtml(first);
+  const L=coachCards().filter(c=>!c.safe&&!x.includes(c.id)&&!(COACH_CD[c.id]&&last[c.id]&&last[c.id]<td&&diffDays(last[c.id],td)<COACH_CD[c.id])).slice(0,4);
+  if(L.length<2)return coachHtml(first);
+  return `<div class="cdeck"><div class="cd-tr">${L.map((c,i)=>coachHtml(c,!i)).join("")}</div><div class="cd-dots" aria-hidden="true">${L.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div></div>`;
+}
 /* koç simülatörü (tests/koc-simulator.js) için: veriyi verip kartları sorar, kaydetmez */
-window.__hafifKoc={set:j=>{S=j},get:()=>S,cards:()=>coachCards(),pick:()=>coachPick(),html:c=>coachHtml(c)};
+window.__hafifKoc={set:j=>{S=j},get:()=>S,cards:()=>coachCards(),pick:()=>coachPick(),html:c=>coachHtml(c),deck:()=>coachDecks()};
 function coachAct(a,id){
   const td=today();
   if(a==="x"){const C=S.coach=S.coach||{};if(C.d!==td){C.d=td;C.x=[]}if(!C.x.includes(id))C.x.push(id);save();ANIM=true;render();return}
@@ -3363,7 +3488,7 @@ function ozetSlot(){
   if(SHOTS()&&P.penLeft===0&&ls&&diffDays(today(),addDays(ls.date,P.intervalDays||7))<=2)return penWarn();
   /* 2.0.20: eski kullanıcılara anonim sayım bilgi kartı kaldırıldı (Ayarlar → Gizlilik yeterli) */
   for(const f of [dunKart,bfBand,remCta,widgetKart,weekCard]){const h=f();if(h)return h}
-  return c?coachHtml(c):"";
+  return c?coachDecks():"";
 }
 function hizliEylem(){
   const B=[["weight","Kilo",UIC.tarti],["prot","Öğün",'<path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M8 9c0-2 1.5-3 4-3s4 1 4 3"/>'],["water","Su",UIC.damla],SHOTS()?["shot","İğne",UIC.igne]:["supp","Takviye",'<rect x="3.5" y="9" width="17" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.5 8.8l4.6 6.6"/>']];
@@ -7372,6 +7497,10 @@ function bindView(){
   const stb=v.querySelector("#stShareBtn");if(stb)stb.addEventListener("click",openStShare);
   const pso=v.querySelector("#psOn");if(pso)pso.addEventListener("click",psEnable);
   const psh=v.querySelector("#psHc");if(psh)psh.addEventListener("click",()=>{try{HP().openHealthConnectSettings()}catch(_){}});
+  v.querySelectorAll(".cdeck").forEach(dk=>{const tr=dk.querySelector(".cd-tr"),cs=[...tr.children],ds=[...dk.querySelectorAll(".cd-dots i")];
+    const up=()=>{const w=cs[0].offsetWidth+10,i=Math.max(0,Math.min(cs.length-1,Math.round(tr.scrollLeft/w)));cs.forEach((c,j)=>c.classList.toggle("off",j!==i));ds.forEach((d,j)=>d.classList.toggle("on",j===i));tr.style.height=cs[i].offsetHeight+12+"px"};
+    up();tr.addEventListener("scroll",up,{passive:true});
+    ds.forEach((d,j)=>d.addEventListener("click",()=>tr.scrollTo({left:j*(cs[0].offsetWidth+10),behavior:"smooth"})))});
   v.querySelectorAll("[data-coach-act]").forEach(b=>b.addEventListener("click",()=>coachAct(b.dataset.coachAct,b.closest("[data-coach]").dataset.coach)));
   v.querySelectorAll("[data-edit-w]").forEach(b=>b.addEventListener("click",()=>openSheet("weight",b.dataset.editW)));
   v.querySelectorAll("[data-edit-shot]").forEach(b=>b.addEventListener("click",()=>openSheet("shot",b.dataset.editShot)));

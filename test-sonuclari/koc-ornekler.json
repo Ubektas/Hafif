@@ -29,10 +29,11 @@
       ],
       "a": [
         [
-          "Protein & su",
+          "Günlük",
           "go:besin"
         ]
       ],
+      "vis": "<div class=\"cv-ring\"><svg viewBox=\"0 0 104 104\" aria-hidden=\"true\"><circle cx=\"52\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".18\" stroke-width=\"10\"/><circle cx=\"52\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-dasharray=\"195.8 276.5\" transform=\"rotate(-90 52 52)\"/></svg><span><b>85 g</b><small>/ 120 g</small></span></div>",
       "saat": 17,
       "tip": "duraklama"
     },
@@ -65,10 +66,11 @@
       ],
       "a": [
         [
-          "Protein & su",
+          "Günlük",
           "go:besin"
         ]
       ],
+      "vis": "<div class=\"cv-ring\"><svg viewBox=\"0 0 104 104\" aria-hidden=\"true\"><circle cx=\"52\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".18\" stroke-width=\"10\"/><circle cx=\"52\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-dasharray=\"195.8 276.5\" transform=\"rotate(-90 52 52)\"/></svg><span><b>85 g</b><small>/ 120 g</small></span></div>",
       "saat": 21,
       "tip": "duraklama"
     },
@@ -101,10 +103,11 @@
       ],
       "a": [
         [
-          "Protein & su",
+          "Günlük",
           "go:besin"
         ]
       ],
+      "vis": "<div class=\"cv-ring\"><svg viewBox=\"0 0 104 104\" aria-hidden=\"true\"><circle cx=\"52\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".18\" stroke-width=\"10\"/></svg><span><b>0 g</b><small>/ 140 g</small></span></div>",
       "saat": 17,
       "tip": "bos"
     }
@@ -127,6 +130,7 @@
           "go:igne"
         ]
       ],
+      "vis": "<div class=\"cv-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h4l2-5 4 10 2-5h6\"/></svg></div>",
       "saat": 9,
       "tip": "seyrek"
     },
@@ -147,6 +151,7 @@
           "go:igne"
         ]
       ],
+      "vis": "<div class=\"cv-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h4l2-5 4 10 2-5h6\"/></svg></div>",
       "saat": 9,
       "tip": "yeni"
     }
@@ -165,6 +170,7 @@
           "open:shot"
         ]
       ],
+      "vis": "<div class=\"cv-big\"><b>+1</b><small>gün</small></div>",
       "saat": 9,
       "tip": "normal"
     },
@@ -181,6 +187,7 @@
           "open:shot"
         ]
       ],
+      "vis": "<div class=\"cv-big\"><b>+3</b><small>gün</small></div>",
       "saat": 9,
       "tip": "geri"
     },
@@ -197,6 +204,7 @@
           "open:shot"
         ]
       ],
+      "vis": "<div class=\"cv-big\"><b>+2</b><small>gün</small></div>",
       "saat": 9,
       "tip": "yeni"
     }
@@ -217,6 +225,7 @@
       ],
       "n": "Koç teşhis koymaz; yalnızca kayıtlarına bakarak yönlendirir.",
       "safe": 1,
+      "vis": "<div class=\"cv-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l9.5 17h-19z\"/><path d=\"M12 10v4M12 17h.01\"/></svg></div>",
       "saat": 9,
       "tip": "seyrek"
     }
@@ -276,6 +285,7 @@
           "water:500"
         ]
       ],
+      "vis": "<div class=\"cv-dots\"><span><i class=\"ok\"></i>Per</span><span><i class=\"ok\"></i>Cum</span><span><i class=\"ok\"></i>Cmt</span><span><i class=\"ok\"></i>Paz</span><span><i class=\"ok\"></i>Pzt</span><span><i class=\"ok\"></i>Sal</span><span class=\"t\"><i></i>Çar</span></div>",
       "saat": 17,
       "tip": "geri"
     },
@@ -333,6 +343,7 @@
           "water:500"
         ]
       ],
+      "vis": "<div class=\"cv-dots\"><span><i></i>Per</span><span><i class=\"ok\"></i>Cum</span><span><i class=\"ok\"></i>Cmt</span><span><i class=\"ok\"></i>Paz</span><span><i class=\"ok\"></i>Pzt</span><span><i class=\"ok\"></i>Sal</span><span class=\"t\"><i></i>Çar</span></div>",
       "saat": 17,
       "tip": "aynigun"
     },
@@ -390,6 +401,7 @@
           "water:500"
         ]
       ],
+      "vis": "<div class=\"cv-dots\"><span><i class=\"ok\"></i>Per</span><span><i class=\"ok\"></i>Cum</span><span><i class=\"ok\"></i>Cmt</span><span><i class=\"ok\"></i>Paz</span><span><i class=\"ok\"></i>Pzt</span><span><i class=\"ok\"></i>Sal</span><span class=\"t\"><i></i>Çar</span></div>",
       "saat": 17,
       "tip": "hizli"
     }
@@ -404,10 +416,11 @@
       "b": "Son 15 günde 4,1 kg verdin; haftada vücut ağırlığının yaklaşık %2,4'i. Bu hız genelde önerilenden fazla. Doktoruna söylemen ve proteini aksatmaman iyi olur.",
       "a": [
         [
-          "Protein & su",
+          "Günlük",
           "go:besin"
         ]
       ],
+      "vis": "<svg class=\"cv-sp\" viewBox=\"0 0 260 96\" aria-hidden=\"true\"><polyline points=\"8.0,10.0 46.5,21.1 85.1,39.7 123.6,58.2 162.1,73.0 200.6,86.0\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"1\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"200.6\" cy=\"86.0\" r=\"5.5\" fill=\"currentColor\"/></svg>",
       "saat": 9,
       "tip": "hizli"
     }
@@ -426,6 +439,7 @@
           "go:kilo"
         ]
       ],
+      "vis": "<svg class=\"cv-sp\" viewBox=\"0 0 260 96\" aria-hidden=\"true\"><rect x=\"0\" y=\"10.0\" width=\"260\" height=\"19.0\" rx=\"8\" fill=\"currentColor\" opacity=\".13\"/><polyline points=\"8.0,60.0 46.5,63.8 85.1,70.2 123.6,76.5 162.1,81.6 200.6,86.0\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"1\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"200.6\" cy=\"86.0\" r=\"5.5\" fill=\"currentColor\"/></svg>",
       "saat": 9,
       "tip": "hizli"
     },
@@ -442,6 +456,7 @@
           "go:kilo"
         ]
       ],
+      "vis": "<svg class=\"cv-sp\" viewBox=\"0 0 260 96\" aria-hidden=\"true\"><rect x=\"0\" y=\"10.0\" width=\"260\" height=\"12.1\" rx=\"8\" fill=\"currentColor\" opacity=\".13\"/><polyline points=\"8.0,67.8 62.2,73.9 116.4,78.7 170.7,85.2 252.0,86.0\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"1\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"252.0\" cy=\"86.0\" r=\"5.5\" fill=\"currentColor\"/></svg>",
       "saat": 9,
       "tip": "hizli"
     },
@@ -458,6 +473,7 @@
           "go:kilo"
         ]
       ],
+      "vis": "<svg class=\"cv-sp\" viewBox=\"0 0 260 96\" aria-hidden=\"true\"><rect x=\"0\" y=\"10.0\" width=\"260\" height=\"69.1\" rx=\"8\" fill=\"currentColor\" opacity=\".13\"/><polyline points=\"8.0,44.5 20.2,49.2 32.4,37.6 44.6,42.2 56.8,53.8 69.0,60.7 81.2,51.5 93.4,58.4 105.6,53.8 117.8,65.3 130.0,69.9 142.2,63.0 154.4,69.9 166.6,83.7 178.8,79.1 191.0,81.4 203.2,65.3 215.4,83.7 227.6,86.0 239.8,86.0\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"1\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"239.8\" cy=\"86.0\" r=\"5.5\" fill=\"currentColor\"/></svg>",
       "saat": 9,
       "tip": "normal"
     }
@@ -471,6 +487,7 @@
       "t": "120 kg'ın altına 0,1 kg kaldı.",
       "b": "Bu hızla <b>Cuma</b> civarı. Başladığından beri 8,5 kg verdin.",
       "bar": 0.9883720930232565,
+      "vis": "<div class=\"cv-ring\"><svg viewBox=\"0 0 104 104\" aria-hidden=\"true\"><circle cx=\"52\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".18\" stroke-width=\"10\"/><circle cx=\"52\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-dasharray=\"273.2 276.5\" transform=\"rotate(-90 52 52)\"/></svg><span><b>%99</b><small>yolun</small></span></div>",
       "saat": 9,
       "tip": "seyrek"
     },
@@ -479,9 +496,10 @@
       "c": "accent",
       "ic": "rozet",
       "k": "Rozet",
-      "t": "%10 eşiğine 0,3 kg kaldı.",
-      "b": "Bu hızla <b>Cuma</b> civarı. Başladığından beri 7,1 kg verdin.",
-      "bar": 0.9594594594594599,
+      "t": "İlk 3 kg'a 0,4 kg kaldı.",
+      "b": "Bu hızla <b>Cumartesi</b> civarı. Başladığından beri 2,6 kg verdin.",
+      "bar": 0.8666666666666648,
+      "vis": "<div class=\"cv-ring\"><svg viewBox=\"0 0 104 104\" aria-hidden=\"true\"><circle cx=\"52\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".18\" stroke-width=\"10\"/><circle cx=\"52\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-dasharray=\"239.6 276.5\" transform=\"rotate(-90 52 52)\"/></svg><span><b>%87</b><small>yolun</small></span></div>",
       "saat": 9,
       "tip": "normal"
     },
@@ -490,9 +508,10 @@
       "c": "accent",
       "ic": "rozet",
       "k": "Rozet",
-      "t": "115 kg'ın altına 0,1 kg kaldı.",
-      "b": "Bu hızla <b>Pazar</b> civarı. Başladığından beri 2,9 kg verdin.",
-      "bar": 0.9666666666666686,
+      "t": "İlk 3 kg'a 0,2 kg kaldı.",
+      "b": "Bu hızla <b>Cuma</b> civarı. Başladığından beri 2,8 kg verdin.",
+      "bar": 0.9333333333333371,
+      "vis": "<div class=\"cv-ring\"><svg viewBox=\"0 0 104 104\" aria-hidden=\"true\"><circle cx=\"52\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".18\" stroke-width=\"10\"/><circle cx=\"52\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-dasharray=\"258.0 276.5\" transform=\"rotate(-90 52 52)\"/></svg><span><b>%93</b><small>yolun</small></span></div>",
       "saat": 9,
       "tip": "normal"
     }
@@ -511,6 +530,7 @@
           "go:kilo"
         ]
       ],
+      "vis": "<svg class=\"cv-sp\" viewBox=\"0 0 260 96\" aria-hidden=\"true\"><polyline points=\"8.0,21.7 33.7,10.0 59.4,33.4 85.1,27.5 110.7,80.2 136.4,80.2 162.1,33.4 187.8,80.2 213.5,86.0 252.0,62.6\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"213.5,86.0 252.0,62.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"252.0\" cy=\"62.6\" r=\"5.5\" fill=\"currentColor\"/></svg>",
       "saat": 9,
       "tip": "normal"
     },
@@ -527,6 +547,7 @@
           "go:kilo"
         ]
       ],
+      "vis": "<svg class=\"cv-sp\" viewBox=\"0 0 260 96\" aria-hidden=\"true\"><polyline points=\"8.0,17.2 20.8,13.6 33.7,28.1 46.5,20.9 59.4,10.0 72.2,20.9 85.1,39.0 97.9,31.7 110.7,35.3 123.6,31.7 136.4,46.2 149.3,64.3 162.1,39.0 174.9,57.0 187.8,71.5 200.6,64.3 213.5,71.5 226.3,71.5 239.2,86.0 252.0,31.7\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"239.2,86.0 252.0,31.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"252.0\" cy=\"31.7\" r=\"5.5\" fill=\"currentColor\"/></svg>",
       "saat": 9,
       "tip": "hergun"
     },
@@ -547,6 +568,7 @@
           "x"
         ]
       ],
+      "vis": "<svg class=\"cv-sp\" viewBox=\"0 0 260 96\" aria-hidden=\"true\"><polyline points=\"8.0,62.3 20.2,51.1 32.4,58.6 44.6,56.1 56.8,59.8 69.0,59.8 81.2,62.3 93.4,61.1 105.6,66.1 117.8,64.8 130.0,69.8 142.2,68.6 154.4,71.0 166.6,77.3 178.8,66.1 191.0,72.3 203.2,76.0 215.4,83.5 227.6,78.5 239.8,86.0 252.0,10.0\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"239.8,86.0 252.0,10.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"252.0\" cy=\"10.0\" r=\"5.5\" fill=\"currentColor\"/></svg>",
       "saat": 9,
       "tip": "normal"
     }
@@ -565,6 +587,7 @@
           "open:weight"
         ]
       ],
+      "vis": "<div class=\"cv-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 4C11 4 5 9 5 17v3\"/><path d=\"M20 4c0 9-5 14-13 14\"/><path d=\"M9 14l5-5\"/></svg></div>",
       "saat": 9,
       "tip": "normal"
     }
@@ -583,6 +606,7 @@
           "open:shot"
         ]
       ],
+      "vis": "<div class=\"cv-big\"><b>21:00</b><small>bugün</small></div>",
       "saat": 9,
       "tip": "normal"
     },
@@ -599,6 +623,7 @@
           "open:shot"
         ]
       ],
+      "vis": "<div class=\"cv-big\"><b>08:00</b><small>bugün</small></div>",
       "saat": 9,
       "tip": "yeni"
     },
@@ -615,6 +640,7 @@
           "open:shot"
         ]
       ],
+      "vis": "<div class=\"cv-big\"><b>09:00</b><small>bugün</small></div>",
       "saat": 9,
       "tip": "geri"
     }
@@ -633,6 +659,7 @@
           "go:igne"
         ]
       ],
+      "vis": "<div class=\"cv-big\"><b>08:00</b><small>yarın</small></div>",
       "saat": 9,
       "tip": "seyrek"
     },
@@ -649,6 +676,7 @@
           "go:igne"
         ]
       ],
+      "vis": "<div class=\"cv-big\"><b>21:00</b><small>yarın</small></div>",
       "saat": 9,
       "tip": "normal"
     },
@@ -665,6 +693,7 @@
           "go:igne"
         ]
       ],
+      "vis": "<div class=\"cv-big\"><b>09:00</b><small>yarın</small></div>",
       "saat": 9,
       "tip": "normal"
     }
@@ -680,23 +709,26 @@
       "chk": [
         [
           false,
-          "Protein 2/7 gün hedefte"
+          "Bu hafta protein hedefini 2 gün tamamladın",
+          "go:besin"
         ],
         [
           false,
-          "Su ortalaman 1,4 L"
+          "Bu hafta su ortalaman 1,4 litre",
+          "go:besin"
         ],
         [
           null,
-          "Bu ay ölçü almadın"
+          "Bu ay hiç ölçü girişi yapmadın",
+          "meas"
         ],
         [
           false,
-          "Direnç egzersizi 0/3 gün"
+          "Bu hafta hiç direnç egzersizi yapmadın"
         ],
         [
           true,
-          "İğnelerin zamanında"
+          "Bu hafta iğneni zamanında yaptın"
         ]
       ],
       "a": [
@@ -710,6 +742,7 @@
         ]
       ],
       "n": "",
+      "vis": "<svg class=\"cv-sp\" viewBox=\"0 0 260 96\" aria-hidden=\"true\"><polyline points=\"8.0,10.0 20.2,24.5 32.4,28.1 44.6,35.3 56.8,39.0 69.0,42.6 81.2,35.3 93.4,35.3 105.6,24.5 117.8,42.6 130.0,60.7 142.2,57.0 154.4,75.1 166.6,75.1 178.8,75.1 191.0,78.8 203.2,71.5 215.4,86.0 227.6,82.4 239.8,86.0\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"215.4,86.0 227.6,82.4 239.8,86.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"239.8\" cy=\"86.0\" r=\"5.5\" fill=\"currentColor\"/></svg>",
       "saat": 9,
       "tip": "hergun"
     },
@@ -723,23 +756,26 @@
       "chk": [
         [
           false,
-          "Protein 3/7 gün hedefte"
+          "Bu hafta protein hedefini 3 gün tamamladın",
+          "go:besin"
         ],
         [
           false,
-          "Su ortalaman 1,5 L"
+          "Bu hafta su ortalaman 1,5 litre",
+          "go:besin"
         ],
         [
           null,
-          "Bu ay ölçü almadın"
+          "Bu ay hiç ölçü girişi yapmadın",
+          "meas"
         ],
         [
           false,
-          "Direnç egzersizi 0/3 gün"
+          "Bu hafta hiç direnç egzersizi yapmadın"
         ],
         [
           true,
-          "İğnelerin zamanında"
+          "Bu hafta iğneni zamanında yaptın"
         ]
       ],
       "a": [
@@ -753,6 +789,7 @@
         ]
       ],
       "n": "",
+      "vis": "<svg class=\"cv-sp\" viewBox=\"0 0 260 96\" aria-hidden=\"true\"><polyline points=\"8.0,86.0 20.2,86.0 32.4,86.0 44.6,65.3 56.8,79.1 69.0,51.5 81.2,37.6 93.4,51.5 105.6,58.4 117.8,37.6 130.0,37.6 142.2,30.7 154.4,37.6 166.6,44.5 178.8,30.7 191.0,44.5 203.2,44.5 215.4,16.9 227.6,10.0 239.8,16.9\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"215.4,16.9 227.6,10.0 239.8,16.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"239.8\" cy=\"16.9\" r=\"5.5\" fill=\"currentColor\"/></svg>",
       "saat": 9,
       "tip": "geri"
     },
@@ -766,23 +803,26 @@
       "chk": [
         [
           false,
-          "Protein 1/7 gün hedefte"
+          "Bu hafta protein hedefini 1 gün tamamladın",
+          "go:besin"
         ],
         [
           false,
-          "Su ortalaman 1,4 L"
+          "Bu hafta su ortalaman 1,4 litre",
+          "go:besin"
         ],
         [
           null,
-          "Bu ay ölçü almadın"
+          "Bu ay hiç ölçü girişi yapmadın",
+          "meas"
         ],
         [
           false,
-          "Direnç egzersizi 0/3 gün"
+          "Bu hafta hiç direnç egzersizi yapmadın"
         ],
         [
           true,
-          "İğnelerin zamanında"
+          "Bu hafta iğneni zamanında yaptın"
         ]
       ],
       "a": [
@@ -796,6 +836,7 @@
         ]
       ],
       "n": "",
+      "vis": "<svg class=\"cv-sp\" viewBox=\"0 0 260 96\" aria-hidden=\"true\"><polyline points=\"8.0,86.0 20.2,67.0 32.4,55.6 44.6,70.8 56.8,59.4 69.0,51.8 81.2,40.4 93.4,63.2 105.6,48.0 117.8,59.4 130.0,44.2 142.2,48.0 154.4,48.0 166.6,17.6 178.8,44.2 191.0,40.4 203.2,25.2 215.4,21.4 227.6,13.8 239.8,10.0 252.0,17.6\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"227.6,13.8 239.8,10.0 252.0,17.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"252.0\" cy=\"17.6\" r=\"5.5\" fill=\"currentColor\"/></svg>",
       "saat": 9,
       "tip": "geri"
     }
@@ -814,6 +855,7 @@
           "go:kilo"
         ]
       ],
+      "vis": "<svg class=\"cv-sp\" viewBox=\"0 0 260 96\" aria-hidden=\"true\"><rect x=\"0\" y=\"55.2\" width=\"260\" height=\"30.8\" rx=\"8\" fill=\"currentColor\" opacity=\".13\"/><polyline points=\"8.0,10.0 44.6,20.3 81.2,29.5 117.8,44.9 154.4,58.3 191.0,68.5 252.0,74.7\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"1\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"252.0\" cy=\"74.7\" r=\"5.5\" fill=\"currentColor\"/></svg>",
       "saat": 9,
       "tip": "hizli"
     }
