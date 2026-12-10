@@ -139,7 +139,7 @@ const TR_HARF = /[çğışöüÇĞİŞÖÜ]/;
     ok('en-GB: gün şeridi pazartesi ile başlıyor', gl[0] === 'Mo', gl);
     await sekme(p, 'ayar');
     const ay = await p.evaluate(() => ({ dil: [...document.querySelectorAll('[data-lang-set]')].map(e => e.innerText.trim()), birim: [...document.querySelectorAll('[data-unit-set]')].map(e => e.dataset.unitSet) }));
-    ok('Ayarlar: Dil kartı (Automatic / Türkçe / English) ve birim seçenekleri', ay.dil.length === 3 && ay.dil.includes('Türkçe') && ay.dil.includes('English') && ay.birim.includes('w:lb') && ay.birim.includes('v:oz') && ay.birim.includes('h:in'), ay);
+    ok('Ayarlar: Dil kartı (Automatic / Türkçe / English / Deutsch / Français / Español) ve birim seçenekleri', ay.dil.length === 6 && ay.dil.includes('Deutsch') && ay.dil.includes('Türkçe') && ay.dil.includes('English') && ay.birim.includes('w:lb') && ay.birim.includes('v:oz') && ay.birim.includes('h:in'), ay);
     await p.click('[data-unit-set="w:lb"]'); await p.waitForTimeout(300);
     await sekme(p, 'kilo'); const k2 = (await gorunen(p)).join(' ');
     const sk = await p.evaluate(() => window.__hf.S.weights.map(x => x.kg));
