@@ -1,0 +1,274 @@
+[
+ [
+  "Hafif</div>",
+  "{AD}</div>"
+ ],
+ [
+  "Hafif</b>",
+  "{AD}</b>"
+ ],
+ [
+  "Hafif seninle<br><em>neler yapar?</em>",
+  "Que fait {AD}<br><em>pour toi ?</em>"
+ ],
+ [
+  "<small>Tartı</small><b>Tartın yerinde sayınca nedenini anlatır.</b>",
+  "<small>Balance</small><b>T'explique pourquoi la balance stagne.</b>"
+ ],
+ [
+  "<small>Ne yesem?</small><b>Akşam ne yiyeceğini Türk mutfağından önerir.</b>",
+  "<small>Idées repas</small><b>Propose un dîner selon tes protéines restantes.</b>"
+ ],
+ [
+  "<small>İğne</small><b>İğne gününü ve doz artışını unutturmaz.</b>",
+  "<small>Injections</small><b>Retient ton jour d'injection et tes paliers.</b>"
+ ],
+ [
+  "<small>Her gün</small><b>Suyunu, adımını, takviyeni tek yerde takip eder.</b>",
+  "<small>Chaque jour</small><b>Suit eau, pas et compléments au même endroit.</b>"
+ ],
+ [
+  "<small>İlerleme</small><b>Kaslarını ve ilerlemeni egzersiz ve fotoğrafla izlersin.</b>",
+  "<small>Progrès</small><b>Suis tes progrès avec sport et photos.</b>"
+ ],
+ [
+  "<small>Doktor</small><b>Doktoruna tek bir rapor götürürsün.</b>",
+  "<small>Médecin</small><b>Un rapport à apporter à ton médecin.</b>"
+ ],
+ [
+  "<span>Hesap yok</span><span>Reklam yok</span><span>Veri telefonunda</span>",
+  "<span>Sans compte</span><span>Sans pub</span><span>Données en local</span>"
+ ],
+ [
+  "Akşam ne yesem?<br><em>Hafif söylesin.</em>",
+  "Que manger ce soir ?<br><em>Demande à {AD}.</em>"
+ ],
+ [
+  "Kalan proteinine ve iştahına göre, Türk mutfağından.",
+  "Selon tes protéines restantes et ton appétit."
+ ],
+ [
+  "<b>Tavuk şiş ve bulgur</b><small>Akşam için</small>",
+  "<b>Brochettes de poulet, riz</b><small>Pour le dîner</small>"
+ ],
+ [
+  "<span class=\"tag\">Öneri</span>",
+  "<span class=\"tag\">Idée</span>"
+ ],
+ [
+  "<b>Mercimek çorbası ve yoğurt</b><small>İştahın azsa hafif bir seçenek</small>",
+  "<b>Soupe de lentilles et yaourt</b><small>Option légère si tu as peu faim</small>"
+ ],
+ [
+  "<b>Menemen ve beyaz peynir</b><small>Kahvaltı için</small>",
+  "<b>Œufs et fromage blanc</b><small>Pour le matin</small>"
+ ],
+ [
+  "Dokun, proteinin tek seferde eklensin.",
+  "Une touche, protéines notées."
+ ],
+ [
+  "İğne günü ve<br><em>doz artışı, hep aklında.</em>",
+  "Injections et<br><em>paliers, bien suivis.</em>"
+ ],
+ [
+  "Sıradaki iğnen, önerilen bölge ve doktorunun planı.",
+  "Prochaine injection, zone suggérée, plan de ton médecin."
+ ],
+ [
+  "<small>Sıradaki iğne</small><b>Pazar sabahı</b><span>Önerilen bölge: karın, sol</span>",
+  "<small>Prochaine injection</small><b>Dimanche matin</b><span>Zone suggérée : ventre, gauche</span>"
+ ],
+ [
+  "Doz planım 🗓️",
+  "Mon plan de doses 🗓️"
+ ],
+ [
+  "<b>1. basamak</b><small>Tamamlandı</small>",
+  "<b>Palier 1</b><small>Fait</small>"
+ ],
+ [
+  "<b>2. basamak</b><small>Tamamlandı</small>",
+  "<b>Palier 2</b><small>Fait</small>"
+ ],
+ [
+  "<b>3. basamak</b><small>Şu an · 2. hafta</small>",
+  "<b>Palier 3</b><small>Actuel · sem. 2</small>"
+ ],
+ [
+  "<b>4. basamak</b><small>Sıradaki</small>",
+  "<b>Palier 4</b><small>Suivant</small>"
+ ],
+ [
+  "<b>Gelecek hafta doz artıyor</b><span>Yeni kalemini bu hafta al.</span>",
+  "<b>Nouveau palier la semaine pro</b><span>Pense à ton nouveau stylo.</span>"
+ ],
+ [
+  "Seni tanıyan<br><em>bir koç.</em>",
+  "Un coach qui<br><em>te connaît.</em>"
+ ],
+ [
+  "Kayıtlarına bakar, doğru anda tek bir öneri verir.",
+  "Lit tes données et donne un conseil au bon moment."
+ ],
+ [
+  "Tartı üç gündür yerinde ama belin incelmiş. Yağ kaybı sürüyor. 💪<small>Duraklama · bugün</small>",
+  "La balance stagne depuis trois jours, mais ton tour de taille a baissé. Continue. 💪<small>Plateau · aujourd'hui</small>"
+ ],
+ [
+  "Bulantı yine başladı…",
+  "Encore des nausées…"
+ ],
+ [
+  "Senin döngünde en çok iğneden sonraki 2. gün oluyor, yarın hafifler. Bugün küçük ve sık ye. 🍵<small>Son iğnelerine göre</small>",
+  "Dans ton cycle, le pic est au 2e jour après l'injection ; ça ira mieux demain. Mange peu et souvent. 🍵<small>D'après tes dernières injections</small>"
+ ],
+ [
+  "Bu hafta proteinde bir gün daha yeter. 🥚",
+  "Plus qu'un jour de protéines cette semaine. 🥚"
+ ],
+ [
+  "Hepsi telefonunda hesaplanır. Koç teşhis koymaz, doktorunun yerine geçmez.",
+  "Tout est calculé sur ton téléphone. Le coach ne pose pas de diagnostic et ne remplace pas ton médecin."
+ ],
+ [
+  "Yolun nereye<br><em>gidiyor, gör.</em>",
+  "Vois où<br><em>tu vas.</em>"
+ ],
+ [
+  "Kilo eğrin, hızın ve bu hızla hedefe varacağın zaman.",
+  "Ta courbe de poids, ton rythme et quand tu atteindras ton objectif."
+ ],
+ [
+  ">Başlangıç<",
+  ">Départ<"
+ ],
+ [
+  ">Hedef<",
+  ">Objectif<"
+ ],
+ [
+  "Bu hızla hedefe <b>Mart</b>",
+  "À ce rythme : <b>mars</b>"
+ ],
+ [
+  "<small>Her pazartesi</small><h3>Haftan, tek bakışta</h3>",
+  "<small>Chaque lundi</small><h3>Ta semaine en bref</h3>"
+ ],
+ [
+  ">Su<",
+  ">Eau<"
+ ],
+ [
+  ">Adım<",
+  ">Pas<"
+ ],
+ [
+  "Bu haftanın tek hedefi: proteinde bir gün daha.",
+  "Ton objectif : un jour de protéines en plus."
+ ],
+ [
+  "Küçük alışkanlıklar,<br><em>tek dokunuş.</em>",
+  "Petits gestes,<br><em>une touche.</em>"
+ ],
+ [
+  "Su, adım, takviye ve Ne yesem?; ana ekrandan tek dokunuş.",
+  "Eau, pas, compléments, idées repas : une touche chacun."
+ ],
+ [
+  "<b>Su</b><span>Bardağını seç, tek dokunuşla ekle</span>",
+  "<b>Eau</b><span>Choisis ton verre, une touche suffit</span>"
+ ],
+ [
+  "<b>Adım</b><span>Health Connect'ten kendiliğinden</span>",
+  "<b>Pas</b><span>Automatiquement via Health Connect</span>"
+ ],
+ [
+  "<b>Adım</b><span>Apple Sağlık'tan kendiliğinden</span>",
+  "<b>Pas</b><span>Automatiquement via Santé</span>"
+ ],
+ [
+  "<b>Takviye</b><span>Sabah, akşam, gece programın</span>",
+  "<b>Compléments</b><span>Ton programme matin, soir et nuit</span>"
+ ],
+ [
+  "Bardağını seç, tek dokunuşla ekle",
+  "Choisis ton verre, une touche suffit"
+ ],
+ [
+  "Health Connect'ten kendiliğinden",
+  "Automatiquement via Health Connect"
+ ],
+ [
+  "Ana ekran widget'ları",
+  "Aujourd'hui, en bref"
+ ],
+ [
+  "Tartının göremediğini<br><em>sen gör.</em>",
+  "Vois au-delà<br><em>de la balance.</em>"
+ ],
+ [
+  "Haftalık fotoğraf, kas koruma ve vücut ölçüleri.",
+  "Photos hebdo, maintien musculaire et mensurations."
+ ],
+ [
+  "<b>1. hafta</b>",
+  "<b>Semaine 1</b>"
+ ],
+ [
+  "<b>8. hafta</b>",
+  "<b>Semaine 8</b>"
+ ],
+ [
+  "Fotoğraflar galeride görünmez, telefondan çıkmaz",
+  "Photos hors galerie, gardées sur ton téléphone"
+ ],
+ [
+  "<h3>Kas koruma 🏋️</h3><p>Haftada birkaç gün direnç egzersizi, tek dokunuşla.</p>",
+  "<h3>Muscles 🏋️</h3><p>Du renforcement quelques jours par semaine, noté d'une touche.</p>"
+ ],
+ [
+  "<span>Sal</span>",
+  "<span>mar.</span>"
+ ],
+ [
+  "<span>Per</span>",
+  "<span>jeu.</span>"
+ ],
+ [
+  "<span>Cmt</span>",
+  "<span>sam.</span>"
+ ],
+ [
+  "<span>Paz</span>",
+  "<span>dim.</span>"
+ ],
+ [
+  "Doktoruna hazır git.<br><em>Verilerin sende kalsın.</em>",
+  "Ton RDV médical, prêt.<br><em>Tes données, à toi.</em>"
+ ],
+ [
+  "Kilo, doz, yan etki ve ölçülerin tek bir PDF raporda.",
+  "Poids, doses, effets secondaires et mensurations dans un seul PDF."
+ ],
+ [
+  "📄 PDF rapor",
+  "📄 Rapport PDF"
+ ],
+ [
+  "<b>Hesap yok</b><small>Kayıt olmadan başla</small>",
+  "<b>Sans compte</b><small>Commence sans inscription</small>"
+ ],
+ [
+  "<b>Reklam yok</b><small>Takip de yok</small>",
+  "<b>Sans pub</b><small>Et sans pistage</small>"
+ ],
+ [
+  "<b>İnternetsiz</b><small>Her şey telefonunda</small>",
+  "<b>Hors ligne</b><small>Tout sur ton téléphone</small>"
+ ],
+ [
+  "<b>Yedekle, taşı</b><small>Yeni telefona geçer</small>",
+  "<b>Sauvegarde</b><small>Te suit sur un autre téléphone</small>"
+ ]
+]
