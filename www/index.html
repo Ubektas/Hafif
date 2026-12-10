@@ -129,7 +129,7 @@
   --bg:#F1F5F3; --glow:#DDEFE7; --surface:#FFFFFF; --surface-2:#FFFFFF; --sunk:#EDF3F0; --fg:#0B2420; --muted:#5F726C; --line:#E0E8E4;
   --accent:#0E7C66; --accent-soft:#E1F3EC; --accent-ink:#FFFFFF; --fat:#7A63B8; --fat-soft:#EEEAF8; --shot:#27407A; --shot-soft:#E6EBF5; --protein-ink:#8A5A10; --mint:#9FF0D6;
   --emerald-1:#126B58; --emerald-2:#0B3B33; --bar-lbl:#0B3B33; --head:#0B3B33; --chipbg:rgba(255,255,255,.75); --warnbg:#FFF4E5; --warnfg:#8A5A10;
-  --supp:#B8577A; --supp-soft:#F7E8EE; --step-ring:#1C8EA6; --cs1:#D3E6DE; --cs2:#9CCDBB; --cst:#0B3B33; --cl:#7FD3B8; --cb1:#F4EFFF; --cb2:#E6DCFB; --good:#12855D; --bad:#D04545; --water:#2E8BC0; --water-2:#7CC0E8; --water-soft:#E4F1F8; --protein:#C27A12; --protein-soft:#FBF0DC;
+  --supp:#B8577A; --supp-soft:#F7E8EE; --step-ring:#0E7C66; --cs1:#D3E6DE; --cs2:#9CCDBB; --cst:#0B3B33; --cl:#7FD3B8; --cb1:#F4EFFF; --cb2:#E6DCFB; --good:#12855D; --bad:#D04545; --water:#2E8BC0; --water-2:#7CC0E8; --water-soft:#E4F1F8; --protein:#C27A12; --protein-soft:#FBF0DC;
   --shadow:0 1px 2px rgba(11,36,32,.04),0 14px 34px -18px rgba(11,59,51,.22);
   --f-display:"Outfit", ui-rounded, system-ui, sans-serif;
   --f-body:"Figtree", system-ui, -apple-system, sans-serif;
@@ -140,9 +140,9 @@
   --bg:#08171A; --glow:#0E2D27; --surface:#10221F; --surface-2:#132824; --sunk:#0B1C19; --fg:#E4F1EC; --muted:#8FA8A1; --line:#1D3631;
   --accent:#43C9A0; --accent-soft:#103A30; --accent-ink:#04201A; --fat:#A493DD; --fat-soft:#241F38; --shot:#5571C2; --shot-soft:#172038; --protein-ink:#F0C27A; --mint:#9FF0D6;
   --emerald-1:#167A64; --emerald-2:#0C4A3F; --bar-lbl:#7FD9BD; --head:#CFEDE3; --chipbg:rgba(255,255,255,.06); --warnbg:#3A2A10; --warnfg:#F3C77B;
-  --supp:#E28BAE; --supp-soft:#3A1C28; --step-ring:#3DB5C4; --cs1:#24443C; --cs2:#2F5A4F; --cst:#E4F1EC; --cl:#3F9C80; --cb1:#2A2340; --cb2:#231D36; --good:#3FC48F; --bad:#F06B6B; --water:#4FA6D6; --water-2:#7CC0E8; --water-soft:#10293A; --protein:#D9952F; --protein-soft:#33260F;
+  --supp:#E28BAE; --supp-soft:#3A1C28; --step-ring:#43C9A0; --cs1:#24443C; --cs2:#2F5A4F; --cst:#E4F1EC; --cl:#3F9C80; --cb1:#2A2340; --cb2:#231D36; --good:#3FC48F; --bad:#F06B6B; --water:#4FA6D6; --water-2:#7CC0E8; --water-soft:#10293A; --protein:#D9952F; --protein-soft:#33260F;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -18px rgba(0,0,0,.6);
-  color-scheme:dark; --seinsfg:#B9C6F2; --step:#5EEAD4; --step-2:#2DD4BF; --step-soft:#0E3340;
+  color-scheme:dark; --seinsfg:#B9C6F2; --step:#5EEAD4; --step-2:#2DD4BF; --step-soft:#103A30;
 }
 :root[data-hf="dark"] nav.tabs{background:rgba(10,24,22,.88)}
 :root[data-hf="dark"] .nextms{background:linear-gradient(135deg,var(--accent-soft),var(--surface));border-color:rgba(67,201,160,.15)}
@@ -1057,9 +1057,10 @@ button.bcell:active .medal{transform:scale(.94)}button.bcell:focus-visible{outli
 .btn:disabled{opacity:.4;cursor:default}
 @media (prefers-reduced-motion:reduce){.obdots i,.obopt{transition:none}}
 /* adımlar (Health Connect, yalnızca Android) */
-:root{--step:#0E7490;--step-2:#22B8C8;--step-soft:#DCF2F4}
+:root{--step:#0E7C66;--step-2:#2FB58F;--step-soft:#E1F3EC}
 /* adım kartı: okyanus (petrol mavisi zemin, turkuaz vurgu); her iki temada aynı */
-.stcard{--o1:#0F4C6E;--o2:#0A2C42;--oac:#5EEAD4;--osoft:#C3E3EE;--oin:#0C3A55;background:linear-gradient(160deg,var(--o1),var(--o2));color:#fff;padding:20px}
+.stcard{--o1:#0E2A25;--o2:#0E2A25;--oac:#5EEAD4;--osoft:#BFD9D1;--oin:#0A201C;background:var(--o1);color:#fff;padding:20px;border-radius:26px;box-shadow:0 12px 26px -16px rgba(4,30,26,.55)}
+:root[data-hf="dark"] .stcard{--o1:#123630;--o2:#123630;--oin:#0C2622;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
 .stcard .sthead h2{color:#fff}.stcard .pvtag{background:rgba(255,255,255,.14);color:var(--osoft)}.stcard .sthead .muted{color:var(--osoft)}
 .stnum{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.stnum b{font:700 44px var(--f-display);letter-spacing:-.03em;line-height:1}.stnum small{color:var(--osoft);font-size:14px;margin-left:4px}.stnum em{font:600 14px var(--f-body);font-style:normal;color:var(--oac);white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .stpath{position:relative;height:40px}.stpath .trk{position:absolute;left:0;right:30px;top:17px;height:6px;border-radius:99px;background:rgba(255,255,255,.15)}
@@ -1275,6 +1276,10 @@ nav.tabs .in{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-wid
 .hgl{position:absolute;left:0;right:0;z-index:1;border-top:1.5px dashed color-mix(in oklab,var(--accent) 70%,transparent);pointer-events:none}.hgl em{position:absolute;left:0;top:-9px;font:600 11px var(--f-body);font-style:normal;color:var(--accent);background:var(--surface);padding:1px 6px 1px 0;border-radius:0 6px 6px 0;line-height:16px}
 .htip{position:absolute;right:0;top:0;background:var(--head);color:var(--bg);border-radius:9px;padding:4px 9px;font:600 11px var(--f-body);white-space:nowrap}
 .hax{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:-6px}
+.st3{grid-template-columns:repeat(3,1fr)}.st3 b{font-size:16px}
+.hlg{display:flex;gap:14px;font-size:11.5px;color:var(--muted)}.hlg span{display:inline-flex;align-items:center;gap:5px}.hlg i{width:9px;height:9px;border-radius:3px;background:color-mix(in oklab,var(--step-ring) 35%,var(--surface))}.hlg i.ok{background:var(--step-ring)}
+.stpage{cursor:default}.stpage .sthead{align-items:center;gap:8px}.stpage .sthead h2{flex:1}
+.stsh{flex:none;width:34px;height:34px;border-radius:11px;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
 .hrl{display:flex;flex-direction:column}.hrr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.hrr:first-child{border-top:0}
 .hrr b{font:700 14px var(--f-display);color:var(--head)}.hrr em{font-style:normal;font-weight:600;color:var(--muted);font-size:12.5px}.hrr em.ok{color:var(--accent)}
 /* İğneler: ince kalem, tek satırlık geçmiş, doz başına */
@@ -1655,6 +1660,11 @@ const EN={
 "günlük ortalama":"daily average",
 "gün hedefi tuttu":"days hit the goal",
 "en iyi gün · {d}":"best day · {d}",
+"ortalama":"average",
+"gün hedefte":"days on goal",
+"en iyi · {d}":"best · {d}",
+"hedefi tuttu":"goal hit",
+"altında kaldı":"below goal",
 "{d}: {n} adım":"{d}: {n} steps",
 "Dün: {n} adım":"Yesterday: {n} steps",
 "Bugün: {n} adım":"Today: {n} steps",
@@ -3759,7 +3769,7 @@ function weekCanvas(){
   c.fillStyle="#fff";c.font=`700 260px ${FONT_D}`;const t=D.dkg!=null?(D.dkg?sg(D.dkg):"±0,0"):"—";c.fillText(t,84,560);
   const tw=c.measureText(t).width;c.font=`500 80px ${FONT_D}`;c.fillStyle="rgba(255,255,255,.75)";c.fillText("kg",100+tw,560);
   c.font=`500 44px ${FONT_B}`;c.fillStyle="rgba(255,255,255,.7)";c.fillText(D.dkg!=null?(D.tot!=null&&D.tot!==D.dkg?`geçen hafta · toplam ${sg(D.tot)} kg`:"geçen hafta"):"geçen hafta tartı yok",96,640);
-  let y=860;const col={p:"#E9A23B",w:"#4FA9CC",st:"#3DB5C4",sp:"#E07AA0"},L=EN_ON()?["M","T","W","T","F","S","S"]:["P","S","Ç","P","C","C","P"];
+  let y=860;const col={p:"#E9A23B",w:"#4FA9CC",st:"#2FB58F",sp:"#E07AA0"},L=EN_ON()?["M","T","W","T","F","S","S"]:["P","S","Ç","P","C","C","P"];
   c.font=`600 34px ${FONT_B}`;c.fillStyle="rgba(255,255,255,.5)";L.forEach((x,i)=>{c.textAlign="center";c.fillText(x,330+i*90,y)});c.textAlign="left";y+=80;
   for(const r of D.rows){c.fillStyle="#fff";c.font=`600 46px ${FONT_B}`;c.fillText(r.n,96,y+16);
     r.st.forEach((v,i)=>{const x=330+i*90;c.beginPath();c.arc(x,y,33,0,Math.PI*2);if(v===2){c.fillStyle=col[r.k];c.fill()}else{c.lineWidth=5;c.strokeStyle=v?col[r.k]:"rgba(255,255,255,.22)";c.stroke()}});
@@ -6925,7 +6935,7 @@ const tipHtml=(id,t)=>tipSeen(id)?"":`<div class="tip" data-tip="${id}"><svg vie
 /* sayaçlı ipucu: ilk n açılışta göster */
 const tipCount=(id,n)=>{const t=S.profile.tips||{},c=+t["c_"+id]||0;if(c>=n)return false;S.profile.tips=Object.assign({},t,{["c_"+id]:c+1});save();return true};
 document.addEventListener("click",e=>{const x=e.target.closest("[data-tipx]");if(x){e.stopPropagation();tipDone(x.dataset.tipx)}},true);
-let HOURS=null,stRange=(()=>{try{return +localStorage.getItem("hf-strange")||30}catch(_){return 30}})();
+let HOURS=null,stRange=(()=>{try{const v=+localStorage.getItem("hf-strange");return v===90?90:30}catch(_){return 30}})();
 /* Adım geçmişi: 7 / 30 / 90 gün; toplam, ortalama, hedef tutulan gün, en iyi gün; çubuğa dokununca o günün sayısı */
 function stHistory(){
   const g=stepGoal(),D=[...Array(stRange)].map((_,k)=>{const d=addDays(today(),-(stRange-1-k));return {d,n:stepsOn(d)}}),has=D.filter(x=>x.n>0);
@@ -6934,14 +6944,12 @@ function stHistory(){
   const mx=Math.max(g*1.15,...D.map(x=>x.n)),y=D.length-2>=0?D[D.length-2]:D[0];
   const lbl=d=>{const a=diffDays(d,today());return a===0?"Bugün":a===1?"Dün":toD(d).toLocaleDateString(LOC,{day:"numeric",month:"short"})};
   const bars=D.map(x=>`<button type="button" class="hb${x.n>=g?" ok":""}${x.d===y.d?" sel":""}" data-hd="${x.d}" data-hn="${x.n}" aria-label="${lbl(x.d)}: ${fmtN(x.n)} adım"><i style="height:${Math.max(2,x.n/mx*100)}%"></i></button>`).join("");
-  const rows=D.slice(-7).reverse().map(x=>{const df=x.n-g,dn=toD(x.d).toLocaleDateString(LOC,{weekday:"long"}),a=diffDays(x.d,today());
-    return `<div class="hrr"><span>${a===0?"Bugün":a===1?"Dün · "+dn:dn.charAt(0).toUpperCase()+dn.slice(1)}</span><span><b>${fmtN(x.n)}</b> ${x.n?(df>=0?`<em class="ok">✓ +${fmtN(df)}</em>`:`<em>−${fmtN(-df)}</em>`):""}</span></div>`}).join("");
   return `<div class="card sthist"><h2>Adım geçmişi</h2>
-    <div class="kseg sts" role="radiogroup" aria-label="Süre">${[[7,"7 gün"],[30,"30 gün"],[90,"3 ay"]].map(([v,t])=>`<button type="button" role="radio" data-strange="${v}" aria-checked="${stRange===v}">${t}</button>`).join("")}</div>
-    <div class="st4"><div><b>${fmtN(tot)}</b><small>toplam adım</small></div><div><b>${fmtN(avg)}</b><small>günlük ortalama</small></div><div><b>${hit} / ${has.length}</b><small>gün hedefi tuttu</small></div><div><b>${fmtN(best.n)}</b><small>en iyi gün · ${toD(best.d).toLocaleDateString(LOC,{day:"numeric",month:"short"})}</small></div></div>
+    <div class="kseg sts" role="radiogroup" aria-label="Süre">${[[30,"30 gün"],[90,"3 ay"]].map(([v,t])=>`<button type="button" role="radio" data-strange="${v}" aria-checked="${stRange===v}">${t}</button>`).join("")}</div>
+    <div class="st4 st3"><div><b>${fmtN(avg)}</b><small>ortalama</small></div><div><b>${hit} / ${has.length}</b><small>gün hedefte</small></div><div><b>${fmtN(best.n)}</b><small>en iyi · ${toD(best.d).toLocaleDateString(LOC,{day:"numeric",month:"short"})}</small></div></div>
     <div class="hch${stRange>30?" thin":""}"><div class="hgl" style="bottom:${g/mx*100}%"><em>hedef ${fmtN(g)}</em></div>${bars}<span class="htip" id="hTip">${lbl(y.d)} · ${fmtN(y.n)} adım</span></div>
     <div class="hax"><span>${toD(D[0].d).toLocaleDateString(LOC,{day:"numeric",month:"short"})}</span><span>Bugün</span></div>
-    <div class="hrl">${rows}</div>
+    <div class="hlg"><span><i class="ok"></i>hedefi tuttu</span><span><i></i>altında kaldı</span></div>
     ${has.length<stRange?`<p class="muted" style="margin:0;font-size:12.5px">${has.length} günlük kayıt var; uygulamayı kullandıkça geçmiş dolar.</p>`:""}</div>`;
 }
 function vAdim(){
@@ -6951,13 +6959,12 @@ function vAdim(){
   const wk=[...Array(7)].map((_,i)=>stepsOn(addDays(today(),-i))),avg=wk.reduce((a,b)=>a+b,0)/7;
   const H=PV()?DEMO_H:HOURS||Array(24).fill(0),mx=Math.max(1,...H);
   return `<section>${back}
-    ${stepCard().replace('data-go="adim"','')}
+    ${stepCard().replace('<button type="button" class="card stcard" data-go="adim">','<div class="card stcard stpage">').replace(/<\/button>$/,'</div>').replace('</h2>','</h2><button type="button" class="stsh" id="stShareBtn" aria-label="Adımlarını paylaş"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>')}
     ${!PV()&&ASP()&&S.hc.empty&&!(S.ps&&S.ps.on)?`<div class="card pscard"><h2>Health Connect'e adım gelmiyor</h2><p class="muted" style="margin:0;font-size:14px">Telefonundaki sağlık uygulaması Health Connect'e henüz adım yazmıyor. Hafif adımlarını telefonun kendi sayacıyla sayabilir; pil harcamaz, veriler telefonda kalır.</p><button type="button" class="btn stepbtn" id="psOn">Telefonun sayacıyla say</button><button type="button" class="linkbtn" id="psHc">Health Connect ayarlarını aç</button></div>`:""}
     <div class="card" style="display:flex;flex-direction:column;gap:16px;align-items:stretch" hidden>
       <div class="stbig">${stRing(n,200,16)}<div><b>${fmtN(n)}</b><span>hedef ${fmtN(g)} adım</span></div></div>
       <div class="sttrio"><div><b>${E.km.toLocaleString(LOC,{maximumFractionDigits:1})} km</b><span>mesafe (tahmini)</span></div><div><b>${fmtN(E.kcal)}</b><span>kcal (tahmini)</span></div><div><b>${fmtN(E.min)} dk</b><span>yürüyüş (tahmini)</span></div></div></div>
     <div class="card"><h2 style="margin-bottom:10px">Gün içinde</h2><div class="sthours">${H.map(v=>`<i class="${v>=mx*.6&&v>0?"h":""}" style="height:${Math.max(4,v/mx*100)}%"></i>`).join("")}</div><div class="sthx"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
-    <button type="button" class="card stshare" id="stShareBtn"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span><span style="flex:1;min-width:0;text-align:left"><b>Adımlarını paylaş</b><small>Fotoğraflı ya da hazır kart · WhatsApp, Instagram ya da Hafif ekibi</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
     ${stHistory()}
     <div class="stsrc"><span class="mi" style="width:30px;height:30px;border-radius:10px;background:var(--step-soft);color:var(--step);display:grid;place-items:center">${HEART.replace('<svg ','<svg width="18" height="18" ')}</span>${PV()?"<span><b>Önizleme · örnek veriler.</b> Gerçek adımların Android uygulamasında Health Connect'ten gelir.</span>":`${PS_TODAY?"Telefonun adım sayacından":hcAbl()} · ${S.hc.last?"son güncelleme "+new Date(S.hc.last).toLocaleTimeString(LOC,{hour:"2-digit",minute:"2-digit"}):"güncelleniyor"} · hedefini Ayarlar'dan değiştirebilirsin`}</div>
   </section>`;
