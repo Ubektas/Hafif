@@ -296,7 +296,7 @@ const DE={
 "Bulantı":"Übelkeit",
 "Kabızlık":"Verstopfung",
 "İshal":"Durchfall",
-"Reflü, hazımsızlık":"Reflux, Verdauungsprobleme",
+"Reflü, hazımsızlık":"Reflux, Verdauung",
 "Yorgunluk":"Müdigkeit",
 "Baş ağrısı":"Kopfschmerzen",
 "Şiddetli ya da geçmeyen yan etkide doktoruna danış.":"Sprich bei starken oder anhaltenden Nebenwirkungen mit deinem Arzt.",

@@ -1295,7 +1295,7 @@ details.dosed>summary{list-style:none;cursor:pointer;display:flex;justify-conten
 details.dosed>summary>span{display:flex;flex-direction:column}details.dosed>summary em{font:600 12.5px var(--f-body);font-style:normal;color:var(--shot);white-space:nowrap;padding-top:4px}
 details.dosed[open]>summary em{opacity:.6}.dosebody{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
 /* Kilo: sade grafik, ayrıntılı grafikler, kaydırıp sil */
-.ksh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ksh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ksh{flex-wrap:wrap}.segrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.segrid button{min-width:0;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}html[lang=de] .seg,html[lang=fr] .seg,html[lang=es] .seg{display:flex!important;overflow-x:auto;scrollbar-width:none}html[lang=de] .seg::-webkit-scrollbar,html[lang=fr] .seg::-webkit-scrollbar,html[lang=es] .seg::-webkit-scrollbar{display:none}html[lang=de] .seg button,html[lang=fr] .seg button,html[lang=es] .seg button{flex:1 0 auto;padding-left:8px;padding-right:8px;white-space:nowrap}
 .kseg{display:flex;background:var(--sunk);border-radius:99px;padding:3px;flex:none}.kseg button{border:0;background:none;border-radius:99px;padding:6px 12px;font:600 12.5px var(--f-body);color:var(--muted);cursor:pointer}.kseg button[aria-checked="true"]{background:var(--surface);color:var(--head);box-shadow:var(--shadow)}
 .swr{position:relative;overflow:hidden;transition:transform .2s}.swr>*:not(.swdel){transition:transform .2s;background:var(--surface)}
 .swr.open>*:not(.swdel){transform:translateX(-76px)}
@@ -1360,6 +1360,8 @@ function dilSec(){const p=dilTercih(),nav=String((navigator.languages&&navigator
   I18.lang=L;I18.reg=m?m[1].toUpperCase():({en:"US",tr:"TR",de:"DE",fr:"FR",es:"ES"})[L];I18.us=en&&I18.reg==="US";
   LOC=en?(I18.us?"en-US":"en-GB"):L==="tr"?"tr-TR":(()=>{const c=L+"-"+I18.reg;try{return Intl.DateTimeFormat.supportedLocalesOf([c]).length?c:L+"-"+L.toUpperCase()}catch(_){return L}})();DT_RE=null;birim();document.documentElement.lang=I18.lang;try{localStorage.setItem("hf-lang",p)}catch(_){}}
 const EN_ON=()=>I18.lang==="en";
+/* kısa gün adı: İngilizce dışı çevirilerde Türkçe kısaltmadan sözlükle (Almanca "Sa" Türkçe "Sa" anahtarıyla çakışmasın) */
+const gunK=d=>{const x=d instanceof Date?d:toD(d);return CEV()&&!EN_ON()?["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"][x.getDay()]:x.toLocaleDateString(LOC,{weekday:"short"}).slice(0,3)};
 const GUN_HARF=()=>[...Array(7)].map((_,i)=>new Date(2026,0,5+i).toLocaleDateString(LOC,{weekday:"narrow"}).toLocaleUpperCase(LOC));
 const GUN_KISA=()=>EN_ON()?["Su","Mo","Tu","We","Th","Fr","Sa"]:[...Array(7)].map((_,i)=>{const v=new Date(2026,0,4+i).toLocaleDateString(LOC,{weekday:"short"}).replace(/\.$/,"");return v.charAt(0).toLocaleUpperCase(LOC)+v.slice(1,2)});
 /* CEV: Türkçe dışındaki her dilde ekran çevrilir; EN_ON yalnız İngilizceye özgü işler (lb/oz, ondalık nokta, ABD saati) */
@@ -1409,7 +1411,9 @@ function enCevir(k){let v=enTam(k);if(v!=null)return v;
   return null}
 const EN_ZATEN=s=>EN_ON()&&!/[ÇĞİÖŞÜçğıöşü₺]/.test(s)&&/\b(the|you|your|a|of|to|and|is|at|with|every|this|it|in|on|month|year|week|add|water)\b/i.test(s);
 /* İngilizcede uygulamanın adı "Light" (Türkçede Hafif) */
-const enAd=s=>String(s).replace(/\bHafif\b/g,"Light").replace(/\bHAF[İI]F\b/g,"LIGHT");
+/* uygulamanın adı dile göre: Hafif (TR), Light, Leicht, Léger, Ligero */
+const AD_DIL={tr:"Hafif",en:"Light",de:"Leicht",fr:"Léger",es:"Ligero"},AD=()=>AD_DIL[I18.lang]||"Hafif";
+const enAd=s=>{const a=AD();s=String(s).replace(/\bHafif\b/g,a).replace(/\bHAF[İI]F\b/g,a.toLocaleUpperCase(LOC));if(!EN_ON())s=s.replace(/(^|[^\p{L}])Light(?![\p{L}])/gu,"$1"+a).replace(/(^|[^\p{L}])LIGHT(?![\p{L}])/gu,"$1"+a.toLocaleUpperCase(LOC));return s};
 function enDeger(s){if(!EN_DEG||EN_DEG.l!==I18.lang){const EN=SZD().d;EN_DEG=new Set();EN_DEG.l=I18.lang;for(const a in EN)EN_DEG.add(EN[a])}return EN_DEG.has(s)}
 /* tx: tek bir metni çevir (Türkçede aynen döner) */
 function tx(s,sessiz){if(!CEV()||s==null)return s;s=String(s);if(!EN_HARF.test(s)&&!s.includes("%")&&!/\d,\d/.test(s))return s;
@@ -1419,10 +1423,15 @@ function tx(s,sessiz){if(!CEV()||s==null)return s;s=String(s);if(!EN_HARF.test(s
   if(v!==k||!EN_HARF.test(k))v=v.replace(/%\s?([−\-]?\d[\d.,]*)/g,"$1%");
   if(EN_ON()){v=v.replace(/(\d),(\d{1,2})(?!\d)/g,"$1.$2");
   v=v.replace(/(^|[^\d.,])1 (shot|weigh-in|day|supplement|week|month|measurement|entry|photo|glass)(e?s)\b/g,(m,a,w)=>a+"1 "+w).replace(/(^|[^\d.,])1 entrie\b/g,"$11 entry")}
+  {const T=TEKIL[I18.lang];if(T)v=v.replace(/(^|[^\d.,])1 (\p{L}+)/gu,(m,a,w)=>T[w]?a+"1 "+T[w]:m)}
   if(I18.oz)v=v.replace(/\bml\b/g,"fl oz").replace(/\bL\b/g,"fl oz");
   v=enAd(v);
   if(I18.lb)v=v.replace(/\bkg\b/g,"lb").replace(/\bKG\b/g,"LB");if(I18.inc)v=v.replace(/\bcm\b/g,"in");
   return a+v+(b&&!/\s$/.test(v)?b:"")}
+/* "1" ile çoğul kalan sözcükler (İngilizce yukarıda ayrıca) */
+const TEKIL={de:{Spritzen:"Spritze",Tage:"Tag",Tagen:"Tag",Wochen:"Woche",Monate:"Monat",Monaten:"Monat",Dosen:"Dosis",Supplements:"Supplement",Messungen:"Messung",Einträge:"Eintrag",Fotos:"Foto",Gläser:"Glas",Wiegungen:"Wiegung",Mahlzeiten:"Mahlzeit",Schritte:"Schritt",Kapseln:"Kapsel",Tabletten:"Tablette",Stunden:"Stunde",Minuten:"Minute"},
+ fr:{jours:"jour",injections:"injection",semaines:"semaine",doses:"dose",compléments:"complément",mesures:"mesure",entrées:"entrée",photos:"photo",verres:"verre",pesées:"pesée",repas:"repas",pas:"pas",gélules:"gélule",comprimés:"comprimé",heures:"heure",minutes:"minute"},
+ es:{días:"día",inyecciones:"inyección",semanas:"semana",meses:"mes",suplementos:"suplemento",medidas:"medida",entradas:"entrada",fotos:"foto",vasos:"vaso",pesajes:"pesaje",comidas:"comida",pasos:"paso",cápsulas:"cápsula",comprimidos:"comprimido",horas:"hora",minutos:"minuto",veces:"vez"}};
 /* ekrana basılan metni çevir */
 const EN_ATTR=["placeholder","title","aria-label","alt"];
 const enSon=new WeakMap();
@@ -3147,7 +3156,7 @@ const DE={
 "Bulantı":"Übelkeit",
 "Kabızlık":"Verstopfung",
 "İshal":"Durchfall",
-"Reflü, hazımsızlık":"Reflux, Verdauungsprobleme",
+"Reflü, hazımsızlık":"Reflux, Verdauung",
 "Yorgunluk":"Müdigkeit",
 "Baş ağrısı":"Kopfschmerzen",
 "Şiddetli ya da geçmeyen yan etkide doktoruna danış.":"Sprich bei starken oder anhaltenden Nebenwirkungen mit deinem Arzt.",
@@ -7289,15 +7298,15 @@ function pwOffer(k){const st=IAP();if(!st)return null;
 const PLANS_EN={aylik:{US:"$7.99",GB:"£6.99",EU:"€7.99"},yillik:{US:"$39.99",GB:"£34.99",EU:"€39.99"}};
 /* Türkiye dışı ödeme ekranı metinleri (mağaza kuralı gereği sabit, data-notr) */
 const PWT_S={
- en:{try:"Try Light Plus<br>free for {d} days.",start:"Start your {d}-day free trial",get:"Get Light Plus",then:"Then {p}/{per}. Cancel anytime.",now:"{p}/{per}. Cancel anytime.",free:"Free for {d} days, then {p} per {per}. ",month:"month",year:"year",pm:" / month",
+ en:{try:"Try {AD} Plus<br>free for {d} days.",start:"Start your {d}-day free trial",get:"Get {AD} Plus",then:"Then {p}/{per}. Cancel anytime.",now:"{p}/{per}. Cancel anytime.",free:"Free for {d} days, then {p} per {per}. ",month:"month",year:"year",pm:" / month",
   ios:"Payment is charged to your Apple ID. The subscription renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel in Settings → Apple ID → Subscriptions.",and:"The subscription renews automatically unless canceled. Manage or cancel anytime in Google Play → Subscriptions."},
- de:{try:"Light Plus {d} Tage<br>kostenlos testen.",start:"{d} Tage kostenlos testen",get:"Light Plus holen",then:"Danach {p}/{per}. Jederzeit kündbar.",now:"{p}/{per}. Jederzeit kündbar.",free:"{d} Tage kostenlos, danach {p} pro {per}. ",month:"Monat",year:"Jahr",pm:" / Monat",
+ de:{try:"{AD} Plus {d} Tage<br>kostenlos testen.",start:"{d} Tage kostenlos testen",get:"{AD} Plus holen",then:"Danach {p}/{per}. Jederzeit kündbar.",now:"{p}/{per}. Jederzeit kündbar.",free:"{d} Tage kostenlos, danach {p} pro {per}. ",month:"Monat",year:"Jahr",pm:" / Monat",
   ios:"Die Zahlung wird über deine Apple-ID abgerechnet. Das Abo verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird. Verwalten oder kündigen unter Einstellungen → Apple-ID → Abonnements.",and:"Das Abo verlängert sich automatisch, wenn du es nicht kündigst. Jederzeit verwalten oder kündigen unter Google Play → Abos."},
- fr:{try:"Essaie Light Plus<br>gratuitement {d} jours.",start:"Commencer l’essai gratuit de {d} jours",get:"Passer à Light Plus",then:"Puis {p}/{per}. Résiliable à tout moment.",now:"{p}/{per}. Résiliable à tout moment.",free:"Gratuit pendant {d} jours, puis {p} par {per}. ",month:"mois",year:"an",pm:" / mois",
+ fr:{try:"Essaie {AD} Plus<br>gratuitement {d} jours.",start:"Commencer l’essai gratuit de {d} jours",get:"Passer à {AD} Plus",then:"Puis {p}/{per}. Résiliable à tout moment.",now:"{p}/{per}. Résiliable à tout moment.",free:"Gratuit pendant {d} jours, puis {p} par {per}. ",month:"mois",year:"an",pm:" / mois",
   ios:"Le paiement est débité de ton identifiant Apple. L’abonnement se renouvelle automatiquement sauf résiliation au moins 24 heures avant la fin de la période en cours. Gère ou résilie dans Réglages → identifiant Apple → Abonnements.",and:"L’abonnement se renouvelle automatiquement sauf résiliation. Gère ou résilie à tout moment dans Google Play → Abonnements."},
- es:{try:"Prueba Light Plus<br>gratis {d} días.",start:"Empieza tu prueba gratis de {d} días",get:"Hazte Light Plus",then:"Después {p}/{per}. Cancela cuando quieras.",now:"{p}/{per}. Cancela cuando quieras.",free:"Gratis {d} días, después {p} al {per}. ",month:"mes",year:"año",pm:" / mes",
+ es:{try:"Prueba {AD} Plus<br>gratis {d} días.",start:"Empieza tu prueba gratis de {d} días",get:"Hazte {AD} Plus",then:"Después {p}/{per}. Cancela cuando quieras.",now:"{p}/{per}. Cancela cuando quieras.",free:"Gratis {d} días, después {p} al {per}. ",month:"mes",year:"año",pm:" / mes",
   ios:"El pago se carga a tu ID de Apple. La suscripción se renueva automáticamente salvo que la canceles al menos 24 horas antes del final del periodo actual. Gestiónala o cancélala en Ajustes → ID de Apple → Suscripciones.",and:"La suscripción se renueva automáticamente salvo que la canceles. Gestiónala o cancélala cuando quieras en Google Play → Suscripciones."}};
-const PWT=(k,o={})=>(PWT_S[I18.lang]||PWT_S.en)[k].replace(/\{(\w+)\}/g,(m,x)=>o[x]!=null?o[x]:m);
+const PWT=(k,o={})=>(PWT_S[I18.lang]||PWT_S.en)[k].replace(/\{(\w+)\}/g,(m,x)=>x==="AD"?AD():o[x]!=null?o[x]:m);
 const pwPlans=()=>CEV()?PLANS.filter(P=>P.k!=="uc-aylik"):PLANS;
 const pwYedek=P=>CEV()&&PLANS_EN[P.k]?PLANS_EN[P.k][EN_ON()?(I18.reg==="US"?"US":"GB"):"EU"]:P.p;
 function pwTrialGun(o){const ph=o&&o.pricingPhases[0];if(!ph||ph.paymentMode!=="FreeTrial")return 0;const m=/P(\d+)([DWM])/.exec(ph.billingPeriod||"");return m?+m[1]*(m[2]==="W"?7:m[2]==="M"?30:1):7}
@@ -7329,7 +7338,7 @@ function openPaywall(src){
   {const st=IAP();if(st&&st.update&&!pwOffer(pwSel))st.update().catch(()=>{})} /* uygulama açıkken ürünler yayına girdiyse yeniden çek */
   const d=document.createElement("div");d.id="paywall";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Hafif Plus");
   const c=pwCta();
-  d.innerHTML=`<div class="pwtop"><button type="button" class="pwx" id="pwX" aria-label="Kapat">✕</button>${bfGoster()?`<span class="bfetk">Black Friday · %40</span>`:""}<span class="pwk">✦ ${CEV()?"Light":"Hafif"} Plus</span>${CEV()&&pwTrialGun(pwOffer("yillik"))?`<h1 data-notr>${PWT("try",{d:pwTrialGun(pwOffer("yillik"))})}</h1>`:`<h1>Kilo vermenin<br>en hafif yolu.</h1>`}<p>${(()=>{const ne=SHOTS()?"Vücuttaki ilaç düzeyi, tüm grafikler ve doktor raporu":"Kilo trendi, fotoğraf karşılaştırma, vücut kompozisyonu ve doktor raporu";return src==="trialSoon"?`7 günlük ücretsiz Plus dönemin yarın bitiyor. ${ne} için devam et.`:src==="trialEnd"?`7 günlük ücretsiz Plus dönemin bitti. ${ne} için devam et.`:SHOTS()?"İlaç düzeyi, tüm grafikler, doktor raporu ve yan etki analizi tek abonelikte.":"Kilo trendi, tüm grafikler, fotoğraf karşılaştırma ve doktor raporu tek abonelikte."})()}</p></div>
+  d.innerHTML=`<div class="pwtop"><button type="button" class="pwx" id="pwX" aria-label="Kapat">✕</button>${bfGoster()?`<span class="bfetk">Black Friday · %40</span>`:""}<span class="pwk">✦ ${AD()} Plus</span>${CEV()&&pwTrialGun(pwOffer("yillik"))?`<h1 data-notr>${PWT("try",{d:pwTrialGun(pwOffer("yillik"))})}</h1>`:`<h1>Kilo vermenin<br>en hafif yolu.</h1>`}<p>${(()=>{const ne=SHOTS()?"Vücuttaki ilaç düzeyi, tüm grafikler ve doktor raporu":"Kilo trendi, fotoğraf karşılaştırma, vücut kompozisyonu ve doktor raporu";return src==="trialSoon"?`7 günlük ücretsiz Plus dönemin yarın bitiyor. ${ne} için devam et.`:src==="trialEnd"?`7 günlük ücretsiz Plus dönemin bitti. ${ne} için devam et.`:SHOTS()?"İlaç düzeyi, tüm grafikler, doktor raporu ve yan etki analizi tek abonelikte.":"Kilo trendi, tüm grafikler, fotoğraf karşılaştırma ve doktor raporu tek abonelikte."})()}</p></div>
     <div class="pwb">
       <div class="pwf">
         ${SHOTS()?`<div><i style="background:var(--shot-soft);color:var(--shot)">${UI_I(UIC.igne,18)}</i><span>Vücuttaki ilaç düzeyi<br><small>Tahmini mg, birikim ve tüm evrelerin ipuçları</small></span></div>`:""}
@@ -8425,7 +8434,7 @@ function weekHtml(){
   const D=[...Array(7)].map((_,k)=>{const i=6-k,d=addDays(today(),-i),r=dayRec(d);return {i,d,p:r.p||0,w:r.w||0}});
   const cell=(v,g,col,txt)=>{const ok=v>=g,f=Math.min(1,v/g);return `<i class="${ok?"ok":""}" style="background:${ok?col:`color-mix(in oklab,${col} ${Math.round(12+f*40)}%,var(--surface))`}">${txt}</i>`};
   const row=(k,lbl,col,g,fmt)=>`<div class="wk2r"><span class="wk2l" style="color:${col}">${lbl}</span><div class="wk2b">${D.map(x=>cell(x[k],g,col,fmt(x[k]))).join("")}</div></div>`;
-  return `${row("p","Protein","var(--protein)",pg,v=>Math.round(v))}${row("w","Su","var(--water)",wg,Lt)}<div class="wk2r"><span></span><div class="wk2d">${D.map(x=>`<span class="${x.i===0?"on":""}">${x.i===0?"Bugün":toD(x.d).toLocaleDateString(LOC,{weekday:"short"}).slice(0,3)}</span>`).join("")}</div></div>
+  return `${row("p","Protein","var(--protein)",pg,v=>Math.round(v))}${row("w","Su","var(--water)",wg,Lt)}<div class="wk2r"><span></span><div class="wk2d">${D.map(x=>`<span class="${x.i===0?"on":""}">${x.i===0?"Bugün":gunK(x.d)}</span>`).join("")}</div></div>
     <p class="wk2n">Protein gram, su litre. Hedef: <b>${pg} g</b> · <b>${Lt(wg)} L</b></p>`;
 }
 /* protein ve su kartlarında son 7 gün: halka doluluğu = hedefe oran, tam dolu = hedef tamam */
@@ -8434,7 +8443,7 @@ function dk7(k){
   const D=[...Array(7)].map((_,j)=>{const d=addDays(today(),j-6),v=dayRec(d)[k]||0;return {d,v,f:Math.min(1,v/g),ok:v>=g,t:j===6}});
   const n=D.filter(x=>x.ok).length;
   return `<div class="dk7"><div class="dk7h"><span>Son 7 gün</span><span>${n?`${n}/7 gün hedef`:"henüz hedef günü yok"}</span></div>
-    <div class="dk7r">${D.map(x=>`<span class="${x.ok?"ok":""}${x.t?" td":""}"><small>${x.t?"Bugün":toD(x.d).toLocaleDateString(LOC,{weekday:"short"}).slice(0,3)}</small><i style="--f:${x.f.toFixed(3)}">${x.ok?DZ_CHK:""}</i><b>${k==="p"?Math.round(x.v):Lt(x.v)}</b></span>`).join("")}</div></div>`;
+    <div class="dk7r">${D.map(x=>`<span class="${x.ok?"ok":""}${x.t?" td":""}"><small>${x.t?"Bugün":gunK(x.d)}</small><i style="--f:${x.f.toFixed(3)}">${x.ok?DZ_CHK:""}</i><b>${k==="p"?Math.round(x.v):Lt(x.v)}</b></span>`).join("")}</div></div>`;
 }
 function undoText(){const r=dayRec(GD()),l=r.log[r.log.length-1];if(!l)return "";if(l[1]==="w")return `Son girişi geri al (+${mlu(l[2])} ml su)`;const f=foodOf(l[3]);return `Son girişi geri al (${f?f.n+", ":""}+${l[2]} g protein)`}
 /* Türk mutfağından öğün önerileri: kalan proteine, saate ve iştaha göre 3 öneri. Değerler tipik bir porsiyon için yaklaşık.
@@ -9250,7 +9259,7 @@ let stShareOpt=(()=>{try{return Object.assign({tpl:"pist",est:true,goal:true},JS
 let stCanvas=null;
 function stShareData(){
   const td=today(),g=stepGoal(),n=stepsOn(td),E=stepEst(n);
-  const wk=[...Array(7)].map((_,i)=>{const d=addDays(td,i-6);return {d,n:stepsOn(d),l:i===6?"Bugün":toD(d).toLocaleDateString(LOC,{weekday:"short"}).slice(0,3)}});
+  const wk=[...Array(7)].map((_,i)=>{const d=addDays(td,i-6);return {d,n:stepsOn(d),l:i===6?"Bugün":gunK(d)}});
   const tot=wk.reduce((a,b)=>a+b.n,0),best=wk.reduce((a,b)=>b.n>a.n?b:a,wk[0]);
   let streak=0;for(let i=6;i>=0;i--){if(wk[i].n>=g)streak++;else if(i<6||streak)break}
   return {n,g,E,wk,tot,avg:tot/7,best,streak,pct:n/g*100,km:E.km,wkKm:stepEst(tot).km,date:toD(td).toLocaleDateString(LOC,{day:"numeric",month:"long",year:"numeric"})};
@@ -10579,7 +10588,7 @@ function vKilo(){
   const span=diffDays(w[w.length-1].date,w[0].date), gap=w.length>1?span/(w.length-1):0;
   const groups=[];w.forEach((x,i)=>{const k=x.date.slice(0,7);let g=groups[groups.length-1];if(!g||g.k!==k){g={k,items:[]};groups.push(g)}g.items.push({x,p:w[i+1]})});
   const row=({x,p})=>{const d=p?x.kg-p.kg:null,dt=toD(x.date);
-    return `<div class="wrow swr" data-swid="${x.id}"><div class="wdate"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString(LOC,{weekday:"short"})}</span></div>
+    return `<div class="wrow swr" data-swid="${x.id}"><div class="wdate"><b>${dt.getDate()}</b><span>${gunK(dt)}</span></div>
       <div class="wmain edit" data-edit-w="${x.id}" role="button" aria-label="Tartıyı düzenle"><div class="wkg">${kg(x.kg)}<small>kg</small>${x.kg===lo?`<span class="lowtag">en düşük</span>`:""}</div>
         <div class="wsub">${[x.src==="hc"?"tartıdan":"",x.fat!=null?`%${dc(x.fat)} yağ`:"",x.mus!=null?`${kg(x.mus)} kg kas`:"",x.note?esc(x.note):""].filter(Boolean).join(" · ")}</div></div>
       ${d==null?`<span class="dchip">ilk</span>`:`<span class="dchip ${d<0?"down":d>0?"up":""}">${sgn(d)}</span>`}<button type="button" class="swdel" data-swdel="${x.id}" tabindex="-1">Sil</button></div>`};
@@ -11150,7 +11159,7 @@ const ST_WALK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 /* hedefi tutan ardışık günler (bugün tamamlanmadıysa dünden geriye sayılır) */
 function stStreak(){const g=stepGoal();let k=0,i=stepsOn(today())>=g?0:1;while(k<366&&stepsOn(addDays(today(),-i))>=g){k++;i++}return k}
 function stDays(){const g=stepGoal();let h="";for(let i=6;i>=0;i--){const d=addDays(today(),-i),n=stepsOn(d),f=Math.min(99,Math.round(n/g*100)),td=i===0?" td":"";
-  const lab=i===0?"Bugün":toD(d).toLocaleDateString(LOC,{weekday:"short"}).slice(0,3);
+  const lab=i===0?"Bugün":gunK(d);
   h+=`<div class="${i===0?"tdy":""}">${n>=g?`<i class="ok${td}" aria-label="${lab}: hedef tamam">${ST_OK}</i>`:`<i class="p${td}" style="--f:${f}%" aria-label="${lab}: hedefin %${f}'${pctEk(f)}"><span>%${f}</span></i>`}<small>${lab}</small></div>`}return `<div class="stdays">${h}</div>`}
 function stepCard(){
   if(!HP()&&!PV()) return "";
