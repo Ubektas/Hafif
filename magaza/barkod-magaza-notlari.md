@@ -7,17 +7,11 @@
 - Uygulamada "Ürün bilgisi: Open Food Facts (ODbL)" atfı var (lisans bunu istiyor).
 
 ## Gizlilik politikası
-`magaza/gizlilik/index.html` ve `en/index.html` güncellendi ("Barkod tarama" bölümü, Kısaca, paylaşım, izinler; tarih 10 Aralık 2026). Barkodlu sürüm mağazaya gönderilmeden önce yayında olmalı (yayını sen yapıyorsun).
+`magaza/gizlilik/index.html` ve `en/index.html` güncellendi ("Barkod tarama" bölümü, Kısaca, paylaşım, izinler; tarih 10 Aralık 2026). 10 Aralık 2026'da yayınlandı (TR ve /en/).
 
-## Mağaza formları – göndermeden önce kontrol et
-Google'ın resmi sayfaları bu oturumdan açılamadı. Formu doldurmadan önce oku:
-- https://developers.google.com/ml-kit/ios-data-disclosure
-- https://developers.google.com/ml-kit/android-data-disclosure
-
-Beklenen (sayfalarla doğrula):
-- **App Store → App Privacy:** ML Kit'in topladığı teknik veriler için büyük olasılıkla *Diagnostics → Performance Data / Other Diagnostic Data*, "Not linked to you", "Not used for tracking", amaç *App Functionality* / *Analytics*. Barkod numarası Open Food Facts'e gidiyor: kişisel veri değil, Apple tanımında "collected" sayılmaz (biz saklamıyoruz) – yine de *Usage Data* altında değerlendir.
-- **Play → Veri güvenliği:** Google code scanner Play hizmetlerinde çalışır; Google'ın Android sayfasındaki "Uygulama bilgisi ve performansı → Tanılama" beyanını kontrol et. Barkod numarası kişisel/sağlık verisi değil.
-- **Uygulama açıklaması:** "üçüncü tarafa veri gitmez" geçen satırlar varsa "sağlık verin üçüncü tarafa gitmez" diye daralt.
+## Mağaza formları (karar)
+- **App Store → App Privacy:** mevcut "Usage Data" yanına **Diagnostics → Performance Data** ekle · Linked: **No** · Tracking: **No** · amaç: **App Functionality**. Barkodlu sürümü gönderirken yap.
+- **Play → Veri güvenliği:** değişiklik yok (tarayıcı Google Play hizmetlerinde çalışıyor).
 
 ## Yayın öncesi telefonda dene
 1. Android (Play hizmetli cihaz): ilk taramada modül iniyorsa "tarayıcı indiriliyor" uyarısı → birkaç saniye sonra tekrar.
