@@ -1417,7 +1417,7 @@ const enAd=s=>{const a=AD();s=String(s).replace(/\bHafif\b/g,a).replace(/\bHAF[�
 function enDeger(s){if(!EN_DEG||EN_DEG.l!==I18.lang){const EN=SZD().d;EN_DEG=new Set();EN_DEG.l=I18.lang;for(const a in EN)EN_DEG.add(EN[a])}return EN_DEG.has(s)}
 /* tx: tek bir metni çevir (Türkçede aynen döner) */
 function tx(s,sessiz){if(!CEV()||s==null)return s;s=String(s);if(!EN_HARF.test(s)&&!s.includes("%")&&!/\d,\d/.test(s))return s;
-  const a=s.match(/^\s*/)[0],b=s.match(/\s*$/)[0],k=s.trim().replace(/\s+/g," ");if(!k)return s;
+  const a=s.match(/^\s*/)[0],b=s.match(/\s*$/)[0],k=s.trim().replace(/(\d)[\u202f\u00a0](?=\d{3}(?!\d))/g,"$1\ue000").replace(/\s+/g," ").replace(/\ue000/g,"\u202f");if(!k)return s;
   let v=enCevir(k);
   if(v==null){if(EN_SADE.test(k)||EN_TARIH.test(k)||enDeger(k))v=k;else{if(!sessiz&&!EN_ZATEN(k))I18.miss.set(k,(I18.miss.get(k)||0)+1);v=k}}
   if(v!==k||!EN_HARF.test(k))v=v.replace(/%\s?([−\-]?\d[\d.,]*)/g,"$1%");
@@ -2824,6 +2824,13 @@ const EN={
 "Bugün yaptım":"I did it today",
 "Hedef: {n} gün":"Goal: {n} days",
 "Haftalık hedef: {n} gün":"Weekly goal: {n} days",
+"{n}/{n} gün hedef":"{n}/{n} goal days",
+"Bugün: hedefin %{n}'ı":"Today: {n}% of goal",
+"Bugün: hedefin %{n}'i":"Today: {n}% of goal",
+"Bugün: hedefin %{n}'si":"Today: {n}% of goal",
+"Bugün: hedefin %{n}'sı":"Today: {n}% of goal",
+"Bugün: hedefin %{n}'ü":"Today: {n}% of goal",
+"Bugün: hedefin %{n}'u":"Today: {n}% of goal",
 "{n}/7 gün hedef":"{n}/7 goal days",
 "henüz hedef günü yok":"no goal days yet",
 "Bugün bulantı kaydettin; küçük ve yumuşak seçenekler.":"You logged nausea today; here are small, gentle options.",
@@ -4232,6 +4239,15 @@ const DE={
 "Bugün yaptım":"Heute gemacht",
 "Hedef: {n} gün":"Ziel: {n} Tage",
 "Haftalık hedef: {n} gün":"Wochenziel: {n} Tage",
+"{n}/{n} gün hedef":"{n}/{n} Zieltage",
+"Bugün: hedefin %{n}'ı":"Heute: {n} % vom Ziel",
+"Bugün: hedefin %{n}'i":"Heute: {n} % vom Ziel",
+"Bugün: hedefin %{n}'si":"Heute: {n} % vom Ziel",
+"Bugün: hedefin %{n}'sı":"Heute: {n} % vom Ziel",
+"Bugün: hedefin %{n}'ü":"Heute: {n} % vom Ziel",
+"Bugün: hedefin %{n}'u":"Heute: {n} % vom Ziel",
+"BUGÜN {n}.":"HEUTE {n}.",
+"BAŞLANGIÇ {n}.":"START {n}.",
 "{n}/7 gün hedef":"{n}/7 Zieltage",
 "henüz hedef günü yok":"noch keine Zieltage",
 "Bugün bulantı kaydettin; küçük ve yumuşak seçenekler.":"Du hast heute Übelkeit eingetragen; hier sind kleine, sanfte Optionen.",
@@ -5639,6 +5655,13 @@ const FR={
 "Bugün yaptım":"Je l'ai fait aujourd'hui",
 "Hedef: {n} gün":"Objectif : {n} jours",
 "Haftalık hedef: {n} gün":"Objectif hebdo : {n} jours",
+"{n}/{n} gün hedef":"{n}/{n} jours d'objectif",
+"Bugün: hedefin %{n}'ı":"Aujourd'hui : {n} % de l'objectif",
+"Bugün: hedefin %{n}'i":"Aujourd'hui : {n} % de l'objectif",
+"Bugün: hedefin %{n}'si":"Aujourd'hui : {n} % de l'objectif",
+"Bugün: hedefin %{n}'sı":"Aujourd'hui : {n} % de l'objectif",
+"Bugün: hedefin %{n}'ü":"Aujourd'hui : {n} % de l'objectif",
+"Bugün: hedefin %{n}'u":"Aujourd'hui : {n} % de l'objectif",
 "{n}/7 gün hedef":"{n}/7 jours d'objectif",
 "henüz hedef günü yok":"pas encore de jour d'objectif",
 "Bugün bulantı kaydettin; küçük ve yumuşak seçenekler.":"Tu as noté des nausées aujourd'hui ; voici des options légères et douces.",
@@ -7046,6 +7069,13 @@ const ES={
 "Bugün yaptım":"Hoy lo hice",
 "Hedef: {n} gün":"Objetivo: {n} días",
 "Haftalık hedef: {n} gün":"Objetivo semanal: {n} días",
+"{n}/{n} gün hedef":"{n}/{n} días de objetivo",
+"Bugün: hedefin %{n}'ı":"Hoy: {n}% del objetivo",
+"Bugün: hedefin %{n}'i":"Hoy: {n}% del objetivo",
+"Bugün: hedefin %{n}'si":"Hoy: {n}% del objetivo",
+"Bugün: hedefin %{n}'sı":"Hoy: {n}% del objetivo",
+"Bugün: hedefin %{n}'ü":"Hoy: {n}% del objetivo",
+"Bugün: hedefin %{n}'u":"Hoy: {n}% del objetivo",
 "{n}/7 gün hedef":"{n}/7 días de objetivo",
 "henüz hedef günü yok":"aún no hay días de objetivo",
 "Bugün bulantı kaydettin; küçük ve yumuşak seçenekler.":"Hoy registraste náuseas; aquí tienes opciones pequeñas y suaves.",
@@ -11160,7 +11190,7 @@ const ST_WALK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function stStreak(){const g=stepGoal();let k=0,i=stepsOn(today())>=g?0:1;while(k<366&&stepsOn(addDays(today(),-i))>=g){k++;i++}return k}
 function stDays(){const g=stepGoal();let h="";for(let i=6;i>=0;i--){const d=addDays(today(),-i),n=stepsOn(d),f=Math.min(99,Math.round(n/g*100)),td=i===0?" td":"";
   const lab=i===0?"Bugün":gunK(d);
-  h+=`<div class="${i===0?"tdy":""}">${n>=g?`<i class="ok${td}" aria-label="${lab}: hedef tamam">${ST_OK}</i>`:`<i class="p${td}" style="--f:${f}%" aria-label="${lab}: hedefin %${f}'${pctEk(f)}"><span>%${f}</span></i>`}<small>${lab}</small></div>`}return `<div class="stdays">${h}</div>`}
+  h+=`<div class="${i===0?"tdy":""}">${n>=g?`<i class="ok${td}" aria-label="${lab}: hedef tamam">${ST_OK}</i>`:`<i class="p${td}" style="--f:${f}%" aria-label="${i===0||!CEV()||EN_ON()?lab:toD(d).toLocaleDateString(LOC,{weekday:"short"})}: hedefin %${f}'${pctEk(f)}"><span>%${f}</span></i>`}<small>${lab}</small></div>`}return `<div class="stdays">${h}</div>`}
 function stepCard(){
   if(!HP()&&!PV()) return "";
   if(!PV()&&!(S.hc&&S.hc.on)) return `<button type="button" class="card stcta" data-hc><span class="mi">${FOOT}</span><span style="flex:1;min-width:0"><b>Adımlarını ve tartını bağla</b><small>${hcAbl()} adım, kilo ve yağ oranı otomatik gelsin</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>`;
@@ -11176,7 +11206,7 @@ function stepCard(){
 }
 /* tek seferlik ipuçları: ✕ ile ya da iş bir kez yapılınca kalıcı kapanır (S.profile.tips, yedekle birlikte taşınır) */
 /* tarih alanı: görünen yazı her telefonda "29 Ekim 2026, Perşembe"; dokununca telefonun takvimi açılır */
-const dfTxt=(v,sh,t)=>t?(v||"Saat seç"):v?(sh?toD(v).toLocaleDateString(LOC,{day:"numeric",month:"short",year:"numeric"}):toD(v).toLocaleDateString(LOC,{day:"numeric",month:"long",year:"numeric",weekday:"long"}).replace(/ (\S+)$/,", $1")):"Tarih seç";
+const dfTxt=(v,sh,t)=>t?(v||"Saat seç"):v?(sh?toD(v).toLocaleDateString(LOC,{day:"numeric",month:"short",year:"numeric"}):toD(v).toLocaleDateString(LOC,{day:"numeric",month:"long",year:"numeric",weekday:"long"}).replace(/ (\S+)$/,I18.lang==="tr"?", $1":" $1")):"Tarih seç";
 const DF_CAL='<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',DF_CLK='<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
 const dateField=(id,v,o={})=>{const t=o.type==="time";return `<span class="dfield${o.short?" sh":""}"${o.box?` id="${o.box}"`:""}${o.hidden?" hidden":""}><span class="dfv">${dfTxt(v,o.short,t)}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t?DF_CLK:DF_CAL}</svg><input${id?` id="${id}"`:""} type="${t?"time":"date"}" class="dfin" value="${v||""}"${o.max?` max="${o.max}"`:""}${o.attrs?" "+o.attrs:""} aria-label="${o.label||(t?"Saat":"Tarih")}"></span>`};
 const timeField=(id,v,o={})=>dateField(id,v,Object.assign({type:"time"},o));
@@ -11589,7 +11619,7 @@ function obBody(){
     <button type="button" class="btn" data-ob="next" ${OB.tos?"":"disabled"}>Başlayalım</button>
     <label class="oblink" id="obRestoreL" style="${OB.tos?"":"opacity:.4;pointer-events:none"}">Yedek dosyam var, geri yükle<input type="file" id="obFile" accept=".json,application/json" hidden></label>
     <p class="obhint" id="obMsg" role="status" style="margin-top:8px"></p>`;
-  if(st===2) return `${top}<h1 class="obh1"${EN_ON()?" data-notr":""}>${EN_ON()?"Do you take a<br><em>weekly shot?</em>":"Haftalık iğne<br><em>kullanıyor musun?</em>"}</h1>
+  if(st===2) return `${top}<h1 class="obh1"${CEV()?" data-notr":""}>${({en:"Do you take a<br><em>weekly shot?</em>",de:"Nimmst du eine<br><em>wöchentliche Spritze?</em>",fr:"Fais-tu une injection<br><em>chaque semaine ?</em>",es:"¿Usas una inyección<br><em>semanal?</em>"})[I18.lang]||"Haftalık iğne<br><em>kullanıyor musun?</em>"}</h1>
     <p class="obsub">Kilo verme sürecinde haftada bir yaptığın bir tedavi varsa iğne takibini açalım.</p>
     <button type="button" class="obopt${OB.uses===true?" sel":""}" data-ob-uses="1"><span class="oi" style="background:var(--shot-soft);color:var(--shot)">${OB_ICON.igne}</span><span><b>Evet, kullanıyorum</b><span>İğne günü, doz, bölge önerisi ve haftalık döngü takibi açılır.</span></span><i class="rd"></i></button>
     <button type="button" class="obopt${OB.uses===false?" sel":""}" data-ob-uses="0"><span class="oi" style="background:var(--accent-soft);color:var(--accent)">${OB_ICON.kilo}</span><span><b>Hayır, kullanmıyorum</b><span>Kilo, su, protein ve takviye takibiyle devam et.</span></span><i class="rd"></i></button>
@@ -11644,7 +11674,7 @@ function obBody(){
     return `<h1 class="obh1" style="margin-top:18px">Yol haritan<br><em>hazır.</em></h1>
     <div class="obmap"><div class="obft"><div><span>Bugün</span><b>${kg(k)} kg</b></div><i>→</i><div style="text-align:right"><span>Hedef</span><b class="g">${kg(g)} kg</b></div></div>
       <svg viewBox="0 0 260 64" width="100%" height="64" aria-hidden="true" preserveAspectRatio="none"><path d="M6 8 C70 18 130 40 254 56" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="6" cy="8" r="4.5" fill="var(--accent)"/><circle cx="254" cy="56" r="5.5" fill="var(--accent)"/></svg>
-      <p>${EN_ON()?`At a healthy pace of ${I18.lb?"1–2 lb":"0.5–1 kg"} a week, you could get there between <b>${obEta(k,g)}</b>. This estimate updates with every weigh-in.`:`Haftada 0,5–1 kg sağlıklı bir hızla <b>${obEta(k,g)}</b> arasında. Her tartıyla bu tahmin güncellenir.`}</p></div>
+      <p${CEV()?" data-notr":""}>${EN_ON()?`At a healthy pace of ${I18.lb?"1–2 lb":"0.5–1 kg"} a week, you could get there between <b>${obEta(k,g)}</b>. This estimate updates with every weigh-in.`:I18.lang==="de"?`Bei einem gesunden Tempo von 0,5–1 kg pro Woche erreichst du dein Ziel etwa <b>${obEta(k,g)}</b>. Die Schätzung wird mit jedem Wiegen aktualisiert.`:I18.lang==="fr"?`À un rythme sain de 0,5 à 1 kg par semaine, tu pourrais l'atteindre vers <b>${obEta(k,g)}</b>. L'estimation se met à jour à chaque pesée.`:I18.lang==="es"?`A un ritmo saludable de 0,5–1 kg por semana, podrías llegar hacia <b>${obEta(k,g)}</b>. La estimación se actualiza con cada pesaje.`:`Haftada 0,5–1 kg sağlıklı bir hızla <b>${obEta(k,g)}</b> arasında. Her tartıyla bu tahmin güncellenir.`}</p></div>
     <div class="obwk"><b>İlk haftan için</b>${wk.map(t=>`<div>${ok}<span>${esc(t)}</span></div>`).join("")}</div>
     <div class="obgrow"></div>
     <button type="button" class="btn" data-ob="finish">Hafif'i aç</button>`}
