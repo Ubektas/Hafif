@@ -1174,6 +1174,8 @@ const EN={
 "Bir bardak daha.":"One more glass.",
 "{n} bardak daha.":"{n} more glasses.",
 "Elle gir":"Enter amount",
+"son: {n} gün üst üste tam takviye · {d}":"last: Full supplements {n} days in a row · {d}",
+"✦ Light Plus":"✦ Light Plus",
 "Barkod":"Barcode",
 "Barkodlu ürün":"Scanned product",
 "Barkod numarası":"Barcode number",
@@ -1253,4 +1255,5 @@ const EN_RE=[
 [/^Son girişi geri al \((.+), (\+?[\d.,]+) g protein\)$/,m=>"Undo last entry ("+tx(m[1],1)+", "+m[2]+" g protein)"],
 [/^([\d.,]+) mg · (.+)$/,m=>m[1]+" mg · "+tx(m[2])],
 [/^([\d.,]+) g · (.+)$/,m=>m[1]+" g · "+tx(m[2])],
+[/^son: (.+) · (.+)$/,m=>"last: "+tx(m[1])+" · "+tx(m[2])],
 ];

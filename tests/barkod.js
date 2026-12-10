@@ -50,7 +50,7 @@ const sekme = async (p, t) => { await p.evaluate(t => { window.__hf.closeSheet()
 const gorunen = p => p.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const a = []; let n;
   while ((n = w.nextNode())) { const e = n.parentElement; if (!e || e.closest('[data-notr],script,style,[hidden]') || !e.getClientRects().length) continue; const s = n.nodeValue.trim(); if (s) a.push(s); } return a; });
 const TR_HARF = /[çğışöüÇĞİŞÖÜ]/;
-const GIT = process.argv[3] || '';
+const GIT = process.argv[3] || (os.tmpdir() + '/'); // ekran görüntüleri
 const OFF = { '8690000000017': { status: 1, product: { product_name: 'Süzme Yoğurt', product_name_en: 'Strained Yogurt', brands: 'Örnek Süt,Başka', nutriments: { proteins_100g: 8.4 }, serving_quantity: 150, product_quantity: 500, quantity: '500 g' } },
   '8690000000024': { status: 1, product: { product_name: 'Ayran', brands: 'X', nutriments: {}, quantity: '1 l' } } };
 async function kur(b, o = {}) {
