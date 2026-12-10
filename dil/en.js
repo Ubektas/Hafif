@@ -1366,6 +1366,16 @@ const EN={
 "Haftalık hedef: {n} gün":"Weekly goal: {n} days",
 "{n}/7 gün hedef":"{n}/7 goal days",
 "henüz hedef günü yok":"no goal days yet",
+"Bugün bulantı kaydettin; küçük ve yumuşak seçenekler.":"You logged nausea today; here are small, gentle options.",
+"İştahın az görünüyor; küçük ve yumuşak seçenekler.":"Your appetite looks low; here are small, gentle options.",
+"Öneriler bugünkü iştahına göre ·":"Ideas based on today's appetite ·",
+"Öneriler bugünkü iştahına göre":"Ideas based on today's appetite",
+"değiştir":"change",
+"İştahın azsa söyle; öneriler küçük ve yumuşak seçeneklere döner ·":"If your appetite is low, tell us; ideas switch to small, gentle options ·",
+"İştahın azsa söyle; öneriler küçük ve yumuşak seçeneklere döner":"If your appetite is low, tell us; ideas switch to small, gentle options",
+"İştahını gir":"Log appetite",
+"Bugün iştahın nasıl?":"How's your appetite today?",
+"Seçim kendiliğinden kaydedilir; aynı seçeneğe tekrar dokununca silinir. Ne yesem? önerileri iştahına göre değişir.":"Your choice saves automatically; tap it again to clear it. What should I eat? ideas change with your appetite.",
 };
 const EN_RE=[
 [/^(\d+) gündür şiddetli (.+) kaydettin\. (.+)$/,m=>"You've logged severe "+m[2].split(", ").map(x=>tx(x.charAt(0).toLocaleUpperCase("tr-TR")+x.slice(1),1).toLowerCase()).join(", ")+" for "+m[1]+" days. "+tx(m[3])],
