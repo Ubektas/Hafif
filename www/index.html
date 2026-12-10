@@ -1356,10 +1356,16 @@ const HB=()=>EN_ON()&&I18.us?0:6;
 
 function dilTercih(){try{return (S&&S.profile&&S.profile.lang)||localStorage.getItem("hf-lang")||"auto"}catch(_){return "auto"}}
 function dilSec(){const p=dilTercih(),nav=String((navigator.languages&&navigator.languages[0])||navigator.language||"tr-TR");
-  const en=p==="en"||(p==="auto"&&/^en\b/i.test(nav)),m=/^[a-z]{2,3}[-_]([A-Za-z]{2})\b/.exec(nav);
-  I18.lang=en?"en":"tr";I18.reg=m?m[1].toUpperCase():(en?"US":"TR");I18.us=en&&I18.reg==="US";
-  LOC=en?(I18.us?"en-US":"en-GB"):"tr-TR";birim();document.documentElement.lang=I18.lang;try{localStorage.setItem("hf-lang",p)}catch(_){}}
+  const nl=(/^([a-z]{2})/i.exec(nav)||[])[1],L=DIL_KOD.includes(p)?p:p==="auto"&&DIL_KOD.includes((nl||"").toLowerCase())?nl.toLowerCase():"tr",en=L==="en",m=/^[a-z]{2,3}[-_]([A-Za-z]{2})\b/.exec(nav);
+  I18.lang=L;I18.reg=m?m[1].toUpperCase():({en:"US",tr:"TR",de:"DE",fr:"FR",es:"ES"})[L];I18.us=en&&I18.reg==="US";
+  LOC=en?(I18.us?"en-US":"en-GB"):L==="tr"?"tr-TR":(()=>{const c=L+"-"+I18.reg;try{return Intl.DateTimeFormat.supportedLocalesOf([c]).length?c:L+"-"+L.toUpperCase()}catch(_){return L}})();DT_RE=null;birim();document.documentElement.lang=I18.lang;try{localStorage.setItem("hf-lang",p)}catch(_){}}
 const EN_ON=()=>I18.lang==="en";
+const GUN_HARF=()=>[...Array(7)].map((_,i)=>new Date(2026,0,5+i).toLocaleDateString(LOC,{weekday:"narrow"}).toLocaleUpperCase(LOC));
+const GUN_KISA=()=>EN_ON()?["Su","Mo","Tu","We","Th","Fr","Sa"]:[...Array(7)].map((_,i)=>{const v=new Date(2026,0,4+i).toLocaleDateString(LOC,{weekday:"short"}).replace(/\.$/,"");return v.charAt(0).toLocaleUpperCase(LOC)+v.slice(1,2)});
+/* CEV: Türkçe dışındaki her dilde ekran çevrilir; EN_ON yalnız İngilizceye özgü işler (lb/oz, ondalık nokta, ABD saati) */
+const DIL_KOD=["tr","en","de","fr","es"],CEV=()=>I18.lang!=="tr";
+const SZ=()=>({en:[typeof EN!=="undefined"?EN:{},typeof EN_RE!=="undefined"?EN_RE:[]],de:[typeof DE!=="undefined"?DE:{},typeof DE_RE!=="undefined"?DE_RE:[]],fr:[typeof FR!=="undefined"?FR:{},typeof FR_RE!=="undefined"?FR_RE:[]],es:[typeof ES!=="undefined"?ES:{},typeof ES_RE!=="undefined"?ES_RE:[]]})[I18.lang]||[{},[]];
+let SZ_C=null;const SZD=()=>{if(!SZ_C||SZ_C.l!==I18.lang){const z=SZ();SZ_C={l:I18.lang,d:z[0],re:z[1]}}return SZ_C};
 /* birimler: veri her zaman metrik (kg, ml, cm); yalnızca İngilizcede gösterim/giriş lb, fl oz, in olabilir */
 const LBK=2.2046226218,OZML=29.5735295625,INCM=2.54;
 function birim(){const p=(typeof S!=="undefined"&&S&&S.profile)||{},en=EN_ON(),us=I18.us;
@@ -1372,40 +1378,47 @@ const ozu=ml=>ml/OZML, OZ=()=>I18.oz;
 const cmu=n=>I18.inc?n/INCM:n, cmIn=v=>I18.inc?v*INCM:v, CU=()=>I18.inc?"in":"cm";
 /* ondalık: Türkçede virgül */
 const dc=v=>EN_ON()?String(v).replace(",","."):String(v).replace(".",",");
-const EN_NUM=/[−\-+]?\d+(?:[.,:]\d+)*/g;
+const EN_NUM=/[−\-+]?\d+(?:[.,:\u202f\u00a0]\d+)*/g;
 const EN_HARF=/[A-Za-zÇĞİÖŞÜçğıöşüÂâÎî]/;
 const EN_SADE=/^[\s\d.,:;%+−\-–—→←↑↓/·×()\[\]#★☆✓✔•|"'’!?…]*(kg|g|mg|ml|L|lb|lbs|oz|fl oz|cm|ft|in|kcal|BMI|PDF|Plus|Hafif|Light|Health Connect|GLP-1|[A-Z])?[\s\d.,:%+−\-–→/·×()]*$/;
 let EN_UP=null,EN_DEG=null;
-function enTam(k){if(EN[k]!=null)return EN[k];
+function enTam(k){const EN=SZD().d;if(EN[k]!=null)return EN[k];
   if(EN_HARF.test(k)&&k===k.toLocaleUpperCase("tr-TR").replace(/\{N(\d?)\}/g,"{n$1}").replace(/\{D(\d?)\}/g,"{d$1}")&&k!==k.toLocaleLowerCase("tr-TR")){
-    if(!EN_UP){EN_UP=new Map();const yer=s=>s.replace(/\{N(\d?)\}/g,"{n$1}").replace(/\{D(\d?)\}/g,"{d$1}");for(const a in EN)EN_UP.set(yer(a.toLocaleUpperCase("tr-TR")),EN[a]);EN_UP.yer=yer}
+    if(!EN_UP||EN_UP.l!==I18.lang){EN_UP=new Map();EN_UP.l=I18.lang;const yer=s=>s.replace(/\{N(\d?)\}/g,"{n$1}").replace(/\{D(\d?)\}/g,"{d$1}");for(const a in EN)EN_UP.set(yer(a.toLocaleUpperCase("tr-TR")),EN[a]);EN_UP.yer=yer}
     const v=EN_UP.get(k);if(v!=null)return EN_UP.yer(v.toUpperCase())}
   return null}
 const EN_GUN="(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day|sday|nesday|rsday|urday)?",EN_AY="(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)(?:uary|ruary|ch|il|e|y|ust|tember|ober|ember)?\\.?";
 const EN_DT=new RegExp("\\b(?:"+EN_GUN+",? )?(?:"+EN_AY+" \\d{1,2}(?:, \\d{4})?|\\d{1,2} "+EN_AY+"(?: \\d{4})?|"+EN_AY+" \\d{4})\\b|\\b\\d{1,2}(?::\\d{2})? ?[AP]M\\b|\\b[0-2]?\\d:[0-5]\\d\\b(?!:)|\\b"+EN_GUN+"\\b|\\b"+EN_AY+"(?=$|[\\s,·:–])","g");
+let DT_RE=null;
+/* İngilizce dışı dillerde tarih/saat kalıbı: ay ve gün adları Intl'den (LOC) */
+function dtRe(){if(EN_ON())return EN_DT;if(DT_RE)return DT_RE;const es=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),A=new Set(),G=new Set();
+  try{for(let i=0;i<12;i++){const d=new Date(2026,i,15);for(const o of ["long","short"]){const v=d.toLocaleDateString(LOC,{month:o});A.add(v);A.add(v.replace(/\.$/,""));const w=d.toLocaleDateString(LOC,{day:"numeric",month:o}).replace(/[\d\s.,]+/g," ").trim();if(w)A.add(w)}}
+    for(let i=0;i<7;i++){const d=new Date(2026,0,4+i);for(const o of ["long","short"]){const v=d.toLocaleDateString(LOC,{weekday:o});G.add(v);G.add(v.replace(/\.$/,""))}}}catch(_){}
+  const ay="(?:"+[...A].filter(Boolean).sort((a,b)=>b.length-a.length).map(es).join("|")+")\\.?",gn="(?:"+[...G].filter(Boolean).sort((a,b)=>b.length-a.length).map(es).join("|")+")\\.?",dg="(?:de |del )?";
+  DT_RE=new RegExp("(?:"+gn+",? )?(?:\\d{1,2}\\.? "+dg+ay+"(?: "+dg+"\\d{4})?|"+ay+" \\d{1,2}(?:, \\d{4})?|"+ay+" "+dg+"\\d{4})|(?<![\\d:])[0-2]?\\d(?::| h )[0-5]\\d(?![\\d:])|(?<![\\p{L}])"+gn+"(?![\\p{L}])|(?<![\\p{L}])"+ay+"(?=$|[\\s,·:–])","gu");return DT_RE}
 /* {n} sayı, {d} İngilizce tarih/saat; değerde {n}/{d} sırayla, {1} {2} ya da {d1} {d2} numarayla */
 function enSaat(s){const m=/^([0-2]?\d):([0-5]\d)$/.exec(s);if(!m||!I18.us)return s;const h=+m[1];return (h%12||12)+":"+m[2]+(h<12?" AM":" PM")}
 function enDoldur(v,n,d){let i=0,j=0;d=d.map(enSaat);return v.replace(/\{(n|d)?(\d)?\}/g,(m,t,x)=>{if(t==="d")return x?d[x-1]:d[j++];if(!t&&x)return n[x-1];if(t==="n")return x?n[x-1]:n[i++];return m})}
-const EN_TARIH={test:s=>{const r=s.replace(EN_DT,"");EN_DT.lastIndex=0;return r!==s&&/^[\s\d.,:;\-–—/·()]*$/.test(r)}};
+const EN_TARIH={test:s=>{const R=dtRe(),r=s.replace(R,"");R.lastIndex=0;return r!==s&&/^[\s\d.,:;\-–—/·()]*$/.test(r)}};
 function enCevir(k){let v=enTam(k);if(v!=null)return v;
-  const n=[],d=[];const t=k.replace(EN_DT,m=>{d.push(m);return "{d}"}).replace(EN_NUM,m=>{n.push(m);return "{n}"});
+  const n=[],d=[];const t=k.replace(dtRe(),m=>{d.push(m);return "{d}"}).replace(EN_NUM,m=>{n.push(m);return "{n}"});
   if(n.length||d.length){v=enTam(t);if(v!=null)return enDoldur(v,n,d)}
-  for(const [re,f] of EN_RE){const m=re.exec(k);if(m)return typeof f==="function"?f(m):k.replace(re,f)}
+  for(const [re,f] of SZD().re){const m=re.exec(k);if(m)return typeof f==="function"?f(m):k.replace(re,f)}
   if(k.includes(" · ")){const p=k.split(" · "),q=p.map(x=>enCevir(x)??(EN_SADE.test(x)||EN_TARIH.test(x)?x:null));if(q.every(x=>x!=null))return q.join(" · ")}
   if(k.includes(": ")){const i=k.indexOf(": "),a=enCevir(k.slice(0,i)),b=enCevir(k.slice(i+2))??(EN_SADE.test(k.slice(i+2))?k.slice(i+2):null);if(a!=null&&b!=null)return a+": "+b}
   return null}
-const EN_ZATEN=s=>!/[ÇĞİÖŞÜçğıöşü₺]/.test(s)&&/\b(the|you|your|a|of|to|and|is|at|with|every|this|it|in|on|month|year|week|add|water)\b/i.test(s);
+const EN_ZATEN=s=>EN_ON()&&!/[ÇĞİÖŞÜçğıöşü₺]/.test(s)&&/\b(the|you|your|a|of|to|and|is|at|with|every|this|it|in|on|month|year|week|add|water)\b/i.test(s);
 /* İngilizcede uygulamanın adı "Light" (Türkçede Hafif) */
 const enAd=s=>String(s).replace(/\bHafif\b/g,"Light").replace(/\bHAF[İI]F\b/g,"LIGHT");
-function enDeger(s){if(!EN_DEG){EN_DEG=new Set();for(const a in EN)EN_DEG.add(EN[a])}return EN_DEG.has(s)}
+function enDeger(s){if(!EN_DEG||EN_DEG.l!==I18.lang){const EN=SZD().d;EN_DEG=new Set();EN_DEG.l=I18.lang;for(const a in EN)EN_DEG.add(EN[a])}return EN_DEG.has(s)}
 /* tx: tek bir metni çevir (Türkçede aynen döner) */
-function tx(s,sessiz){if(!EN_ON()||s==null)return s;s=String(s);if(!EN_HARF.test(s)&&!s.includes("%")&&!/\d,\d/.test(s))return s;
+function tx(s,sessiz){if(!CEV()||s==null)return s;s=String(s);if(!EN_HARF.test(s)&&!s.includes("%")&&!/\d,\d/.test(s))return s;
   const a=s.match(/^\s*/)[0],b=s.match(/\s*$/)[0],k=s.trim().replace(/\s+/g," ");if(!k)return s;
   let v=enCevir(k);
   if(v==null){if(EN_SADE.test(k)||EN_TARIH.test(k)||enDeger(k))v=k;else{if(!sessiz&&!EN_ZATEN(k))I18.miss.set(k,(I18.miss.get(k)||0)+1);v=k}}
   if(v!==k||!EN_HARF.test(k))v=v.replace(/%\s?([−\-]?\d[\d.,]*)/g,"$1%");
-  v=v.replace(/(\d),(\d{1,2})(?!\d)/g,"$1.$2");
-  v=v.replace(/(^|[^\d.,])1 (shot|weigh-in|day|supplement|week|month|measurement|entry|photo|glass)(e?s)\b/g,(m,a,w)=>a+"1 "+w).replace(/(^|[^\d.,])1 entrie\b/g,"$11 entry");
+  if(EN_ON()){v=v.replace(/(\d),(\d{1,2})(?!\d)/g,"$1.$2");
+  v=v.replace(/(^|[^\d.,])1 (shot|weigh-in|day|supplement|week|month|measurement|entry|photo|glass)(e?s)\b/g,(m,a,w)=>a+"1 "+w).replace(/(^|[^\d.,])1 entrie\b/g,"$11 entry")}
   if(I18.oz)v=v.replace(/\bml\b/g,"fl oz").replace(/\bL\b/g,"fl oz");
   v=enAd(v);
   if(I18.lb)v=v.replace(/\bkg\b/g,"lb").replace(/\bKG\b/g,"LB");if(I18.inc)v=v.replace(/\bcm\b/g,"in");
@@ -1416,17 +1429,17 @@ const enSon=new WeakMap();
 function enMetin(n){const p=n.parentNode;if(!p||p.nodeType!==1||p.closest("[data-notr],script,style,textarea,[contenteditable]"))return;
   const v=n.nodeValue;if(enSon.get(n)===v)return;const t=tx(v);if(t!==v)n.nodeValue=t;enSon.set(n,n.nodeValue)}
 function enOz(e){if(e.closest("[data-notr]"))return;for(const a of EN_ATTR){const v=e.getAttribute(a);if(v&&e.getAttribute("data-en-"+a)!==v){const t=tx(v);e.setAttribute("data-en-"+a,t);if(t!==v)e.setAttribute(a,t)}}}
-function enAgac(r){if(!EN_ON()||!r)return;if(r.nodeType===3){enMetin(r);return}if(r.nodeType!==1&&r.nodeType!==9&&r.nodeType!==11)return;
+function enAgac(r){if(!CEV()||!r)return;if(r.nodeType===3){enMetin(r);return}if(r.nodeType!==1&&r.nodeType!==9&&r.nodeType!==11)return;
   if(r.nodeType===1)enOz(r);const w=document.createTreeWalker(r,5);let n;while((n=w.nextNode())){if(n.nodeType===3)enMetin(n);else enOz(n)}}
-const enGozcu=typeof MutationObserver!=="undefined"?new MutationObserver(L=>{if(!EN_ON())return;for(const m of L){
+const enGozcu=typeof MutationObserver!=="undefined"?new MutationObserver(L=>{if(!CEV())return;for(const m of L){
   if(m.type==="childList")m.addedNodes.forEach(enAgac);else if(m.type==="characterData")enMetin(m.target);else if(m.type==="attributes"&&m.target.nodeType===1)enOz(m.target)}}):null;
-function dilUygula(){const o=I18.lang;dilSec();if(EN_ON()){if(o!=="en"||!dilUygula.on)enAgac(document.documentElement);if(enGozcu&&!dilUygula.on){dilUygula.on=1;enGozcu.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:EN_ATTR})}document.title="Hafif"}}
+function dilUygula(){const o=I18.lang;dilSec();if(CEV()){if(o!==I18.lang||!dilUygula.on)enAgac(document.documentElement);if(enGozcu&&!dilUygula.on){dilUygula.on=1;enGozcu.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:EN_ATTR})}document.title="Hafif"}}
 /* canvas (PDF rapor, paylaşım görselleri, grafikler): çizilen ve ölçülen metin aynı çeviriden geçer */
 (function(){const P=typeof CanvasRenderingContext2D!=="undefined"&&CanvasRenderingContext2D.prototype;if(!P)return;
-  for(const f of ["fillText","strokeText","measureText"]){const o=P[f];P[f]=function(t,...a){return o.call(this,EN_ON()?tx(String(t),f==="measureText"):t,...a)}}})();
+  for(const f of ["fillText","strokeText","measureText"]){const o=P[f];P[f]=function(t,...a){return o.call(this,CEV()?tx(String(t),f==="measureText"):t,...a)}}})();
 /* bildirimler: başlık, metin ve eylem düğmeleri dile göre */
-const lnTx=L=>EN_ON()?L.map(n=>{const o=Object.assign({},n,{title:tx(n.title),body:tx(n.body)});if(n.largeBody)o.largeBody=tx(n.largeBody);if(n.summaryText)o.summaryText=tx(n.summaryText);return o}):L;
-const lnTip=T=>EN_ON()?T.map(t=>Object.assign({},t,{actions:t.actions.map(a=>Object.assign({},a,{title:tx(a.title)}))})):T;
+const lnTx=L=>CEV()?L.map(n=>{const o=Object.assign({},n,{title:tx(n.title),body:tx(n.body)});if(n.largeBody)o.largeBody=tx(n.largeBody);if(n.summaryText)o.summaryText=tx(n.summaryText);return o}):L;
+const lnTip=T=>CEV()?T.map(t=>Object.assign({},t,{actions:t.actions.map(a=>Object.assign({},a,{title:tx(a.title)}))})):T;
 /*EN-BASLA*/
 /* Hafif İngilizce sözlük: anahtar Türkçe kaynak metin (boşluklar tekleştirilmiş, sayılar {n}), değer İngilizce.
    Düzenleme: bu dosya → python3 araclar/dil-ekle.py <kaynak.html> → android-uyarla.py. */
@@ -3051,12 +3064,23 @@ function pwOffer(k){const st=IAP();if(!st)return null;
   const all=pr.offers.filter(o=>o.id===PLUS_ID+"@"+k||o.id.startsWith(PLUS_ID+"@"+k+"@"));
   return all.find(o=>o.pricingPhases[0]&&o.pricingPhases[0].paymentMode==="FreeTrial"&&o.canPurchase!==false)||all.find(o=>o.id===PLUS_ID+"@"+k)||all[0]||null}
 /* İngilizce: 3 aylık plan yok; mağaza fiyatı gelmezse bölgeye göre yedek fiyat */
-const PLANS_EN={aylik:{US:"$7.99",GB:"£6.99"},yillik:{US:"$39.99",GB:"£34.99"}};
-const pwPlans=()=>EN_ON()?PLANS.filter(P=>P.k!=="uc-aylik"):PLANS;
-const pwYedek=P=>EN_ON()&&PLANS_EN[P.k]?PLANS_EN[P.k][I18.reg==="US"?"US":"GB"]:P.p;
+const PLANS_EN={aylik:{US:"$7.99",GB:"£6.99",EU:"€7.99"},yillik:{US:"$39.99",GB:"£34.99",EU:"€39.99"}};
+/* Türkiye dışı ödeme ekranı metinleri (mağaza kuralı gereği sabit, data-notr) */
+const PWT_S={
+ en:{try:"Try Light Plus<br>free for {d} days.",start:"Start your {d}-day free trial",get:"Get Light Plus",then:"Then {p}/{per}. Cancel anytime.",now:"{p}/{per}. Cancel anytime.",free:"Free for {d} days, then {p} per {per}. ",month:"month",year:"year",pm:" / month",
+  ios:"Payment is charged to your Apple ID. The subscription renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel in Settings → Apple ID → Subscriptions.",and:"The subscription renews automatically unless canceled. Manage or cancel anytime in Google Play → Subscriptions."},
+ de:{try:"Light Plus {d} Tage<br>kostenlos testen.",start:"{d} Tage kostenlos testen",get:"Light Plus holen",then:"Danach {p}/{per}. Jederzeit kündbar.",now:"{p}/{per}. Jederzeit kündbar.",free:"{d} Tage kostenlos, danach {p} pro {per}. ",month:"Monat",year:"Jahr",pm:" / Monat",
+  ios:"Die Zahlung wird über deine Apple-ID abgerechnet. Das Abo verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird. Verwalten oder kündigen unter Einstellungen → Apple-ID → Abonnements.",and:"Das Abo verlängert sich automatisch, wenn du es nicht kündigst. Jederzeit verwalten oder kündigen unter Google Play → Abos."},
+ fr:{try:"Essaie Light Plus<br>gratuitement {d} jours.",start:"Commencer l’essai gratuit de {d} jours",get:"Passer à Light Plus",then:"Puis {p}/{per}. Résiliable à tout moment.",now:"{p}/{per}. Résiliable à tout moment.",free:"Gratuit pendant {d} jours, puis {p} par {per}. ",month:"mois",year:"an",pm:" / mois",
+  ios:"Le paiement est débité de ton identifiant Apple. L’abonnement se renouvelle automatiquement sauf résiliation au moins 24 heures avant la fin de la période en cours. Gère ou résilie dans Réglages → identifiant Apple → Abonnements.",and:"L’abonnement se renouvelle automatiquement sauf résiliation. Gère ou résilie à tout moment dans Google Play → Abonnements."},
+ es:{try:"Prueba Light Plus<br>gratis {d} días.",start:"Empieza tu prueba gratis de {d} días",get:"Hazte Light Plus",then:"Después {p}/{per}. Cancela cuando quieras.",now:"{p}/{per}. Cancela cuando quieras.",free:"Gratis {d} días, después {p} al {per}. ",month:"mes",year:"año",pm:" / mes",
+  ios:"El pago se carga a tu ID de Apple. La suscripción se renueva automáticamente salvo que la canceles al menos 24 horas antes del final del periodo actual. Gestiónala o cancélala en Ajustes → ID de Apple → Suscripciones.",and:"La suscripción se renueva automáticamente salvo que la canceles. Gestiónala o cancélala cuando quieras en Google Play → Suscripciones."}};
+const PWT=(k,o={})=>(PWT_S[I18.lang]||PWT_S.en)[k].replace(/\{(\w+)\}/g,(m,x)=>o[x]!=null?o[x]:m);
+const pwPlans=()=>CEV()?PLANS.filter(P=>P.k!=="uc-aylik"):PLANS;
+const pwYedek=P=>CEV()&&PLANS_EN[P.k]?PLANS_EN[P.k][EN_ON()?(I18.reg==="US"?"US":"GB"):"EU"]:P.p;
 function pwTrialGun(o){const ph=o&&o.pricingPhases[0];if(!ph||ph.paymentMode!=="FreeTrial")return 0;const m=/P(\d+)([DWM])/.exec(ph.billingPeriod||"");return m?+m[1]*(m[2]==="W"?7:m[2]==="M"?30:1):7}
 /* İngilizce yeni kurulum: mağazada yıllık deneme teklifi (3 gün) varsa kartlı mağaza denemesi (uygulama içi 7 gün yerine) */
-const kartUygun=()=>EN_ON()&&NATIVE()&&pwTrialGun(pwOffer("yillik"))>0;
+const kartUygun=()=>CEV()&&NATIVE()&&pwTrialGun(pwOffer("yillik"))>0;
 function pwTrial(o){const ph=o&&o.pricingPhases[0];if(!ph||ph.paymentMode!=="FreeTrial")return "";const m=/P(\d+)([DWM])/.exec(ph.billingPeriod||"");if(!m)return "ücretsiz deneme";return `${+m[1]*(m[2]==="W"?7:1)} ${m[2]==="M"?"ay":"gün"} ücretsiz`}
 let pwSel="yillik";
 // aylık planın Play fiyatına göre "% tasarruf"; fiyatlar Play'den gelmezse PLANS'taki metin kalır
@@ -3064,16 +3088,16 @@ function pwSave(P,last){const m=pwOffer("aylik"),ml=m&&m.pricingPhases[m.pricing
   if(P.mo===1||!last||!last.priceMicros||!ml||!ml.priceMicros)return P.sub;const r=Math.round((1-last.priceMicros/P.mo/ml.priceMicros)*100);return r>0?`%${r} tasarruf`:P.sub}
 function pwPlansHtml(){
   return pwPlans().map(P=>{const o=pwOffer(P.k),last=o&&o.pricingPhases[o.pricingPhases.length-1],price=last?last.price:pwYedek(P),tr=pwTrial(o),sub=pwSave(P,last);
-    let per=P.m;if(last&&P.mo>1&&last.priceMicros)per=(last.priceMicros/1e6/P.mo).toLocaleString(LOC,{style:"currency",currency:last.currency||"TRY"})+(EN_ON()?" / month":" / ay");
-    else if(!last&&EN_ON()){const s=pwYedek(P);per=P.mo===1?"/ month":s.charAt(0)+(Math.floor(parseFloat(s.slice(1))/P.mo*100)/100).toFixed(2)+" / month"}
+    let per=P.m;if(last&&P.mo>1&&last.priceMicros)per=(last.priceMicros/1e6/P.mo).toLocaleString(LOC,{style:"currency",currency:last.currency||"TRY"})+(CEV()?PWT("pm"):" / ay");
+    else if(!last&&CEV()){const s=pwYedek(P);per=P.mo===1?PWT("pm").trim():s.charAt(0)+(Math.floor(parseFloat(s.slice(1))/P.mo*100)/100).toFixed(2)+PWT("pm")}
     const bdg=P.best?`EN AVANTAJLI${tr?" · "+tr.toLocaleUpperCase("tr-TR"):""}`:tr?tr.toLocaleUpperCase("tr-TR"):"";
     const old=P.k==="yillik"&&bfGoster()&&last&&last.priceMicros&&(last.currency||"TRY")==="TRY"&&last.priceMicros/1e6<BF.eski-0.005;
     return `<button type="button" class="pwp" role="radio" data-pw="${P.k}" aria-checked="${P.k===pwSel}">${bdg?`<span class="bdg">${bdg}</span>`:""}<span class="rd"></span><span><b>${P.n}</b><small>${sub}</small></span><span class="pr">${old?`<s class="bfold">${BF.eskiTx}</s>`:""}<b>${price}</b><small>${per}</small></span></button>`}).join("");
 }
 function pwCta(){const o=pwOffer(pwSel),tr=pwTrial(o),P=PLANS.find(x=>x.k===pwSel),last=o&&o.pricingPhases[o.pricingPhases.length-1];
-  if(EN_ON()){const td=pwTrialGun(o),pr=last?last.price:pwYedek(P),per=P.mo===1?"month":"year";
-    const renew=IOS()?"Payment is charged to your Apple ID. The subscription renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel in Settings → Apple ID → Subscriptions.":"The subscription renews automatically unless canceled. Manage or cancel anytime in Google Play → Subscriptions.";
-    return td?{btn:`Start your ${td}-day free trial`,then:`Then ${pr}/${per}. Cancel anytime.`,fine:`Free for ${td} days, then ${pr} per ${per}. ${renew}`}:{btn:"Get Light Plus",then:`${pr}/${per}. Cancel anytime.`,fine:renew}}
+  if(CEV()){const td=pwTrialGun(o),pr=last?last.price:pwYedek(P),per=PWT(P.mo===1?"month":"year");
+    const renew=PWT(IOS()?"ios":"and");
+    return td?{btn:PWT("start",{d:td}),then:PWT("then",{p:pr,per}),fine:PWT("free",{d:td,p:pr,per})+renew}:{btn:PWT("get"),then:PWT("now",{p:pr,per}),fine:renew}}
   return {btn:tr?tr.charAt(0).toLocaleUpperCase("tr-TR")+tr.slice(1)+" dene":"Hafif Plus'a geç",fine:`${tr?`Deneme bitince ${last?last.price:P.p} alınır. `:""}Abonelik, iptal edilmedikçe ${P.mo===1?"her ay":P.mo===3?"3 ayda bir":"yılda bir"} ${IOS()?"Apple hesabından otomatik yenilenir. İstediğin zaman Ayarlar → Apple Kimliği → Abonelikler'den iptal edebilirsin.":"Google Play hesabından otomatik yenilenir. İstediğin zaman Google Play → Abonelikler'den iptal edebilirsin."}`}}
 function pwRefresh(){const w=$("#paywall");if(!w)return;$("#pwPlans").innerHTML=pwPlansHtml();const c=pwCta();$("#pwBuy").textContent=c.btn;$("#pwFine").textContent=c.fine;const th=$("#pwThen");if(th)th.textContent=c.then||"";bindPw()}
 function bindPw(){document.querySelectorAll("[data-pw]").forEach(b=>b.addEventListener("click",()=>{pwSel=b.dataset.pw;pwRefresh()}))}
@@ -3083,7 +3107,7 @@ function openPaywall(src){
   {const st=IAP();if(st&&st.update&&!pwOffer(pwSel))st.update().catch(()=>{})} /* uygulama açıkken ürünler yayına girdiyse yeniden çek */
   const d=document.createElement("div");d.id="paywall";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Hafif Plus");
   const c=pwCta();
-  d.innerHTML=`<div class="pwtop"><button type="button" class="pwx" id="pwX" aria-label="Kapat">✕</button>${bfGoster()?`<span class="bfetk">Black Friday · %40</span>`:""}<span class="pwk">✦ ${EN_ON()?"Light":"Hafif"} Plus</span>${EN_ON()&&pwTrialGun(pwOffer("yillik"))?`<h1 data-notr>Try Light Plus<br>free for ${pwTrialGun(pwOffer("yillik"))} days.</h1>`:`<h1>Kilo vermenin<br>en hafif yolu.</h1>`}<p>${(()=>{const ne=SHOTS()?"Vücuttaki ilaç düzeyi, tüm grafikler ve doktor raporu":"Kilo trendi, fotoğraf karşılaştırma, vücut kompozisyonu ve doktor raporu";return src==="trialSoon"?`7 günlük ücretsiz Plus dönemin yarın bitiyor. ${ne} için devam et.`:src==="trialEnd"?`7 günlük ücretsiz Plus dönemin bitti. ${ne} için devam et.`:SHOTS()?"İlaç düzeyi, tüm grafikler, doktor raporu ve yan etki analizi tek abonelikte.":"Kilo trendi, tüm grafikler, fotoğraf karşılaştırma ve doktor raporu tek abonelikte."})()}</p></div>
+  d.innerHTML=`<div class="pwtop"><button type="button" class="pwx" id="pwX" aria-label="Kapat">✕</button>${bfGoster()?`<span class="bfetk">Black Friday · %40</span>`:""}<span class="pwk">✦ ${CEV()?"Light":"Hafif"} Plus</span>${CEV()&&pwTrialGun(pwOffer("yillik"))?`<h1 data-notr>${PWT("try",{d:pwTrialGun(pwOffer("yillik"))})}</h1>`:`<h1>Kilo vermenin<br>en hafif yolu.</h1>`}<p>${(()=>{const ne=SHOTS()?"Vücuttaki ilaç düzeyi, tüm grafikler ve doktor raporu":"Kilo trendi, fotoğraf karşılaştırma, vücut kompozisyonu ve doktor raporu";return src==="trialSoon"?`7 günlük ücretsiz Plus dönemin yarın bitiyor. ${ne} için devam et.`:src==="trialEnd"?`7 günlük ücretsiz Plus dönemin bitti. ${ne} için devam et.`:SHOTS()?"İlaç düzeyi, tüm grafikler, doktor raporu ve yan etki analizi tek abonelikte.":"Kilo trendi, tüm grafikler, fotoğraf karşılaştırma ve doktor raporu tek abonelikte."})()}</p></div>
     <div class="pwb">
       <div class="pwf">
         ${SHOTS()?`<div><i style="background:var(--shot-soft);color:var(--shot)">${UI_I(UIC.igne,18)}</i><span>Vücuttaki ilaç düzeyi<br><small>Tahmini mg, birikim ve tüm evrelerin ipuçları</small></span></div>`:""}
@@ -3094,11 +3118,11 @@ function openPaywall(src){
         <div><i style="background:var(--water-soft);color:var(--water)">${UI_I(UIC.telefon,18)}</i><span>Ana ekran widget'ları<br><small>12 widget ve 4×4 Pano; uygulamayı açmadan su ekle, takviyeni işaretle</small></span></div>
       </div>
       <div id="pwPlans" role="radiogroup" aria-label="Plan" style="display:flex;flex-direction:column;gap:12px">${pwPlansHtml()}</div>
-      <button type="button" class="pwcta" id="pwBuy"${EN_ON()?" data-notr":""}>${c.btn}</button>
-      ${EN_ON()?`<p class="pwthen" id="pwThen" data-notr>${c.then||""}</p>`:""}${src==="onboarding"?`<button type="button" class="oblink" id="pwNot" style="align-self:center">Şimdi değil</button>`:""}
-      <p class="pwfine" id="pwFine"${EN_ON()?" data-notr":""}>${c.fine}</p>
+      <button type="button" class="pwcta" id="pwBuy"${CEV()?" data-notr":""}>${c.btn}</button>
+      ${CEV()?`<p class="pwthen" id="pwThen" data-notr>${c.then||""}</p>`:""}${src==="onboarding"?`<button type="button" class="oblink" id="pwNot" style="align-self:center">Şimdi değil</button>`:""}
+      <p class="pwfine" id="pwFine"${CEV()?" data-notr":""}>${c.fine}</p>
       <p class="pwfine" id="pwMsg" role="status" style="color:var(--bad)"></p>
-      <div class="pwl"><button type="button" id="pwRestore">Satın alımları geri yükle</button><button type="button" id="pwManage">Aboneliği yönet</button><a href="https://ubektas.github.io/hafif-gizlilik/${EN_ON()?"en/":""}" target="_blank" rel="noopener">Gizlilik</a><a href="${IOS()?"https://www.apple.com/legal/internet-services/itunes/dev/stdeula/":"https://play.google.com/about/play-terms/"}" target="_blank" rel="noopener">Kullanım koşulları</a></div>
+      <div class="pwl"><button type="button" id="pwRestore">Satın alımları geri yükle</button><button type="button" id="pwManage">Aboneliği yönet</button><a href="https://ubektas.github.io/hafif-gizlilik/${CEV()?"en/":""}" target="_blank" rel="noopener">Gizlilik</a><a href="${IOS()?"https://www.apple.com/legal/internet-services/itunes/dev/stdeula/":"https://play.google.com/about/play-terms/"}" target="_blank" rel="noopener">Kullanım koşulları</a></div>
     </div>`;
   document.body.appendChild(d);bindPw();
   $("#pwX").addEventListener("click",closePaywall);{const n=$("#pwNot");if(n)n.addEventListener("click",closePaywall)}
@@ -3122,7 +3146,7 @@ function rateApp(){say("degerlendirme",{yer:"ayarlar"});
   setTimeout(()=>{document.removeEventListener("visibilitychange",vz);if(!gitti)window.open(STORE_WEB,"_blank")},1500)}
 document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   if(t.closest("[data-rateapp]")){rateApp();return}
-  if(t.closest("[data-geribildirim]")){say("ozellik",{ad:"geri_bildirim"});const pl=IOS()?"iPhone":NATIVE()?"Android":"Web",s=(EN_ON()?"Light feedback":"Hafif geri bildirim")+" · "+SAY_SURUM+" · "+pl;window.open("mailto:apphafif@gmail.com?subject="+encodeURIComponent(s),"_system");return}
+  if(t.closest("[data-geribildirim]")){say("ozellik",{ad:"geri_bildirim"});const pl=IOS()?"iPhone":NATIVE()?"Android":"Web",s=(CEV()?"Light feedback":"Hafif geri bildirim")+" · "+SAY_SURUM+" · "+pl;window.open("mailto:apphafif@gmail.com?subject="+encodeURIComponent(s),"_system");return}
   if(t.closest("[data-instagram]")){say("ozellik",{ad:"instagram"});window.open(INSTA_URL,"_blank");return}
   if(t.closest("[data-bfx]")){e.stopPropagation();try{localStorage.setItem("hf-bf-x",today())}catch(_){}const b=t.closest(".bfband");if(b)b.remove();return}
   if(t.closest("[data-bf]"))openPaywall("bf")});
@@ -3158,7 +3182,7 @@ function widgetData(){
   o.supp0=1;o.supp=Array.isArray(S.supps)?[...Array(7)].map((_,i)=>{const d=addDays(td,i),t=takenOn(d);return {d,s:SLOTS_S.map(([k,n])=>{const it=dosesFor(d).filter(q=>q.k===k);return it.length?{k,n,t:T[k],e:SE_[k],names:it.map(q=>q.x.name).join(" · "),done:it.filter(q=>t[q.key]).length,of:it.length}:null}).filter(Boolean)}}):[];
   delete o.supp0;
   /* İngilizce: widget metinleri burada çevrilir; lb seçiliyse kilo değerleri lb yazılır (widget yalnızca "kg" etiketini "lb" yapar) */
-  if(EN_ON()){o.dil="en";o.reg=I18.reg;o.lb=!!I18.lb;o.oz=!!I18.oz;
+  if(CEV()){o.dil=I18.lang;o.reg=I18.reg;o.lb=!!I18.lb;o.oz=!!I18.oz;
     if(o.cyc){o.cyc.ph=o.cyc.ph.map(x=>tx(x));o.cyc.tip=PHASES.map(x=>tx(x.txt).split(". ")[0].replace(/\.$/,"")+".")}
     if(o.next)o.next.site=tx(o.next.site);
     o.day.foods=o.day.foods.map(x=>tx(x));o.day.wkl=o.day.wkl.map(x=>tx(x));
@@ -3212,7 +3236,7 @@ function themeCard(){const t=temaSec();
     <div class="seg3" role="radiogroup" aria-label="Görünüm">${[["sys","Sistem"],["light","Açık"],["dark","Koyu"]].map(([k,n])=>`<button type="button" role="radio" data-theme-set="${k}" aria-checked="${k===t}">${n}</button>`).join("")}</div></div>`+dilKart()}
 function dilKart(){const l=dilTercih();
   return `<div class="card" style="display:flex;flex-direction:column;gap:10px"><div><h2>Dil</h2></div>
-    <div class="seg3" role="radiogroup" aria-label="Dil">${[["auto","Otomatik"],["tr","Türkçe"],["en","English"]].map(([k,n])=>`<button type="button" role="radio" data-lang-set="${k}" aria-checked="${k===l}"${k==="auto"?"":" data-notr"}>${n}</button>`).join("")}</div></div>${EN_ON()?birimKart():""}`}
+    <div class="seg3" role="radiogroup" aria-label="Dil">${[["auto","Otomatik"],["tr","Türkçe"],["en","English"],["de","Deutsch"],["fr","Français"],["es","Español"]].map(([k,n])=>`<button type="button" role="radio" data-lang-set="${k}" aria-checked="${k===l}"${k==="auto"?"":" data-notr"}>${n}</button>`).join("")}</div></div>${EN_ON()?birimKart():""}`}
 function birimKart(){const g=(ad,ac,se)=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px"><span>${ad}</span><div class="seg3" role="radiogroup" aria-label="${ad}" style="max-width:190px">${se.map(([k,n])=>`<button type="button" role="radio" data-unit-set="${k}" aria-checked="${k===ac}" data-notr>${n}</button>`).join("")}</div></div>`;
   return `<div class="card" style="display:flex;flex-direction:column;gap:6px"><div><h2>Birimler</h2></div>
     ${g("Kilo",I18.lb?"w:lb":"w:kg",[["w:kg","kg"],["w:lb","lb"]])}${g("Su",I18.oz?"v:oz":"v:ml",[["v:ml","ml"],["v:oz","fl oz"]])}${g("Boy",I18.inc?"h:in":"h:cm",[["h:cm","cm"],["h:in","ft/in"]])}</div>`}
@@ -3738,7 +3762,7 @@ function weekData(){
   const has=inW.length||rows.length||sh.length;
   return {mon,sun,days,dkg,tot,rows,sh,goal,has,key:mon};
 }
-const wkRange=(a,b)=>{const A=toD(a),B=toD(b),m=x=>x.toLocaleDateString(LOC,{month:"long"});if(EN_ON()){const f=x=>x.toLocaleDateString(LOC,{month:"short",day:"numeric"});return f(A)+" – "+f(B)}return A.getMonth()===B.getMonth()?`${A.getDate()}–${B.getDate()} ${m(B)}`:`${A.getDate()} ${m(A)} – ${B.getDate()} ${m(B)}`};
+const wkRange=(a,b)=>{const A=toD(a),B=toD(b),m=x=>x.toLocaleDateString(LOC,{month:"long"});if(CEV()){const f=x=>x.toLocaleDateString(LOC,{month:"short",day:"numeric"});return f(A)+" – "+f(B)}return A.getMonth()===B.getMonth()?`${A.getDate()}–${B.getDate()} ${m(B)}`:`${A.getDate()} ${m(A)} – ${B.getDate()} ${m(B)}`};
 const WK_TGT='<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>';
 function weekCard(){
   const dw=(toD(today()).getDay()+6)%7;if(!PV()&&dw>2)return "";
@@ -3746,7 +3770,7 @@ function weekCard(){
   const sg=v=>(v<0?"−":"+")+kg(Math.abs(v));
   const big=D.dkg!=null?`<b class="${D.dkg<0?"dn":D.dkg>0?"up":""}">${D.dkg?sg(D.dkg):"±0,0"}</b><small>kg</small>`:`<b class="na">—</b>`;
   const sub=D.dkg!=null?`geçen hafta${D.tot!=null&&D.tot!==D.dkg?` · toplam ${sg(D.tot)} kg`:""}`:"geçen hafta tartı yok";
-  const L=EN_ON()?["M","T","W","T","F","S","S"]:["P","S","Ç","P","C","C","P"];
+  const L=CEV()?GUN_HARF():["P","S","Ç","P","C","C","P"];
   const grid=D.rows.length?`<div class="wkgrid"><span></span>${L.map(x=>`<em>${x}</em>`).join("")}<span></span>
     ${D.rows.map(r=>`<span class="wkn">${r.n}</span>${r.st.map((v,i)=>`<i class="s${v}" style="--c:${r.c}" aria-label="${L[i]}: ${v===2?"hedef tamam":v?"eksik":"kayıt yok"}"></i>`).join("")}<b>${r.met}/${r.goal||7}</b>`).join("")}</div>`:"";
   const shot=SHOTS()&&D.sh.length?`<span class="wkchip">${penIcon().replace('width="26" height="26"','width="14" height="14"')}${D.sh.length} iğne${D.sh[D.sh.length-1].dose?` · ${esc(D.sh[D.sh.length-1].dose)} mg`:""}</span>`:"";
@@ -3769,7 +3793,7 @@ function weekCanvas(){
   c.fillStyle="#fff";c.font=`700 260px ${FONT_D}`;const t=D.dkg!=null?(D.dkg?sg(D.dkg):"±0,0"):"—";c.fillText(t,84,560);
   const tw=c.measureText(t).width;c.font=`500 80px ${FONT_D}`;c.fillStyle="rgba(255,255,255,.75)";c.fillText("kg",100+tw,560);
   c.font=`500 44px ${FONT_B}`;c.fillStyle="rgba(255,255,255,.7)";c.fillText(D.dkg!=null?(D.tot!=null&&D.tot!==D.dkg?`geçen hafta · toplam ${sg(D.tot)} kg`:"geçen hafta"):"geçen hafta tartı yok",96,640);
-  let y=860;const col={p:"#E9A23B",w:"#4FA9CC",st:"#2FB58F",sp:"#E07AA0"},L=EN_ON()?["M","T","W","T","F","S","S"]:["P","S","Ç","P","C","C","P"];
+  let y=860;const col={p:"#E9A23B",w:"#4FA9CC",st:"#2FB58F",sp:"#E07AA0"},L=CEV()?GUN_HARF():["P","S","Ç","P","C","C","P"];
   c.font=`600 34px ${FONT_B}`;c.fillStyle="rgba(255,255,255,.5)";L.forEach((x,i)=>{c.textAlign="center";c.fillText(x,330+i*90,y)});c.textAlign="left";y+=80;
   for(const r of D.rows){c.fillStyle="#fff";c.font=`600 46px ${FONT_B}`;c.fillText(r.n,96,y+16);
     r.st.forEach((v,i)=>{const x=330+i*90;c.beginPath();c.arc(x,y,33,0,Math.PI*2);if(v===2){c.fillStyle=col[r.k];c.fill()}else{c.lineWidth=5;c.strokeStyle=v?col[r.k]:"rgba(255,255,255,.22)";c.stroke()}});
@@ -4257,7 +4281,7 @@ let mealOff=0;
 function mealPick(rem,off,forceSlot){
   const h=new Date().getHours(),slot=forceSlot||(h<11?"k":h>=21?"a":"o"),cap={k:30,o:40,a:20}[slot],tg=Math.max(10,Math.min(rem,cap));
   const ap=(S.app||{})[today()],se=seOn(today()),apL=!!(ap&&ap.i!=null&&ap.i<=2),bul=(se.bulanti||0)>=1,easy=apL||bul;
-  let L=(EN_ON()?MEALS_EN:MEALS).filter(m=>m.t.includes(slot));if(easy){const y=L.filter(m=>m.y);if(y.length>=3)L=y}
+  let L=(CEV()?MEALS_EN:MEALS).filter(m=>m.t.includes(slot));if(easy){const y=L.filter(m=>m.y);if(y.length>=3)L=y}
   /* günden güne değişsin: tarihten türeyen küçük bir karıştırma; "Başka öner" kaydırır */
   const seed=[...today()].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7),j=m=>(([...m.id].reduce((a,c)=>a*17+c.charCodeAt(0)|0,seed)>>>0)%7);
   L=L.map(m=>({m,sc:Math.abs(m.g-tg)+(m.g>rem+12?8:0)+(m.id==="shakemuz"||m.id==="en_shake"?6:0)+j(m)})).sort((a,b)=>a.sc-b.sc).map(x=>x.m);
@@ -4479,7 +4503,7 @@ async function offAra(c){
     if(r.status===404)return null;if(r.status!==200)throw new Error("http "+r.status);j=typeof r.data==="string"?JSON.parse(r.data):r.data}
   else{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),9000);try{const r=await fetch(u,{signal:ac.signal});if(r.status===404)return null;if(!r.ok)throw new Error("http "+r.status);j=await r.json()}finally{clearTimeout(t)}}
   if(!j||j.status!==1||!j.product)return null;
-  const p=j.product,n=p.nutriments||{},ad=(EN_ON()?(p.product_name_en||p.product_name):(p.product_name_tr||p.product_name))||p.product_name||"";
+  const p=j.product,n=p.nutriments||{},ad=(CEV()?(p["product_name_"+I18.lang]||p.product_name_en||p.product_name):(p.product_name_tr||p.product_name))||p.product_name||"";
   let pr=n.proteins_100g;if(pr==null&&(n.proteins_unit||"g")==="g")pr=n.proteins_100g;
   const ml_=/\d\s*(ml|cl|l)\b/i.test(p.quantity||"");
   return {n:String(ad).trim().slice(0,60),m:String(p.brands||"").split(",")[0].trim().slice(0,40),p:pr!=null&&isFinite(+pr)?Math.round(+pr*10)/10:null,
@@ -4606,7 +4630,7 @@ function suppCard(){
   const cell=(d,x,key)=>{const wd=toD(d).getDay();if(!suppsFor(d).includes(x)||!x.days.includes(wd))return `<td></td>`;
     const on=!!takenOn(d)[key],cl=on?"ok":d<td?"mis":d===td?"now":"fut",lbl=`${esc(x.name)}, ${toD(d).toLocaleDateString(LOC,{weekday:"long",day:"numeric"})}: ${tx(on?"alındı":d<td?"alınmadı":d===td?"alınacak":"sırada")}`;
     return `<td>${d>td?`<span class="c fut" data-notr aria-label="${lbl}"></span>`:`<button type="button" class="c ${cl}" data-notr data-sc="${d}|${key}" aria-pressed="${on}" aria-label="${lbl}">${on?`<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#0E2A25" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`:""}</button>`}</td>`};
-  const head=`<tr><th></th>${days.map(d=>{const dd=toD(d);return `<td class="${d===td?"td":""}"><span class="dn" data-notr>${(EN_ON()?["Su","Mo","Tu","We","Th","Fr","Sa"]:KISA)[dd.getDay()]}</span><b>${dd.getDate()}</b></td>`}).join("")}</tr>`;
+  const head=`<tr><th></th>${days.map(d=>{const dd=toD(d);return `<td class="${d===td?"td":""}"><span class="dn" data-notr>${(CEV()?GUN_KISA():KISA)[dd.getDay()]}</span><b>${dd.getDate()}</b></td>`}).join("")}</tr>`;
   const body=G.map(g=>`<tr class="sl"><td colspan="8"><span>${g.n}</span> ${T[g.k]}</td></tr>`+g.items.map(({x,key})=>`<tr><th><span class="pi">${pill(x,24)}</span><span class="nm" data-notr>${esc(x.name)}</span></th>${days.map(d=>cell(d,x,key)).join("")}</tr>`).join("")).join("");
   const tot=`<tr class="tt"><th></th>${days.map(d=>{const q=dayDone(d);if(!q.of)return `<td></td>`;if(d>td)return `<td><small>${q.of}</small></td>`;return q.n===q.of?`<td><span class="full">✓</span></td>`:`<td><small class="${d<td?"pt":""}">${q.n}/${q.of}</small></td>`}).join("")}</tr>`;
   const ust=!L.length?`<div class="k ok">Bugün takviye yok</div><p>${st?`${st} gün seri.`:"Programında bugün için takviye yok."}</p>`:!kal.length?`<div class="k ok">Bugün tamam</div><p>${st>1?`${st} gün üst üste tam.`:"Bugünün takviyeleri alındı."}</p>`:`<div class="k">${kal.length===1?"Son doz":`<b>${kal.length}</b><small>doz kaldı</small>`}</div><p><span>Sıradaki:</span> <b class="nm" data-notr>${esc(sir.x.name)}</b> · ${T[sir.k]}</p>`;
@@ -5149,7 +5173,7 @@ const MAILI=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke=
 let teamVis="bas";
 function teamMailText(kind){
   const nm=($("#tsName")&&$("#tsName").value.trim())||"",note=($("#tsNote")&&$("#tsNote").value.trim())||"";
-  if(EN_ON()){const k=kind==="adım"?"steps":"progress",v=teamVis==="ad"?`my name${nm?` (${nm})`:""}`:teamVis==="bas"?`my initials${nm?` (${nm})`:""}`:"anonymous";
+  if(CEV()){const k=kind==="adım"?"steps":"progress",v=teamVis==="ad"?`my name${nm?` (${nm})`:""}`:teamVis==="bas"?`my initials${nm?` (${nm})`:""}`:"anonymous";
     return {sub:`My Hafif ${k} card`,body:`Hi Hafif team,\n\nHere is my ${k} card.\n✅ I allow Hafif to share it on its Instagram account.\nShown as: ${v}${note?`\nMy note: ${note}`:""}\n\nI can withdraw my permission at any time by writing to this address.`}}
   const vis=teamVis==="ad"?`adımla${nm?` (${nm})`:""}`:teamVis==="bas"?`baş harflerle${nm?` (${nm})`:""}`:"anonim";
   return {sub:`Hafif ${kind} kartım`,body:`Merhaba Hafif ekibi,\n\n${kind[0].toLocaleUpperCase("tr-TR")+kind.slice(1)} kartımı gönderiyorum.\n✅ Hafif'in Instagram hesabında paylaşılmasına izin veriyorum.\nGörünüm: ${vis}${note?`\nNotum: ${note}`:""}\n\nİznimi bu adrese yazarak istediğim zaman geri alabilirim.`};
@@ -5183,7 +5207,7 @@ function openTeamSend(card,kind){
         const {uri}=await cap.Filesystem.writeFile({path:name,directory:"CACHE",data:b64});
         const W=WGP();
         if(W&&W.email){try{await W.email({to:TEAM_MAIL,subject:sub,body,path:name});toast("Teşekkürler!");closeSheet();return}catch(_){}}
-        await cap.Share.share({title:sub,text:`${EN_ON()?"To":"Alıcı"}: ${TEAM_MAIL}\n\n${body}`,files:[uri],dialogTitle:tx("E-posta uygulamanı seç")});toast("Teşekkürler!");closeSheet()}catch(_){}
+        await cap.Share.share({title:sub,text:`${CEV()?"To":"Alıcı"}: ${TEAM_MAIL}\n\n${body}`,files:[uri],dialogTitle:tx("E-posta uygulamanı seç")});toast("Teşekkürler!");closeSheet()}catch(_){}
       return}
     /* web / Claude önizlemesi: e-posta bağlantıları burada açılmaz; görsel kaydedilir, metin kopyalanır, destekleniyorsa paylaşım menüsü açılır */
     const file=new File([blob],name,{type:"image/png"}),canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
@@ -5194,7 +5218,7 @@ function openTeamSend(card,kind){
       <p class="muted" style="margin:0;font-size:12.5px">Claude önizlemesinde e-posta kendiliğinden açılmaz. Android uygulamasında e-posta, görsel ekli ve alıcısı dolu açılır.</p>`;
     $("#tsSave").addEventListener("click",async()=>{try{const res=await dlSave(name,blob);if(res&&res.status==="saved"){toast("Görsel kaydedildi");$("#tsSave").textContent="Kaydedildi ✓"}}catch(e){const m=dlMsg(e);if(m)toast(m)}});
     $("#tsCopy").addEventListener("click",async()=>{const t=`Alıcı: ${TEAM_MAIL}\nKonu: ${sub}\n\n${body}`;try{await navigator.clipboard.writeText(t);toast("Metin kopyalandı");$("#tsCopy").textContent="Kopyalandı ✓"}catch(_){prompt("Metni kopyala:",t)}});
-    if(canShare)$("#tsShare").addEventListener("click",async()=>{try{await navigator.share({files:[file],title:sub,text:`${EN_ON()?"To":"Alıcı"}: ${TEAM_MAIL}\n\n${body}`});toast("Teşekkürler!")}catch(e){if(e&&e.name!=="AbortError")toast("Paylaşım açılamadı; görseli kaydedip e-postayla gönderebilirsin")}});
+    if(canShare)$("#tsShare").addEventListener("click",async()=>{try{await navigator.share({files:[file],title:sub,text:`${CEV()?"To":"Alıcı"}: ${TEAM_MAIL}\n\n${body}`});toast("Teşekkürler!")}catch(e){if(e&&e.name!=="AbortError")toast("Paylaşım açılamadı; görseli kaydedip e-postayla gönderebilirsin")}});
   });
 }
 
@@ -5573,8 +5597,8 @@ async function exportXlsx(){
     const wb=X.utils.book_new();
     /* İngilizcede başlıklar ve sabit metinler çevrilir; değerler her zaman metrik (kg, ml, cm), notlar olduğu gibi */
     const txm=s=>{const a=[I18.lb,I18.oz,I18.inc];I18.lb=I18.oz=I18.inc=false;try{return tx(s)}finally{[I18.lb,I18.oz,I18.inc]=a}};
-    const xs=L=>EN_ON()?L.map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[txm(k),k!=="Not"&&typeof v==="string"&&v&&!/^\d{4}-\d\d-\d\d$/.test(v)?txm(v):v]))):L;
-    const ek=(L,ad)=>X.utils.book_append_sheet(wb,X.utils.json_to_sheet(xs(L)),EN_ON()?txm(ad):ad);
+    const xs=L=>CEV()?L.map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[txm(k),k!=="Not"&&typeof v==="string"&&v&&!/^\d{4}-\d\d-\d\d$/.test(v)?txm(v):v]))):L;
+    const ek=(L,ad)=>X.utils.book_append_sheet(wb,X.utils.json_to_sheet(xs(L)),CEV()?txm(ad):ad);
     ek(W.length?W:[{"Tarih":""}],"Tartılar");
     if(SHOTS()||SH.length)ek(SH.length?SH:[{"Tarih":""}],"İğneler");
     ek(DL.length?DL:[{"Tarih":""}],"Protein ve Su");
@@ -6772,7 +6796,7 @@ function planCard(){
 }
 const UP_I=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`;
 /* "17 Kasım'dan" — ayın tam adı ve ayrılma eki */
-const dzFrom=d=>{const x=toD(d);if(EN_ON())return x.toLocaleDateString(LOC,{day:"numeric",month:"short"})+"'den";return `${x.getDate()} ${["Ocak'tan","Şubat'tan","Mart'tan","Nisan'dan","Mayıs'tan","Haziran'dan","Temmuz'dan","Ağustos'tan","Eylül'den","Ekim'den","Kasım'dan","Aralık'tan"][x.getMonth()]}`};
+const dzFrom=d=>{const x=toD(d);if(CEV())return x.toLocaleDateString(LOC,{day:"numeric",month:"short"})+"'den";return `${x.getDate()} ${["Ocak'tan","Şubat'tan","Mart'tan","Nisan'dan","Mayıs'tan","Haziran'dan","Temmuz'dan","Ağustos'tan","Eylül'den","Ekim'den","Kasım'dan","Aralık'tan"][x.getMonth()]}`};
 function bindPlan(){const b=$("#dzOpen");if(b)b.addEventListener("click",openPlanSheet)}
 function openPlanSheet(){
   const pl=S.profile.dplan,eq=(a,b)=>num(a)===num(b);let src={};
@@ -7163,8 +7187,8 @@ function remBuild(){
     [1,"08:00","Günaydın, sabah tartısı","Aç karnına, aynı saatte; eğrin ilk noktalarını alsın.","TARTI",{tab:"kilo"},d=>S.weights.some(x=>x.date===d)],
     [2,"19:00","Bugünkü proteinin ne durumda?",`Günlük hedefin ${pGoal()} g; yediklerini tek dokunuşla ekle.`,"PROT",{tab:"besin"},d=>dayRec(d).p>0],
     [3,"20:00","İlk 3 günün","Eğrin şekillenmeye başladı, bir bak.",undefined,{tab:"ozet"},()=>S.weights.length<2],
-    [6,"19:00","Plus denemen yarın bitiyor",SHOTS()?"İlaç düzeyi, grafikler ve doktor raporu yarına kadar açık.":"Kilo trendi, fotoğraf karşılaştırma ve doktor raporu yarına kadar açık.",undefined,{paywall:"trialSoon"},()=>plusOwned||EN_ON()||S.profile.kartDeneme],
-    [8,"19:00","Plus denemen bitti",SHOTS()?"Devam etmek istersen bir dokunuşla.":"Kilo trendin ve grafiklerin için devam etmek bir dokunuş.",undefined,{paywall:"trialEnd"},()=>plusOwned||EN_ON()||S.profile.kartDeneme]];
+    [6,"19:00","Plus denemen yarın bitiyor",SHOTS()?"İlaç düzeyi, grafikler ve doktor raporu yarına kadar açık.":"Kilo trendi, fotoğraf karşılaştırma ve doktor raporu yarına kadar açık.",undefined,{paywall:"trialSoon"},()=>plusOwned||CEV()||S.profile.kartDeneme],
+    [8,"19:00","Plus denemen bitti",SHOTS()?"Devam etmek istersen bir dokunuşla.":"Kilo trendin ve grafiklerin için devam etmek bir dokunuş.",undefined,{paywall:"trialEnd"},()=>plusOwned||CEV()||S.profile.kartDeneme]];
     for(const [n,hm,t,b,ty,ex,atla] of A){const d=D(n);if(atla(d))continue;const k=n===1||n===2?dunBil(d):null;if(k)add(8000+n,atOf(d,hm),k[0],k[1],k[2],k[3]);else add(8000+n,atOf(d,hm),t,b,ty,ex)}}}
   /* her açılışta yeniden kurulur: yalnızca 3 (ve 10) gün açılmazsa gider */
   add(8100,atOf(addDays(today(),3),"19:00"),"Kaldığın yerden devam","Aradaki günleri doldurmaya çalışma; bugün tek bir tartı yeter.","TARTI",{tab:"kilo"});
