@@ -1,0 +1,749 @@
+{
+ "pairs": {
+  "Hafif bir şey": {
+   "de": "Etwas Leichtes",
+   "fr": "Un plat léger",
+   "es": "Algo ligero"
+  },
+  "Kahvaltı": {
+   "de": "Frühstück",
+   "fr": "Petit-déj",
+   "es": "Desayuno"
+  },
+  "Öğle": {
+   "de": "Mittag",
+   "fr": "Déjeuner",
+   "es": "Almuerzo"
+  },
+  "Akşam": {
+   "de": "Abend",
+   "fr": "Dîner",
+   "es": "Cena"
+  },
+  "bugünkü hedef tamam": {
+   "de": "Tagesziel erreicht",
+   "fr": "objectif du jour atteint",
+   "es": "meta de hoy lograda"
+  },
+  "bugünkü hedef": {
+   "de": "Tagesziel",
+   "fr": "objectif du jour",
+   "es": "meta de hoy"
+  },
+  "bugünkü tartın": {
+   "de": "heutiges Wiegen",
+   "fr": "pesée du jour",
+   "es": "pesaje de hoy"
+  },
+  "kg başından": {
+   "de": "kg seit Start",
+   "fr": "kg depuis le début",
+   "es": "kg desde el inicio"
+  },
+  "kg bu ay": {
+   "de": "kg diesen Monat",
+   "fr": "kg ce mois-ci",
+   "es": "kg este mes"
+  },
+  "kg kaldı": {
+   "de": "kg noch",
+   "fr": "kg restants",
+   "es": "kg restantes"
+  },
+  "g kaldı": {
+   "de": "g übrig",
+   "fr": "g restants",
+   "es": "g restantes"
+  },
+  "adım kaldı": {
+   "de": "Schritte übrig",
+   "fr": "pas restants",
+   "es": "pasos restantes"
+  },
+  "bardak": {
+   "de": "Gläser",
+   "fr": "verres",
+   "es": "vasos"
+  },
+  "takviye": {
+   "de": "Supplemente",
+   "fr": "compléments",
+   "es": "suplementos"
+  },
+  "daha": {
+   "de": "mehr",
+   "fr": "de plus",
+   "es": "más"
+  },
+  "kaldı": {
+   "de": "übrig",
+   "fr": "restants",
+   "es": "restantes"
+  },
+  "bugün": {
+   "de": "heute",
+   "fr": "aujourd'hui",
+   "es": "hoy"
+  },
+  "Bugün": {
+   "de": "Heute",
+   "fr": "Aujourd'hui",
+   "es": "Hoy"
+  },
+  "yarın": {
+   "de": "morgen",
+   "fr": "demain",
+   "es": "mañana"
+  },
+  "Yarın": {
+   "de": "Morgen",
+   "fr": "Demain",
+   "es": "Mañana"
+  },
+  "gecikti": {
+   "de": "überfällig",
+   "fr": "en retard",
+   "es": "con retraso"
+  },
+  "Gecikti": {
+   "de": "Überfällig",
+   "fr": "En retard",
+   "es": "Con retraso"
+  },
+  "gün": {
+   "de": "Tage",
+   "fr": "jours",
+   "es": "días"
+  },
+  "adım": {
+   "de": "Schritte",
+   "fr": "pas",
+   "es": "pasos"
+  },
+  "Hafif'i bir kez aç": {
+   "de": "Öffne {AD} einmal",
+   "fr": "Ouvre {AD} une fois",
+   "es": "Abre {AD} una vez"
+  },
+  "widget verileri hazırlansın": {
+   "de": "damit dein Widget bereit ist",
+   "fr": "pour préparer ton widget",
+   "es": "para preparar tu widget"
+  },
+  "Ekle": {
+   "de": "Hinzufügen",
+   "fr": "Ajouter",
+   "es": "Añadir"
+  },
+  "+ Ekle": {
+   "de": "+ Hinzufügen",
+   "fr": "+ Ajouter",
+   "es": "+ Añadir"
+  },
+  "iğne günü": {
+   "de": "Spritzentag",
+   "fr": "jour d'injection",
+   "es": "día de inyección"
+  },
+  "Döngü": {
+   "de": "Zyklus",
+   "fr": "Cycle",
+   "es": "Ciclo"
+  },
+  "Henüz iğne yok": {
+   "de": "Noch keine Spritze",
+   "fr": "Aucune injection",
+   "es": "Sin inyecciones aún"
+  },
+  "ilk iğneni Hafif'e ekle": {
+   "de": "trag deine erste Spritze in {AD} ein",
+   "fr": "ajoute ta 1re injection dans {AD}",
+   "es": "añade tu primera inyección en {AD}"
+  },
+  "İğne takibi kapalı": {
+   "de": "Spritzen-Tracking aus",
+   "fr": "Injections désactivées",
+   "es": "Inyecciones desactivadas"
+  },
+  "Ayarlar'dan açabilirsin": {
+   "de": "schalte es in den Einstellungen ein",
+   "fr": "active-le dans Réglages",
+   "es": "actívalo en Ajustes"
+  },
+  "{n} gün": {
+   "de": "{n} Tage",
+   "fr": "{n} jours",
+   "es": "{n} días"
+  },
+  "1 gün": {
+   "de": "1 Tag",
+   "fr": "1 jour",
+   "es": "1 día"
+  },
+  "sıradaki iğne": {
+   "de": "nächste Spritze",
+   "fr": "prochaine injection",
+   "es": "próxima inyección"
+  },
+  "Sıradaki iğne": {
+   "de": "Nächste Spritze",
+   "fr": "Prochaine injection",
+   "es": "Próxima inyección"
+  },
+  "Protein": {
+   "de": "Protein",
+   "fr": "Protéines",
+   "es": "Proteína"
+  },
+  "Su": {
+   "de": "Wasser",
+   "fr": "Eau",
+   "es": "Agua"
+  },
+  "Adım": {
+   "de": "Schritte",
+   "fr": "Pas",
+   "es": "Pasos"
+  },
+  "tamam": {
+   "de": "erledigt",
+   "fr": "fait",
+   "es": "listo"
+  },
+  "Tamam": {
+   "de": "Erledigt",
+   "fr": "Fait",
+   "es": "Listo"
+  },
+  "{n} bardak": {
+   "de": "{n} Gläser",
+   "fr": "{n} verres",
+   "es": "{n} vasos"
+  },
+  "1 bardak": {
+   "de": "1 Glas",
+   "fr": "1 verre",
+   "es": "1 vaso"
+  },
+  "{n} g kaldı": {
+   "de": "{n} g übrig",
+   "fr": "{n} g restants",
+   "es": "{n} g restantes"
+  },
+  "{n} kaldı": {
+   "de": "noch {n}",
+   "fr": "{n} restants",
+   "es": "quedan {n}"
+  },
+  "Kilo": {
+   "de": "Gewicht",
+   "fr": "Poids",
+   "es": "Peso"
+  },
+  "İlk tartını gir": {
+   "de": "Trag dein erstes Gewicht ein",
+   "fr": "Saisis ta première pesée",
+   "es": "Registra tu primer pesaje"
+  },
+  "dokun, kilonu ekle": {
+   "de": "tippe und trag dein Gewicht ein",
+   "fr": "touche pour ajouter ton poids",
+   "es": "toca para añadir tu peso"
+  },
+  "{n} kg başından": {
+   "de": "{n} kg seit Start",
+   "fr": "{n} kg depuis le début",
+   "es": "{n} kg desde el inicio"
+  },
+  "İlk adımlar": {
+   "de": "Erste Schritte",
+   "fr": "Premiers pas",
+   "es": "Primeros pasos"
+  },
+  "Doğru yolda": {
+   "de": "Auf Kurs",
+   "fr": "Sur la bonne voie",
+   "es": "Por buen camino"
+  },
+  "Biraz yükseldi": {
+   "de": "Etwas gestiegen",
+   "fr": "Un peu en hausse",
+   "es": "Subió un poco"
+  },
+  "Yerinde sayıyor": {
+   "de": "Stabil",
+   "fr": "Stable",
+   "es": "Estable"
+  },
+  "hedefindesin": {
+   "de": "du bist am Ziel",
+   "fr": "objectif atteint",
+   "es": "estás en tu meta"
+  },
+  "{n} kg bu ay": {
+   "de": "{n} kg diesen Monat",
+   "fr": "{n} kg ce mois-ci",
+   "es": "{n} kg este mes"
+  },
+  "Grafik için 2 tartı": {
+   "de": "2× wiegen fürs Diagramm",
+   "fr": "2 pesées pour un graphique",
+   "es": "2 pesajes para un gráfico"
+  },
+  "tartıların geldikçe çizilir": {
+   "de": "wächst mit jedem Wiegen",
+   "fr": "se dessine au fil des pesées",
+   "es": "se dibuja al pesarte"
+  },
+  "Son 30 gün": {
+   "de": "Letzte 30 Tage",
+   "fr": "30 derniers jours",
+   "es": "Últimos 30 días"
+  },
+  "Hedef kilonu belirle": {
+   "de": "Leg dein Zielgewicht fest",
+   "fr": "Définis ton poids cible",
+   "es": "Fija tu peso objetivo"
+  },
+  "Ayarlar'dan ekleyebilirsin": {
+   "de": "füge es in den Einstellungen hinzu",
+   "fr": "ajoute-le dans Réglages",
+   "es": "añádelo en Ajustes"
+  },
+  "Hedefindesin": {
+   "de": "Am Ziel",
+   "fr": "Objectif atteint",
+   "es": "En tu meta"
+  },
+  "{n} kg kaldı": {
+   "de": "noch {n} kg",
+   "fr": "encore {n} kg",
+   "es": "faltan {n} kg"
+  },
+  "Hedef": {
+   "de": "Ziel",
+   "fr": "Objectif",
+   "es": "Meta"
+  },
+  "hedef": {
+   "de": "Ziel",
+   "fr": "objectif",
+   "es": "meta"
+  },
+  "hedefe": {
+   "de": "zum Ziel",
+   "fr": "jusqu'à l'objectif",
+   "es": "hasta la meta"
+  },
+  "+1 bardak": {
+   "de": "+1 Glas",
+   "fr": "+1 verre",
+   "es": "+1 vaso"
+  },
+  "+2 bardak": {
+   "de": "+2 Gläser",
+   "fr": "+2 verres",
+   "es": "+2 vasos"
+  },
+  "Adımlarını bağla": {
+   "de": "Verbinde deine Schritte",
+   "fr": "Connecte tes pas",
+   "es": "Conecta tus pasos"
+  },
+  "Health Connect ile": {
+   "de": "mit Health Connect",
+   "fr": "avec Health Connect",
+   "es": "con Health Connect"
+  },
+  "{n} adım kaldı": {
+   "de": "noch {n} Schritte",
+   "fr": "encore {n} pas",
+   "es": "faltan {n} pasos"
+  },
+  "Bugün takviye yok": {
+   "de": "Heute keine Supplemente",
+   "fr": "Aucun complément aujourd'hui",
+   "es": "Hoy sin suplementos"
+  },
+  "programını Hafif'te kur": {
+   "de": "richte deinen Plan in {AD} ein",
+   "fr": "crée ton programme dans {AD}",
+   "es": "configura tu plan en {AD}"
+  },
+  "Takviye": {
+   "de": "Supplemente",
+   "fr": "Compléments",
+   "es": "Suplementos"
+  },
+  "Takviyeler": {
+   "de": "Supplemente",
+   "fr": "Compléments",
+   "es": "Suplementos"
+  },
+  "Hepsi alındı": {
+   "de": "Alle genommen",
+   "fr": "Tout est pris",
+   "es": "Todo tomado"
+  },
+  "Hepsini aldım": {
+   "de": "Alle eingenommen",
+   "fr": "J'ai tout pris",
+   "es": "Los tomé todos"
+  },
+  "bugün {n}": {
+   "de": "heute {n}",
+   "fr": "aujourd'hui {n}",
+   "es": "hoy {n}"
+  },
+  "Bugün {n}": {
+   "de": "Heute {n}",
+   "fr": "Aujourd'hui {n}",
+   "es": "Hoy {n}"
+  },
+  "+{n} daha": {
+   "de": "+{n} mehr",
+   "fr": "+{n} autres",
+   "es": "+{n} más"
+  },
+  "Hafif'i açınca yenilenir": {
+   "de": "lädt neu, wenn du {AD} öffnest",
+   "fr": "se met à jour à l'ouverture de {AD}",
+   "es": "se actualiza al abrir {AD}"
+  },
+  "öneriler hazırlansın": {
+   "de": "damit Ideen bereitstehen",
+   "fr": "pour préparer des idées",
+   "es": "para preparar ideas"
+  },
+  "Bugünkü protein tamam": {
+   "de": "Protein für heute erreicht",
+   "fr": "Protéines du jour atteintes",
+   "es": "Proteína de hoy lista"
+  },
+  "yarın yeni önerilerle": {
+   "de": "morgen neue Ideen",
+   "fr": "nouvelles idées demain",
+   "es": "nuevas ideas mañana"
+  },
+  "Öneri yok": {
+   "de": "Noch keine Ideen",
+   "fr": "Pas encore d'idées",
+   "es": "Aún sin ideas"
+  },
+  "Ne yesem?": {
+   "de": "Was soll ich essen?",
+   "fr": "Que manger ?",
+   "es": "¿Qué como?"
+  },
+  "kilo yolun burada görünecek": {
+   "de": "dein Gewichtsverlauf erscheint hier",
+   "fr": "ton parcours de poids s'affichera ici",
+   "es": "tu evolución de peso aparecerá aquí"
+  },
+  "bağla": {
+   "de": "verbinden",
+   "fr": "connecter",
+   "es": "conectar"
+  },
+  "Kilo gir": {
+   "de": "Gewicht eintragen",
+   "fr": "Saisir le poids",
+   "es": "Anotar peso"
+  },
+  "Abone olunca açılır": {
+   "de": "Mit Plus verfügbar",
+   "fr": "Débloqué avec Plus",
+   "es": "Se desbloquea con Plus"
+  },
+  "Plus'a geç": {
+   "de": "Hol dir Plus",
+   "fr": "Passe à Plus",
+   "es": "Hazte Plus"
+  },
+  "+ {n} ml su": {
+   "de": "+ {n} ml Wasser",
+   "fr": "+ {n} ml d'eau",
+   "es": "+ {n} ml de agua"
+  },
+  "+ Protein": {
+   "de": "+ Protein",
+   "fr": "+ Protéines",
+   "es": "+ Proteína"
+  },
+  "Son doz · yeni kalem": {
+   "de": "Letzte Dosis · neuer Pen",
+   "fr": "Dernière dose · nouveau stylo",
+   "es": "Última dosis · pluma nueva"
+  },
+  "Kalem bitti": {
+   "de": "Pen leer",
+   "fr": "Stylo vide",
+   "es": "Pluma vacía"
+  },
+  "İğne zamanı geçti. Yaptıysan Hafif'e eklemeyi unutma.": {
+   "de": "Spritzenzeit ist vorbei. Wenn du sie gesetzt hast, trag sie in {AD} ein.",
+   "fr": "L'heure de l'injection est passée. Si tu l'as faite, ajoute-la dans {AD}.",
+   "es": "Ya pasó la hora de la inyección. Si te la pusiste, anótala en {AD}."
+  },
+  "{n} takviye": {
+   "de": "{n} Supplemente",
+   "fr": "{n} compléments",
+   "es": "{n} suplementos"
+  },
+  "1 takviye": {
+   "de": "1 Supplement",
+   "fr": "1 complément",
+   "es": "1 suplemento"
+  },
+  "Diğer": {
+   "de": "Sonstiges",
+   "fr": "Autre",
+   "es": "Otro"
+  },
+  "{n} gün sonra": {
+   "de": "in {n} Tagen",
+   "fr": "dans {n} jours",
+   "es": "en {n} días"
+  },
+  "gün sonra": {
+   "de": "Tage übrig",
+   "fr": "jours restants",
+   "es": "días restantes"
+  },
+  "Sıradaki iğne yok": {
+   "de": "Keine Spritze geplant",
+   "fr": "Aucune injection prévue",
+   "es": "Ninguna inyección prevista"
+  },
+  "İğne": {
+   "de": "Spritze",
+   "fr": "Injection",
+   "es": "Inyección"
+  },
+  "Hafif": {
+   "de": "{AD}",
+   "fr": "{AD}",
+   "es": "{AD}"
+  },
+  "+ 250 ml su": {
+   "de": "+ 250 ml Wasser",
+   "fr": "+ 250 ml d'eau",
+   "es": "+ 250 ml de agua"
+  },
+  "Hafif Plus'ta": {
+   "de": "In {AD} Plus",
+   "fr": "Dans {AD} Plus",
+   "es": "En {AD} Plus"
+  },
+  "Hafif'te iğne ekleyince burada görünür": {
+   "de": "Erscheint hier, sobald du in {AD} eine Spritze einträgst",
+   "fr": "S'affiche ici quand tu ajoutes une injection dans {AD}",
+   "es": "Aparece aquí al añadir una inyección en {AD}"
+  },
+  "Hedef belirlenmedi": {
+   "de": "Kein Ziel festgelegt",
+   "fr": "Aucun objectif défini",
+   "es": "Sin meta fijada"
+  },
+  "Hedef tamam": {
+   "de": "Ziel erreicht",
+   "fr": "Objectif atteint",
+   "es": "Meta lograda"
+  },
+  "Hedefe ulaştın": {
+   "de": "Du hast dein Ziel erreicht",
+   "fr": "Tu as atteint ton objectif",
+   "es": "Alcanzaste tu meta"
+  },
+  "Widget'lar Plus'ta": {
+   "de": "Widgets mit Plus",
+   "fr": "Widgets avec Plus",
+   "es": "Widgets con Plus"
+  },
+  "tamam ✓": {
+   "de": "erledigt ✓",
+   "fr": "fait ✓",
+   "es": "listo ✓"
+  },
+  "öneriler Günlük'te": {
+   "de": "Ideen unter „Täglich“",
+   "fr": "idées dans « Quotidien »",
+   "es": "ideas en Diario"
+  },
+  "Hedefe ": {
+   "de": "Zum Ziel ",
+   "fr": "Objectif ",
+   "es": "Meta "
+  },
+  " civarı": {
+   "de": "",
+   "fr": "",
+   "es": ""
+  },
+  "{n} bardak kaldı": {
+   "de": "noch {n} Gläser",
+   "fr": "encore {n} verres",
+   "es": "faltan {n} vasos"
+  },
+  "1 bardak kaldı": {
+   "de": "noch 1 Glas",
+   "fr": "encore 1 verre",
+   "es": "falta 1 vaso"
+  },
+  "bugün {n}/{n}": {
+   "de": "heute {n}/{n}",
+   "fr": "aujourd'hui {n}/{n}",
+   "es": "hoy {n}/{n}"
+  },
+  "Hedefe {n} kg": {
+   "de": "noch {n} kg zum Ziel",
+   "fr": "{n} kg avant l'objectif",
+   "es": "{n} kg para la meta"
+  },
+  "Kilo · {n} kg": {
+   "de": "Gewicht · {n} kg",
+   "fr": "Poids · {n} kg",
+   "es": "Peso · {n} kg"
+  },
+  "Hedef {n} kg · {n} kaldı": {
+   "de": "Ziel {n} kg · noch {n}",
+   "fr": "Objectif {n} kg · encore {n}",
+   "es": "Meta {n} kg · faltan {n}"
+  },
+  "+{n} g protein": {
+   "de": "+{n} g Protein",
+   "fr": "+{n} g de protéines",
+   "es": "+{n} g de proteína"
+  },
+  "Protein, su ve adım bir arada.": {
+   "de": "Protein, Wasser und Schritte auf einen Blick.",
+   "fr": "Protéines, eau et pas réunis.",
+   "es": "Proteína, agua y pasos juntos."
+  },
+  "Kaç gün kaldı, doz ve bölge.": {
+   "de": "Resttage, Dosis und Stelle.",
+   "fr": "Jours restants, dose et site.",
+   "es": "Días restantes, dosis y zona."
+  },
+  "Güncel kilo, değişim ve hedefe kalan.": {
+   "de": "Aktuelles Gewicht, Verlauf und Rest bis zum Ziel.",
+   "fr": "Poids actuel, évolution et reste jusqu'à l'objectif.",
+   "es": "Peso actual, cambio y lo que falta para la meta."
+  },
+  "Bardaklar ve tek dokunuşla su.": {
+   "de": "Gläser und Wasser mit einem Tippen.",
+   "fr": "Verres et eau en une touche.",
+   "es": "Vasos y agua con un toque."
+  },
+  "Pano": {
+   "de": "Übersicht",
+   "fr": "Tableau",
+   "es": "Panel"
+  },
+  "Kilo yolun, bugünün ve sıradakiler tek yerde.": {
+   "de": "Dein Gewichtsverlauf, heute und als Nächstes an einem Ort.",
+   "fr": "Ton parcours, ta journée et la suite au même endroit.",
+   "es": "Tu evolución, tu día y lo próximo en un solo lugar."
+  },
+  "Pano · Koyu": {
+   "de": "Übersicht · Dunkel",
+   "fr": "Tableau · Sombre",
+   "es": "Panel · Oscuro"
+  },
+  "Kilo yolun, bugünün ve sıradakiler tek yerde; koyu renkte.": {
+   "de": "Dein Gewichtsverlauf, heute und als Nächstes an einem Ort; dunkel.",
+   "fr": "Ton parcours, ta journée et la suite au même endroit ; en sombre.",
+   "es": "Tu evolución, tu día y lo próximo en un solo lugar; en oscuro."
+  }
+ },
+ "patterns": [
+  [
+   "^Hedefe ([−\\\\-+]?[\\\\d.,]+ kg)(.*)$",
+   {
+    "de": "$1 bis zum Ziel$2",
+    "fr": "$1 avant l'objectif$2",
+    "es": "$1 para la meta$2"
+   }
+  ],
+  [
+   "^Hedefe (.+)$",
+   {
+    "de": "Ziel ~$1",
+    "fr": "Objectif ~$1",
+    "es": "Meta ~$1"
+   }
+  ],
+  [
+   "^hedefe (\\\\S+) civarı$",
+   {
+    "de": "Ziel ca. $1",
+    "fr": "objectif env. $1",
+    "es": "meta aprox. $1"
+   }
+  ],
+  [
+   "^hedef (.+)$",
+   {
+    "de": "Ziel $1",
+    "fr": "objectif $1",
+    "es": "meta $1"
+   }
+  ],
+  [
+   "^Yeni iğne: (.+)$",
+   {
+    "de": "Nächste Spritze: $1",
+    "fr": "Prochaine injection : $1",
+    "es": "Próxima inyección: $1"
+   }
+  ],
+  [
+   "^Sıradaki rozet: (.+)$",
+   {
+    "de": "Nächstes Abzeichen: $1",
+    "fr": "Prochain badge : $1",
+    "es": "Próxima insignia: $1"
+   }
+  ],
+  [
+   "^Ne yesem\\\\? · (.+)$",
+   {
+    "de": "Was soll ich essen? · $1",
+    "fr": "Que manger ? · $1",
+    "es": "¿Qué como? · $1"
+   }
+  ],
+  [
+   "^(.+) evresi$",
+   {
+    "de": "$1-Phase",
+    "fr": "Phase $1",
+    "es": "Fase $1"
+   }
+  ],
+  [
+   "^(.+) takviyelerini aldım$",
+   {
+    "de": "$1: Supplemente genommen",
+    "fr": "$1 : compléments pris",
+    "es": "$1: suplementos tomados"
+   }
+  ],
+  [
+   "^iğneden sonra (\\\\d+)\\\\. gün$",
+   {
+    "de": "Tag $1 nach Spritze",
+    "fr": "Jour $1 après l'injection",
+    "es": "Día $1 tras la inyección"
+   }
+  ],
+  [
+   "^(.+) · ([\\\\d.,]+) g kaldı$",
+   {
+    "de": "$1 · $2 g übrig",
+    "fr": "$1 · $2 g restants",
+    "es": "$1 · $2 g restantes"
+   }
+  ]
+ ]
+}

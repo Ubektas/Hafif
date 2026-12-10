@@ -365,7 +365,7 @@ struct IgneGorunum: View {
             }
         }
     }
-    func harf(_ d: Date) -> String { (Dil.en ? ["S", "M", "T", "W", "T", "F", "S"] : ["P", "P", "S", "Ç", "P", "C", "C"])[Calendar.current.component(.weekday, from: d) - 1] }
+    func harf(_ d: Date) -> String { Dil.harfler[Calendar.current.component(.weekday, from: d) - 1] }
     @ViewBuilder func bos(_ u: CGFloat) -> some View {
         Spacer(minLength: 6 * u)
         Tx("Sıradaki iğne yok").font(Yazi.outfit(17 * u)).foregroundColor(pal.fg).tek().olc("bos")
