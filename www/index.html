@@ -33,6 +33,28 @@
 .dktx p{font:400 14px/1.4 var(--f-body);color:rgba(255,255,255,.72);margin:6px 0 0}.dktx p .nm{font-weight:600;color:#fff}
 .dkml{margin-top:12px;display:flex;flex-direction:column;gap:5px;font:400 13px var(--f-body);color:rgba(255,255,255,.72)}
 .dkml span{display:flex;justify-content:space-between;gap:10px}.dkml b{font-weight:600;color:#fff}
+.dkex .dktx .k b{font:inherit}.dkex .dktx .k small{font-size:14px}
+.dkex .exdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.dkex .exdays button{all:unset;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dkex .exdays small{font:600 11px var(--f-body);letter-spacing:.04em;color:rgba(255,255,255,.55);text-transform:uppercase}
+.dkex .exdays i{width:34px;height:34px;border-radius:50%;box-sizing:border-box;border:1.5px solid rgba(255,255,255,.2);display:grid;place-items:center;color:#2A1009}
+.dkex .exdays i svg{width:14px;height:14px}
+.dkex .exdays button.on i{background:#F09A7E;border-color:#F09A7E}
+.dkex .exdays button.td small{color:#fff}.dkex .exdays button.td i{border-color:#F09A7E;border-width:2px}
+.dkex .exdays button:disabled{cursor:default}.dkex .exdays button:disabled i{border-style:dashed;opacity:.45}
+.dkex .exdays button:focus-visible i{outline:2px solid #9FF0D6;outline-offset:2px}
+.dkex .exmin{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px;font:400 13px var(--f-body);color:rgba(255,255,255,.72)}.dkex .exmin span{flex-basis:100%;margin-bottom:2px}
+.dkex .exmin button{all:unset;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 12px;font:600 12.5px var(--f-body);color:#fff;cursor:pointer}
+.dkex .exmin button[aria-pressed="true"]{background:#F09A7E;border-color:#F09A7E;color:#2A1009}
+.dk7{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.dk7h{display:flex;justify-content:space-between;gap:8px;font:600 11.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}.dk7h span+span{letter-spacing:0;text-transform:none;font-weight:500;font-size:12.5px}
+.dk7r{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}
+.dk7r span{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.dk7r small{font:600 10.5px var(--f-body);letter-spacing:.03em;color:rgba(255,255,255,.55);text-transform:uppercase}.dk7r .td small{color:#fff}
+.dk7r i{--a:#F2A85C;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#2A1A06;background:conic-gradient(var(--a) calc(var(--f)*360deg),rgba(255,255,255,.13) 0);-webkit-mask:radial-gradient(circle,transparent 9.5px,#000 10px);mask:radial-gradient(circle,transparent 9.5px,#000 10px)}
+.dk7r .ok i{-webkit-mask:none;mask:none;background:var(--a)}.dk7r i svg{width:13px;height:13px}
+.dk7r b{font:600 11.5px var(--f-body);color:rgba(255,255,255,.8);white-space:nowrap}.dk7r .ok b{color:#fff}
+.dkw .dk7r i{--a:#5BB8EE;color:#06263A}
 .dkft{display:flex;margin:16px -20px 0;border-top:1px solid rgba(255,255,255,.12)}
 .dkft button{all:unset;flex:1;text-align:center;padding:15px 0;font:600 14.5px var(--f-body);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dkft button:active{background:rgba(255,255,255,.06)}
@@ -435,7 +457,8 @@ input[type=range].wr::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
 .wgt{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.4}
 .gpast{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--accent-soft);color:var(--head);border-radius:16px;padding:10px 12px;font-size:13.5px}
 .gpast span{display:flex;align-items:center;gap:6px;min-width:0}.gpast span svg{flex:none;color:var(--accent)}.gpast button{flex:none;border:0;border-radius:99px;background:var(--accent);color:var(--accent-ink);font:700 12.5px var(--f-body);padding:6px 12px;cursor:pointer}
-.bmis{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;font-size:14px}.bmis b{font:700 18px var(--f-display);color:var(--head)}
+.bmis{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 0;border-top:1px solid var(--line);font-size:14px}.bmis b{font:700 18px var(--f-display);color:var(--head)}
+.kflat{display:flex;flex-direction:column;gap:16px}.kflat .card{background:none;box-shadow:none;border:0;padding:0;border-radius:0}.kflat>.card+.card,.kflat #compWrap+.card{border-top:1px solid var(--line);padding-top:16px}.kmf [data-kmfp] .card>div:first-child h2{display:none}
 .bmigo{flex:1;display:flex;align-items:center;justify-content:space-between;border:0;background:none;font:600 14px var(--f-body);color:var(--accent);cursor:pointer;padding:0}.bmigo svg{width:16px;height:16px}
 .ob4opt{border:1px solid var(--line);border-radius:14px;padding:4px 12px 10px;margin-top:6px}.ob4opt summary{cursor:pointer;font:600 14px var(--f-body);padding:8px 0;color:var(--fg)}
 /* Black Friday bandı ve ödeme ekranı etiketi */
@@ -813,11 +836,6 @@ label.drow{flex-direction:row;font-size:14px;font-weight:500;margin:0}
 .apsc{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:-2px}
 .apbox .fchips button{background:var(--surface)}
 .sepat.ap i{background:color-mix(in oklab,var(--protein) 35%,var(--surface))}.sepat.ap i.hi{background:var(--protein)}
-.excard{display:flex;flex-direction:column;gap:12px}
-.exh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.exn{font:700 22px var(--f-display);color:var(--muted);letter-spacing:-.02em}.exn.ok{color:var(--shot)}
-.exdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.exdays button{border:0;border-radius:12px;background:var(--sunk);color:var(--muted);font:600 12.5px var(--f-body);padding:11px 0;cursor:pointer}
-.exdays button.on{background:var(--shot);color:#fff}.exdays button.td{box-shadow:inset 0 0 0 2px var(--shot)}.exdays button.on.td{box-shadow:inset 0 0 0 2px var(--shot),0 0 0 2px var(--surface) inset}.exdays button:disabled{opacity:.45;cursor:default}
 .dz{display:flex;flex-direction:column;gap:12px}
 .dzh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .dzl{display:flex;flex-direction:column}
@@ -854,10 +872,6 @@ label.drow{flex-direction:row;font-size:14px;font-weight:500;margin:0}
 .meals{display:flex;flex-direction:column;gap:8px;margin-top:4px}.mealh{display:flex;justify-content:space-between;align-items:center}.mealh .linkbtn{margin:0;font-size:12.5px}
 .meal{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--fg);font:inherit}
 .meal span{display:flex;flex-direction:column;min-width:0}.meal b{font-size:14px;font-weight:600}.meal small{font-size:12px;color:var(--muted)}.meal em{font:700 14px var(--f-body);font-style:normal;color:var(--protein);white-space:nowrap}.meal:active{transform:scale(.98)}
-.exbtn{background:var(--shot-soft);color:var(--shot);box-shadow:none;display:flex;align-items:center;justify-content:center;gap:8px}
-.exdone{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--shot-soft);color:var(--shot);border-radius:14px;padding:10px 12px;font:600 14px var(--f-body)}.exdone>span{flex:1;min-width:110px}
-.exmin{display:flex;align-items:center;gap:4px}.exmin button{border:0;border-radius:99px;background:var(--surface);color:var(--fg);font:600 12.5px var(--f-body);padding:5px 9px;cursor:pointer}.exmin button[aria-pressed="true"]{background:var(--shot);color:#fff}.exmin small{font-size:11px;color:var(--shot)}
-.exg{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .slnk{display:inline-flex;align-items:center;gap:5px;margin-top:8px;border:0;background:none;padding:2px 0;font:600 12.5px var(--f-body);color:var(--supp);cursor:pointer}
 .srow.on .chk{background:var(--supp);border-color:var(--supp);transform:scale(1.08)}
 .srow.on .chk svg path{stroke-dashoffset:0}
@@ -2738,6 +2752,38 @@ const EN={
 "Bir gün fazlası yeter.":"One more day is enough.",
 "Geçen hafta {n} gün yaptın. Kası korumak için {n}–{n} dakika yeter.":"Last week you did it {n} days. {n}–{n} minutes is enough to protect your muscle.",
 "Geçen hafta hiç yapmadın. Kası korumak için {n}–{n} dakika yeter.":"Last week you didn't do any. {n}–{n} minutes is enough to protect your muscle.",
+"akıllı tartı ölçümleri":"smart scale readings",
+"Yağsız":"Lean",
+"Şimdi":"Now",
+"Yağdan":"From fat",
+"verilen kilonun":"of the weight lost",
+"Kas kütlesi":"Muscle mass",
+"{d} tarihinde {n} kg":"{n} kg on {d}",
+"İlk ölçüm":"First reading",
+"Ölçüler":"Measurements",
+"Fotoğraflar":"Photos",
+"Son ölçüm {d}":"Last measured {d}",
+"+ Ölçü":"+ Measurement",
+"bel":"waist",
+"son ölçüm":"last measurement",
+"Bel":"Waist",
+"bel/boy {n}":"waist-to-height {n}",
+"sağlıklı sınır {n}":"healthy limit {n}",
+"Bel {n}":"Waist {n}",
+"Ölçümü sil":"Delete measurement",
+"%{n} yağ":"%{n} fat",
+"{n} kg kas":"{n} kg muscle",
+"/ {n} gün direnç egzersizi":"/ {n} days of strength training",
+"Ağırlık, lastik bant ya da vücut ağırlığıyla {n}–{n} dk yeter.":"Weights, bands or body weight: {n}–{n} min is enough.",
+"Ağırlık, lastik bant ya da vücut ağırlığıyla {n}–{n} dk yeter. Kas kütlen":"Weights, bands or body weight: {n}–{n} min is enough. Your muscle mass is",
+"{n} haftadır hedefini tutturuyorsun.":"You've hit your goal {n} weeks in a row.",
+"Bugün kaç dakika?":"How many minutes today?",
+"Bugünü geri al":"Undo today",
+"Bugün yaptım":"I did it today",
+"Hedef: {n} gün":"Goal: {n} days",
+"Haftalık hedef: {n} gün":"Weekly goal: {n} days",
+"{n}/7 gün hedef":"{n}/7 goal days",
+"henüz hedef günü yok":"no goal days yet",
 };
 const EN_RE=[
 [/^(\d+) gündür şiddetli (.+) kaydettin\. (.+)$/,m=>"You've logged severe "+m[2].split(", ").map(x=>tx(x.charAt(0).toLocaleUpperCase("tr-TR")+x.slice(1),1).toLowerCase()).join(", ")+" for "+m[1]+" days. "+tx(m[3])],
@@ -3581,14 +3627,15 @@ function exToggle(d,on){S.ex=S.ex||{};if(on===undefined)on=!S.ex[d];if(on)S.ex[d
 function exCard(){
   const W=exWeek(),td=today(),done=W.filter(d=>S.ex&&S.ex[d]).length,g=exGoal(),tdy=S.ex&&S.ex[td],st=exStreak();
   const L=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
-  const m=sortedW().filter(x=>x.mus!=null),mus=m.length?`Kas kütlen: <b>${kg(m[m.length-1].mus)} kg</b>${m.length>1?` (${sgn(m[m.length-1].mus-m[0].mus)})`:""}`:"";
-  return `<div class="card excard" id="exCard">
-    <div class="exh"><div><h2>Kas koruma</h2><span class="muted" style="font-size:12.5px">Haftada ${g} gün direnç egzersizi${st?` · <b style="color:var(--shot)">${st} haftadır hedefini tutturuyorsun</b>`:""}</span></div><span class="exn${done>=g?" ok":""}">${done}/${g}</span></div>
-    <div class="exdays">${W.map((d,i)=>`<button type="button" data-exd="${d}" class="${S.ex&&S.ex[d]?"on":""}${d===td?" td":""}" ${d>td?"disabled":""} aria-pressed="${!!(S.ex&&S.ex[d])}" aria-label="${L[i]}">${L[i]}</button>`).join("")}</div>
-    ${tdy?`<div class="exdone">${UI_I(UIC.onay,20)}<span>Bugün yapıldı${tdy.m?` · ${tdy.m} dk`:""}</span><div class="exmin">${[15,20,30,45,60].map(v=>`<button type="button" data-exm="${v}" aria-pressed="${tdy.m===v}">${v}</button>`).join("")}<small>dk</small></div></div>`
-      :`<button type="button" class="btn exbtn" id="exToday">${DUMB_I(20)} Bugün direnç egzersizi yaptım</button>`}
-    <p class="muted" style="margin:0;font-size:12.5px">Ağırlık, lastik bant ya da vücut ağırlığıyla 20–30 dk yeter. Kilo verirken kası korumanın en etkili yolu protein ve direnç egzersizi.${mus?` ${mus}.`:""}</p>
-    <div class="exg"><span class="muted" style="font-size:12.5px">Haftalık hedef</span><div class="kseg" role="radiogroup" aria-label="Haftalık hedef">${[2,3,4].map(v=>`<button type="button" role="radio" data-exg="${v}" aria-checked="${g===v}">${v} gün</button>`).join("")}</div></div>
+  const m=sortedW().filter(x=>x.mus!=null),mus=m.length?` Kas kütlen <b>${kg(m[m.length-1].mus)} kg</b>${m.length>1?` (${sgn(m[m.length-1].mus-m[0].mus)})`:""}.`:"";
+  /* Günlük'teki diğer kartlarla aynı koyu kalıp; vurgu rengi kiremit */
+  return `<div class="dkc dkex${done>=g?" done":""}" id="exCard" style="scroll-margin-top:12px">
+    <div class="eb">${done>=g?"Kas koruma · hedef tamam":"Kas koruma · bu hafta"}</div>
+    <div class="dktx top"><div class="k"><b>${done}</b><small>/ ${g} gün direnç egzersizi</small></div>
+      <p>${st?`<span class="nm">${st} haftadır hedefini tutturuyorsun.</span> `:""}Ağırlık, lastik bant ya da vücut ağırlığıyla 20–30 dk yeter.${mus}</p></div>
+    <div class="exdays">${W.map((d,i)=>`<button type="button" data-exd="${d}" class="${S.ex&&S.ex[d]?"on":""}${d===td?" td":""}" ${d>td?"disabled":""} aria-pressed="${!!(S.ex&&S.ex[d])}" aria-label="${L[i]}"><small>${L[i]}</small><i>${S.ex&&S.ex[d]?DZ_CHK:""}</i></button>`).join("")}</div>
+    ${tdy?`<div class="exmin"><span>Bugün kaç dakika?</span>${[15,20,30,45,60].map(v=>`<button type="button" data-exm="${v}" aria-pressed="${tdy.m===v}">${v}</button>`).join("")}</div>`:""}
+    <div class="dkft">${tdy?`<button type="button" class="dim" data-exd="${td}">Bugünü geri al</button>`:`<button type="button" id="exToday">Bugün yaptım</button>`}<button type="button" data-exg="${g>=4?2:g+1}" aria-label="Haftalık hedef: ${g} gün">Hedef: ${g} gün</button></div>
   </div>`;
 }
 function bindEx(){
@@ -3602,7 +3649,7 @@ function compCard(){
   const fw=sortedW().filter(x=>x.fat!=null); if(fw.length<2) return musCard();
   const A=fw[0],B=fw[fw.length-1], fA=A.kg*A.fat/100, fB=B.kg*B.fat/100;
   const dKg=A.kg-B.kg, dFat=fA-fB, dLean=dKg-dFat, share=dKg>0?Math.max(0,Math.min(100,dFat/dKg*100)):null;
-  return `<div id="compWrap">${compHtml({A,B,fA,fB,dKg,dFat,dLean,share})}</div>${musCard()}`;
+  const mu=musCard();return mu?`<div class="card kflat"><div id="compWrap">${compHtml({A,B,fA,fB,dKg,dFat,dLean,share})}</div>${mu}</div>`:`<div id="compWrap">${compHtml({A,B,fA,fB,dKg,dFat,dLean,share})}</div>`;
 }
 /* Özet: bugünün halkaları (protein, su, takviye) */
 function todayRings(){
@@ -4099,6 +4146,14 @@ function weekHtml(){
   return `${row("p","Protein","var(--protein)",pg,v=>Math.round(v))}${row("w","Su","var(--water)",wg,Lt)}<div class="wk2r"><span></span><div class="wk2d">${D.map(x=>`<span class="${x.i===0?"on":""}">${x.i===0?"Bugün":toD(x.d).toLocaleDateString(LOC,{weekday:"short"}).slice(0,3)}</span>`).join("")}</div></div>
     <p class="wk2n">Protein gram, su litre. Hedef: <b>${pg} g</b> · <b>${Lt(wg)} L</b></p>`;
 }
+/* protein ve su kartlarında son 7 gün: halka doluluğu = hedefe oran, tam dolu = hedef tamam */
+function dk7(k){
+  const g=k==="p"?pGoal():wGoal(),Lt=v=>I18.oz?mlu(v):(v/1000).toLocaleString(LOC,{maximumFractionDigits:1});
+  const D=[...Array(7)].map((_,j)=>{const d=addDays(today(),j-6),v=dayRec(d)[k]||0;return {d,v,f:Math.min(1,v/g),ok:v>=g,t:j===6}});
+  const n=D.filter(x=>x.ok).length;
+  return `<div class="dk7"><div class="dk7h"><span>Son 7 gün</span><span>${n?`${n}/7 gün hedef`:"henüz hedef günü yok"}</span></div>
+    <div class="dk7r">${D.map(x=>`<span class="${x.ok?"ok":""}${x.t?" td":""}"><small>${x.t?"Bugün":toD(x.d).toLocaleDateString(LOC,{weekday:"short"}).slice(0,3)}</small><i style="--f:${x.f.toFixed(3)}">${x.ok?DZ_CHK:""}</i><b>${k==="p"?Math.round(x.v):Lt(x.v)}</b></span>`).join("")}</div></div>`;
+}
 function undoText(){const r=dayRec(GD()),l=r.log[r.log.length-1];if(!l)return "";if(l[1]==="w")return `Son girişi geri al (+${mlu(l[2])} ml su)`;const f=foodOf(l[3]);return `Son girişi geri al (${f?f.n+", ":""}+${l[2]} g protein)`}
 /* Türk mutfağından öğün önerileri: kalan proteine, saate ve iştaha göre 3 öneri. Değerler tipik bir porsiyon için yaklaşık.
    t: k kahvaltı · o öğle/akşam · a ara/hafif; y: yumuşak ya da sıvı (iştah az, bulantı varken öne çıkar) */
@@ -4191,7 +4246,7 @@ function vGunluk(){
   const past=GD()!==today();
   return `<section>${past?`<div class="gpast"><span>${UI_I(UIC.takvim||'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',16)}<b>${esc(gunBaslik(GD()))}</b> gösteriliyor</span><button type="button" data-gun="bugun">Bugüne dön</button></div>`:""}${protCard()}${waterCard()}
     <div id="secSupp" class="gsupp">${sp?suppCard():`<div class="card empty"><h2>Takviyeler</h2><p class="muted" style="margin:0">Aldığın vitamin ve takviyeleri ekle; Hafif zamanında hatırlatsın.</p><button type="button" class="btn suppadd" data-suppadd>Takviye ekle</button></div>`}</div>
-    <div class="card"><span class="eyebrow">Son 7 gün</span><div class="wk2" id="week" style="margin-top:8px">${weekHtml()}</div><button class="linkbtn" id="undo" hidden>${undoText()}</button></div></section>`;
+    ${exCard()}</section>`;
 }
 function gunTiles(){
   const r=dayRec(GD()),pg=pGoal(),wg=wGoal(),L=dosesFor(GD()),t=takenOn(GD()),tn=L.filter(q=>t[q.key]).length,Lt=v=>I18.oz?mlu(v):(v/1000).toLocaleString(LOC,{maximumFractionDigits:1});
@@ -4443,6 +4498,7 @@ function protCard(fromP){
     <div class="dkmid">${dkRing(p/pg,done&&fromP==null,ml(p),`/ ${pg} g`)}
       <div class="dktx">${done?`<div class="k ok">Halka kapandı</div>`:`<div class="k"><b>${ml(rem)}</b><small>g kaldı</small></div>`}${txt?`<p>${txt}</p>`:""}
         ${vk.length?`<div class="dkml">${vk.map(([n,v])=>`<span>${n}<b>${ml(v)} g</b></span>`).join("")}</div>`:""}</div></div>
+    ${GD()===today()?dk7("p"):""}
     ${done?"":`<div class="dkmeals">${mealSec()}</div>`}
     <div class="dkft"><button type="button" id="pOpen">Protein ekle</button><button type="button" id="pBar">${BAR_I(17)}<span>Barkod</span>${PLUS()?"":`<i class="bpl" aria-hidden="true">✦</i>`}</button><button type="button" id="pListBtn" aria-expanded="${pAcik}">Kayıtlar${pItems().length?` · ${pItems().length}`:""}</button></div>
     <div class="dklist" id="pList"${pAcik?"":" hidden"}>${pListHtml()}</div>
@@ -4474,6 +4530,7 @@ function waterCard(){
     <div class="dkmid"><div class="dkbtl" style="--f:${f.toFixed(3)}" role="img" aria-label="Su: ${mlu(r.w)} / ${mlu(wg)} ml"><img src="img/sise-bos.webp" alt="" draggable="false"><img class="su" src="img/sise-dolu.webp" alt="" draggable="false"${f>0?"":" hidden"}><i class="yz"${f>0&&f<1?"":" hidden"}></i>${done?`<span class="ok"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2a6fd6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`:""}</div>
       <div class="dktx">${done?`<div class="k ok">${bos?"Şişe bitti":"Şişe doldu"}</div><p>${I18.oz?`${mlu(r.w)} ml`:`${dkLt(r.w)} L`} · <span>hedef tamam</span></p>`:`<div class="k"><b>${dkLt(rem)}</b><small>${I18.oz?"ml kaldı":"L kaldı"}</small></div><p>${n===1?"Bir bardak daha.":`${n} bardak daha.`}</p>`}
         ${vk.length?`<div class="dkml">${vk.map(([a,v])=>`<span>${a}<b>${I18.oz?mlu(v)+" ml":dkLt(v)+" L"}</b></span>`).join("")}</div>`:""}</div></div>
+    ${GD()===today()?dk7("w"):""}
     <div class="dkft"><button type="button" id="wAdd">+ ${mlu(wAmt)} ml</button><button type="button" id="wElle">Elle gir</button></div>
   </div>`;
 }
@@ -6066,7 +6123,7 @@ function bindScrub(svg){
 }
 let chartMode=(()=>{try{return localStorage.getItem("dd-chart")||"egri"}catch(e){return "egri"}})();
 const MODES=[["egri","Eğri"],["igne","İğne"],["hafta","Haftalık"],["trend","Trend"],["ilac","İlaç"],["yag","Yağ"]];
-function chartCard(){
+function chartCard(bmi=""){
   const modes=MODES.filter(([k])=>SHOTS()||(k!=="igne"&&k!=="ilac")); if(!modes.some(([k])=>k===chartMode))chartMode="egri";
   let sub={egri:SHOTS()?"Her tartı, iğne günleri işaretli":"Her tartı ve hedef çizgin",igne:"İki iğne arasında verilen kilo",hafta:"Haftalık ortalamaya göre değişim",trend:"7 günlük ortalama ve 4 haftalık tahmin",ilac:"Tahmini ilaç düzeyi ile kilo aynı grafikte",yag:"Vücut yağ oranı ve yağ kütlesi"}[chartMode];
   let body, legend;
@@ -6084,7 +6141,7 @@ function chartCard(){
   return `<div class="card" style="display:flex;flex-direction:column;gap:10px">
     <div class="ksh"><div><h2>Kilo değişimi</h2><span class="muted" style="font-size:12.5px">${sub}</span></div>${rng}</div>
     <div class="seg" role="tablist" style="grid-template-columns:repeat(${modes.length},1fr)">${modes.map(([k,l])=>`<button role="tab" aria-selected="${k===chartMode}" data-chart="${k}">${l}${k!=="egri"&&!PLUS()?`<span class="lk">${UI_I(UIC.kilit,10)}</span>`:""}</button>`).join("")}</div>
-    ${chartMode!=="egri"&&!PLUS()?plock(body+`<div class="legend">${legend}</div>`,"Bu grafik Hafif Plus'ta",{igne:"Her iki iğne arasında kaç kilo verdiğini gör.",hafta:"Haftadan haftaya değişimini gör.",trend:"Ortalamanı ve 4 haftalık tahminini gör.",ilac:"İlaç düzeyiyle kilonun ilişkisini gör.",yag:"Yağ oranı ve yağ kütlendeki değişimi gör."}[chartMode]):body+`<div class="legend">${legend}</div>`}${chartMode==="egri"?etaLine(etaInfo()):""}</div>`;
+    ${chartMode!=="egri"&&!PLUS()?plock(body+`<div class="legend">${legend}</div>`,"Bu grafik Hafif Plus'ta",{igne:"Her iki iğne arasında kaç kilo verdiğini gör.",hafta:"Haftadan haftaya değişimini gör.",trend:"Ortalamanı ve 4 haftalık tahminini gör.",ilac:"İlaç düzeyiyle kilonun ilişkisini gör.",yag:"Yağ oranı ve yağ kütlendeki değişimi gör."}[chartMode]):body+`<div class="legend">${legend}</div>`}${chartMode==="egri"?etaLine(etaInfo()):""}${bmi}</div>`;
 }
 function weekly(){
   const m=new Map();
@@ -6219,9 +6276,9 @@ function etaLine(e){if(!e)return "";
   return `<div class="keta"><span class="kel">Bu hızla hedefe</span><b>${e.txt}</b><span>son 4 haftada haftada ${sgn(e.wk)} kg · her tartıyla güncellenir</span></div>`}
 /* Kilo: boy varsa vücut kitle indeksi; yoksa bir kez "Boyunu gir" satırı (gizlenebilir) */
 function bmiSatir(L){const P=S.profile;if(!L)return "";
-  if(P.heightCm){const b=L.kg/((P.heightCm/100)**2);return `<div class="card bmis"><span>Vücut kitle indeksi</span><b>${b.toLocaleString(LOC,{maximumFractionDigits:1})}</b></div>`}
+  if(P.heightCm){const b=L.kg/((P.heightCm/100)**2);return `<div class="bmis"><span>Vücut kitle indeksi</span><b>${b.toLocaleString(LOC,{maximumFractionDigits:1})}</b></div>`}
   if(P.bmiX)return "";
-  return `<div class="card bmis"><button type="button" class="bmigo" data-bmih><span>Boyunu gir, BMI'ni görelim</span>${SAG_I}</button><button type="button" class="coach-x" data-bmix aria-label="Gizle">×</button></div>`}
+  return `<div class="bmis"><button type="button" class="bmigo" data-bmih><span>Boyunu gir, BMI'ni görelim</span>${SAG_I}</button><button type="button" class="coach-x" data-bmix aria-label="Gizle">×</button></div>`}
 function boySheet(){
   $("#sheetRoot").innerHTML=`<div class="scrim" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="Boyun"><div class="grab"></div>
     <header><h2>Boyun</h2><button class="del" data-x>Kapat</button></header>
@@ -6243,19 +6300,24 @@ function vKilo(){
         <div class="wsub">${[x.src==="hc"?"tartıdan":"",x.fat!=null?`%${dc(x.fat)} yağ`:"",x.mus!=null?`${kg(x.mus)} kg kas`:"",x.note?esc(x.note):""].filter(Boolean).join(" · ")}</div></div>
       ${d==null?`<span class="dchip">ilk</span>`:`<span class="dchip ${d<0?"down":d>0?"up":""}">${sgn(d)}</span>`}<button type="button" class="swdel" data-swdel="${x.id}" tabindex="-1">Sil</button></div>`};
   return `<section>
-    ${chartCard()}${bmiSatir(w[0])}
+    ${chartCard(bmiSatir(w[0]))}
     ${maintCard()}
     ${compCard()}
-    ${exCard()}
-    ${measCard()}
-    ${photoCard()}
-    ${groups.length?tipHtml("wsil","Tartıyı düzenlemek için dokun, silmek için sola kaydır."):""}
+    ${olcuFoto()}
     ${groups.map((g,gi)=>{const a=g.items[g.items.length-1].x,b=g.items[0].x,ch=b.kg-a.kg;const name=toD(g.k+"-01").toLocaleDateString(LOC,{month:"long",year:"numeric"});
       const head=`<div class="mhead"><div><h2>${name}</h2><span class="muted" style="font-size:12.5px">${g.items.length} tartı</span></div>${g.items.length>1?`<span class="dchip ${ch<0?"down":ch>0?"up":""}">${sgn(ch)} kg</span>`:""}</div>`;
       return gi?`<details class="card mgroup"><summary>${head}</summary><div class="wlist">${g.items.map(row).join("")}</div></details>`:`<div class="card mgroup">${head}<div class="wlist">${g.items.map(row).join("")}</div></div>`}).join("")}
   </section>`;
 }
 
+/* Kilo sekmesi: ölçüler ve fotoğraflar tek kartta, iki sekme */
+let kMF="olcu";
+function olcuFoto(){
+  return `<div class="card kflat kmf"><div class="seg" role="tablist" style="grid-template-columns:1fr 1fr">${[["olcu","Ölçüler"],["foto","Fotoğraflar"]].map(([k,l])=>`<button type="button" role="tab" data-kmf="${k}" aria-selected="${kMF===k}">${l}${k==="foto"&&!PLUS()?`<span class="lk">${UI_I(UIC.kilit,10)}</span>`:""}</button>`).join("")}</div>
+    <div data-kmfp="olcu"${kMF==="olcu"?"":" hidden"}>${measCard()}</div><div data-kmfp="foto"${kMF==="foto"?"":" hidden"}>${photoCard()}</div></div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-kmf]");if(!b)return;kMF=b.dataset.kmf;const c=b.closest(".kmf");
+  c.querySelectorAll("[data-kmf]").forEach(x=>x.setAttribute("aria-selected",x===b));c.querySelectorAll("[data-kmfp]").forEach(x=>x.hidden=x.dataset.kmfp!==kMF)});
 /* ---------- vücut ölçüleri ---------- */
 const MP=[["bel","Bel"],["kalca","Kalça"],["gogus","Göğüs"],["kol","Kol"],["uyluk","Uyluk"],["boyun","Boyun"]];
 const sortedM=()=>[...(S.meas||[])].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
@@ -6532,7 +6594,7 @@ function bindSwipe(){
   v.querySelectorAll("[data-swdel]").forEach(b=>b.addEventListener("click",()=>{tipDone("wsil");const id=b.dataset.swdel,x=S.weights.find(y=>y.id===id);if(!x)return;
     S.weights=S.weights.filter(y=>y.id!==id);save();render();toast("Tartı silindi",["Geri al",()=>{S.weights.push(x);save();render()}])}));
 }
-function bindKilo(){bindSwipe();bindPhotos();bindEx();bindMaint();
+function bindKilo(){bindSwipe();bindPhotos();bindMaint();
   const a=$("#mAdd");if(a)a.addEventListener("click",openMeasSheet);
   document.querySelectorAll("[data-mdel]").forEach(b=>b.addEventListener("click",()=>{if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="Sil?";return}
     S.meas=(S.meas||[]).filter(x=>x.id!==b.dataset.mdel);save();render();toast("Silindi")}));
@@ -7525,6 +7587,7 @@ function bindView(){
   }));
   bindData();
   bindSupp();
+  if($("#exCard"))bindEx();
   const f=$("#fAyar");
   if(f)$("#a-shots").addEventListener("change",e=>{$("#a-shotf").hidden=!e.target.checked});
   v.querySelectorAll("[data-psite]").forEach(b=>b.addEventListener("click",()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")));
