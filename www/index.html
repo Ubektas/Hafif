@@ -2570,7 +2570,7 @@ const EN={
 "{n} bardak daha.":"{n} more glasses.",
 "Elle gir":"Enter amount",
 "Hedefine ulaştın.":"You reached your goal.",
-"Şimdi kazancını korumak sırada.":"Now it's about keeping your progress.",
+"Şimdi koruma zamanı.":"Now it's time to maintain.",
 "Hafif Plus aktif":"Light Plus active",
 "Koruma dönemi":"Maintenance",
 "{n}. gün":"day {n}",
@@ -6085,7 +6085,7 @@ function etaInfo(){
   return {d,days,wk,txt:days<=120?`~${D.getDate()} ${D.toLocaleDateString(LOC,{month:"long"})} ${D.getFullYear()}`:`${D.toLocaleDateString(LOC,{month:"long",year:"numeric"})} civarı`,sh:D.toLocaleDateString(LOC,{month:"short"})};
 }
 function etaLine(e){if(!e)return "";
-  if(e.done)return `<div class="keta ok"><b>Hedefine ulaştın.</b><span>Şimdi kazancını korumak sırada.</span></div>`;
+  if(e.done)return `<div class="keta ok"><b>Hedefine ulaştın.</b><span>Şimdi koruma zamanı.</span></div>`;
   if(e.few)return `<div class="keta"><span>Hedef tarihi için en az 2 haftalık tartı gerekiyor.</span></div>`;
   if(e.flat)return `<div class="keta"><span>Son 4 haftada kilon yerinde sayıyor; bu çok normal. Hız gelince tahmin burada görünecek.</span></div>`;
   if(e.far)return `<div class="keta"><span>Son 4 haftada haftada ${sgn(e.wk)} kg. Bu hızla hedefin uzak; tahmin her tartıyla güncellenir.</span></div>`;

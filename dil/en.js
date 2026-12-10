@@ -1175,7 +1175,7 @@ const EN={
 "{n} bardak daha.":"{n} more glasses.",
 "Elle gir":"Enter amount",
 "Hedefine ulaştın.":"You reached your goal.",
-"Şimdi kazancını korumak sırada.":"Now it's about keeping your progress.",
+"Şimdi koruma zamanı.":"Now it's time to maintain.",
 "Hafif Plus aktif":"Light Plus active",
 "Koruma dönemi":"Maintenance",
 "{n}. gün":"day {n}",
