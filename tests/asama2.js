@@ -138,7 +138,7 @@ const ozetSira = p => p.evaluate(() => [...document.querySelector('#view section
     // Günlük aynı günü gösteriyor, takviye o güne
     await p.click('.tab[data-tab="besin"]'); await p.waitForTimeout(400);
     ok('Günlük: aynı gün ve "Bugüne dön" bandı', (await metin(p, '.gpast')).includes('Çarşamba, 9 Aralık'));
-    const sb = await p.$('[data-supp]'); if (sb) { await sb.click(); await p.waitForTimeout(300); }
+    const sb = await p.$('[data-sc^="2026-12-09|"]'); if (sb) { await sb.click(); await p.waitForTimeout(300); }
     ok('Günlük: takviye seçili güne işlendi', await p.evaluate(() => Object.keys((window.__hf.S.suppLog || {})['2026-12-09'] || {}).length > 0));
     await p.click('.tab[data-tab="ozet"]'); await p.waitForTimeout(300);
     ok('sekme değişince seçili gün korunuyor', (await metin(p, '.bkhd h2')) === 'Çarşamba, 9 Aralık');

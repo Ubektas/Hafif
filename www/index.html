@@ -1,4 +1,69 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Günlük koyu kartlar */
+.dkc{position:relative;border-radius:26px;overflow:hidden;color:#fff;padding:20px 20px 0;background:#0E2A25;box-shadow:0 12px 26px -16px rgba(4,30,26,.55);container-type:inline-size}
+:root[data-hf="dark"] .dkc{background:#123630;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.dkc .eb{font:600 12px var(--f-body);letter-spacing:.12em;color:rgba(255,255,255,.62);text-transform:uppercase}
+.dkmid{display:flex;align-items:center;gap:16px;margin-top:12px}
+.dktx{min-width:0;flex:1}
+.dktx .k{display:flex;align-items:baseline;gap:4px;font:700 30px/1 var(--f-display);letter-spacing:-.02em}.dktx .k small{font:500 15px var(--f-body);color:rgba(255,255,255,.62);letter-spacing:0}
+.dktx .k.ok{font-size:25px;line-height:1.1}
+.dkp .k.ok{color:#FFE2BD}.dkw .k.ok{color:#D8EEFF}.dks .k.ok{color:#FFD6E6}
+.dktx p{font:400 14px/1.4 var(--f-body);color:rgba(255,255,255,.72);margin:6px 0 0}.dktx p .nm{font-weight:600;color:#fff}
+.dkml{margin-top:12px;display:flex;flex-direction:column;gap:5px;font:400 13px var(--f-body);color:rgba(255,255,255,.72)}
+.dkml span{display:flex;justify-content:space-between;gap:10px}.dkml b{font-weight:600;color:#fff}
+.dkft{display:flex;margin:16px -20px 0;border-top:1px solid rgba(255,255,255,.12)}
+.dkft button{all:unset;flex:1;text-align:center;padding:15px 0;font:600 14.5px var(--f-body);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dkft button:active{background:rgba(255,255,255,.06)}
+.dkft button+button{border-left:1px solid rgba(255,255,255,.12)}
+.dkft button.dim{color:rgba(255,255,255,.66)}.dkft button:disabled{color:rgba(255,255,255,.3);cursor:default}
+.dkft button:focus-visible{outline:2px solid #9FF0D6;outline-offset:-4px}
+/* protein halkası */
+.dkring{position:relative;width:146px;height:146px;flex:none}.dkring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dkring .dka{transition:stroke-dasharray .75s cubic-bezier(.3,.7,.3,1)}
+.dkring .dkdot{transform-origin:75px 75px;transition:transform .75s cubic-bezier(.3,.7,.3,1)}
+.dkring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dkring .in b{font:700 40px/1 var(--f-display);letter-spacing:-.03em}.dkring .in span{font:500 13px var(--f-body);color:rgba(255,255,255,.6);margin-top:3px}
+.dkchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:16px -20px 0;padding:0 20px}.dkchips::-webkit-scrollbar{display:none}
+.dkchips button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:5px 12px 5px 6px;font:500 12.5px var(--f-body);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.dkchips button b{color:#FFD9A8;font-weight:700}
+.dklist{margin:0 -20px;padding:6px 20px 14px;background:rgba(0,0,0,.14);display:flex;flex-direction:column;gap:2px}
+.dklist .pli{color:#fff}.dklist .pli small,.dklist .pempty2{color:rgba(255,255,255,.6)}.dklist .pli em{color:#FFD9A8}.dklist .pli .x{color:rgba(255,255,255,.7);background:rgba(255,255,255,.08)}.dklist .linkbtn{color:#9FF0D6}
+/* su şişesi */
+.dkbtl{position:relative;height:236px;aspect-ratio:270/884;flex:none;margin:-6px 18px -10px 22px;--top:calc(93.3% - 68.1% * var(--f))}
+.dkbtl img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+.dkbtl .su{clip-path:inset(var(--top) 0 0 0);transition:clip-path .6s cubic-bezier(.3,.7,.3,1);filter:saturate(1.5) brightness(1.15)}
+.dkbtl .yz{position:absolute;left:6%;right:6%;top:var(--top);height:1.4%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(190,225,255,.75),rgba(120,180,255,.25) 70%,transparent);transition:top .6s cubic-bezier(.3,.7,.3,1)}
+.dkbtl .ok{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(30,90,200,.45)}
+/* takviye takvimi */
+.dkhd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dkhd .nav{display:flex;gap:6px}.dkhd .nav button{all:unset;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.8);font:600 17px var(--f-body);cursor:pointer}
+.dktx.top{margin-top:10px}
+.dkt{width:100%;border-collapse:separate;border-spacing:0;margin-top:14px;position:relative}
+.dkt th{max-width:0;width:100%;text-align:left;font:500 13.5px var(--f-body);color:#fff;white-space:nowrap;padding:5px 0;overflow:hidden;text-overflow:ellipsis}
+.dkt th .pi{display:inline-block;vertical-align:middle;margin:-4px 6px -4px -3px}
+.dkt td{text-align:center;width:31px;min-width:27px;padding:4px 0;position:relative;z-index:1}
+.dkt tr:first-child td{padding:4px 0 6px}
+.dkt .dn{display:block;font:600 10.5px var(--f-body);letter-spacing:.06em;color:rgba(255,255,255,.5);text-transform:uppercase}
+.dkt tr:first-child b{font:600 15px var(--f-display);color:rgba(255,255,255,.85)}
+.dkt td.td .dn,.dkt td.td b{color:#fff}
+.dkt .col{position:absolute;top:0;bottom:0;border-radius:15px;background:rgba(255,255,255,.08);pointer-events:none;z-index:0}
+.dkt .sl td{text-align:left;padding:12px 0 2px;font:500 11.5px var(--f-body);color:rgba(255,255,255,.45)}.dkt .sl td span{letter-spacing:.1em;font-weight:600;color:rgba(255,255,255,.62);text-transform:uppercase}
+.dks .c{all:unset;box-sizing:border-box;display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;vertical-align:middle;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dkt td button.c::after{content:"";position:absolute;inset:-6px -3px}
+.dkt td{position:relative}
+.dks .c.ok{background:#F0A6C4}
+.dks .c.now{border:2px solid #F0A6C4;box-shadow:0 0 0 4px rgba(240,166,196,.14)}
+.dks .c.mis{border:1.6px dashed rgba(255,255,255,.34)}
+.dks .c.fut{width:7px;height:7px;background:rgba(255,255,255,.28);cursor:default}
+.dks .c:focus-visible{outline:2px solid #9FF0D6;outline-offset:2px}
+.dkt .tt td,.dkt .tt th{padding-top:11px;border-top:1px solid rgba(255,255,255,.1)}
+.dkt .tt small{font:500 12px var(--f-body);color:rgba(255,255,255,.42)}.dkt .tt small.pt{color:#F0A6C4}
+.dkt .full{font:700 13px var(--f-body);color:#F0A6C4}
+.dklg{display:flex;gap:14px;margin-top:12px;font:400 12px var(--f-body);color:rgba(255,255,255,.5)}.dklg span{display:flex;align-items:center;gap:6px}.dklg .c{width:12px;height:12px;cursor:default}.dklg .c.mis{border-width:1.2px}.dklg .c.fut{width:7px;height:7px}
+.dkbos{font:400 14px var(--f-body);color:rgba(255,255,255,.6);margin:14px 0 0}
+@container (max-width:300px){.dkt th .pi{display:none}.dkt td{width:24px;min-width:24px}.dkt .c:not(.fut){width:20px;height:20px}.dkt .c svg{width:11px;height:11px}.dkhd .nav button{width:28px;height:28px}.dkring{width:128px;height:128px}.dkring .in b{font-size:34px}.dkmid{gap:12px}.dkbtl{margin:-6px 10px -10px 12px}}
+@media (prefers-reduced-motion:reduce){.dkring .dka,.dkring .dkdot,.dkbtl .su,.dkbtl .yz{transition:none}}
+.gsupp .dkc,.dkc+.dkc{margin-top:0}
+</style></head><body>
 <title>Hafif</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -2450,6 +2515,54 @@ const EN={
 "Hafif: GLP-1 ve Kilo Takibi":"Light - Weight & GLP-1 Tracker",
 "Light - Weight & GLP-1 Tracker":"Light - Weight & GLP-1 Tracker",
 "App Store'da":"On the App Store",
+"Protein · tamam":"Protein · done",
+"Su · tamam":"Water · done",
+"g kaldı":"g to go",
+"ml kaldı":"ml to go",
+"L kaldı":"L to go",
+"Halka kapandı":"Ring closed",
+"Şişe doldu":"Bottle full",
+"Şişe bitti":"Bottle empty",
+"hedef tamam":"goal reached",
+"Bu haftanın ilki.":"First time this week.",
+"Bu hafta {n}. kez.":"{n} times this week.",
+"Seri: {n} gün.":"Streak: {n} days.",
+"Güne bir protein kaynağıyla başla.":"Start the day with some protein.",
+"halkayı kapatır.":"closes the ring.",
+"Kahvaltı":"Breakfast",
+"Kayıtlar":"Entries",
+"elle girildi":"entered manually",
+"Öğle için":"For lunch",
+"Bir bardak daha.":"One more glass.",
+"{n} bardak daha.":"{n} more glasses.",
+"Elle gir":"Enter amount",
+"Su: {n} / {n} ml":"Water: {n} / {n} ml",
+"Su şişesi":"Water bottle",
+"Boş şişeyi doldur":"Fill an empty bottle",
+"Dolu şişeden iç":"Drink from a full bottle",
+"bu hafta":"this week",
+"Önceki hafta":"Previous week",
+"Sonraki hafta":"Next week",
+"Takviye ekle":"Add supplement",
+"doz kaldı":"doses left",
+"Son doz":"Last dose",
+"Sıradaki:":"Next:",
+"alınmadı":"not taken",
+"alınacak":"due",
+"sırada":"upcoming",
+"kaçtı":"missed",
+"Bugünküleri aldım":"Took today's",
+"Bugün tamam":"All done today",
+"Bugün takviye yok":"No supplements today",
+"{n} gün seri.":"{n}-day streak.",
+"{n} gün üst üste tam.":"{n} days in a row.",
+"Bugünün takviyeleri alındı.":"Today's supplements are done.",
+"Programında bugün için takviye yok.":"Nothing scheduled for today.",
+"Bu hafta programda takviye yok.":"No supplements scheduled this week.",
+"−{n} ml su":"−{n} ml water",
+"+{n} ml su":"+{n} ml water",
+"Ne yesem? · Öğle için":"What should I eat? · For lunch",
+"{n} bardak":"{n} glass(es)",
 };
 const EN_RE=[
 [/^(.+): (Yok|Hafif|Orta|Şiddetli)$/,m=>(tx(m[1]))+": "+{Yok:"None",Hafif:"Mild",Orta:"Moderate","Şiddetli":"Severe"}[m[2]]],
@@ -3398,7 +3511,7 @@ function openWaterSheet(){
   inp.addEventListener("input",()=>{amt=Math.round(vNum(inp.value)||0);fit();root.querySelectorAll("[data-wv]").forEach(b=>b.setAttribute("aria-checked",+b.dataset.wv===amt))});
   $("#fWa").addEventListener("submit",e=>{e.preventDefault();const a=Math.round(vNum(inp.value)||0);
     if(a<10||a>3000){toast(I18.oz?"Miktarı ml olarak yaz, ör. 8":"Miktarı ml olarak yaz, ör. 250");return}
-    const gd=GD(),r=ensureDay(gd),ts=Date.now();r.w+=a;r.log.push([ts,"w",a]);if(WAMTS().some(([v])=>v===a))setWAmt(a);save();closeSheet();
+    const gd=GD(),r=ensureDay(gd),ts=Date.now(),f0=suF(r.w).toFixed(3);r.w+=a;r.log.push([ts,"w",a]);if(WAMTS().some(([v])=>v===a))setWAmt(a);save();closeSheet();if($("#secSu")){refreshWater(f0);refreshCommon()}
     toast(kayitMsg(`${mlu(a)} ml su eklendi`),["Geri al",()=>geriAl(gd,ts)])});
 }
 /* + düğmesi: hızlı ekleme paneli */
@@ -3852,8 +3965,9 @@ function bindMeals(){
 function vGunluk(){
   const sp=supps().length;
   const past=GD()!==today();
-  return `<section>${past?`<div class="gpast"><span>${UI_I(UIC.takvim||'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',16)}<b>${esc(gunBaslik(GD()))}</b> gösteriliyor</span><button type="button" data-gun="bugun">Bugüne dön</button></div>`:""}${gunTiles()}<div class="card">${mealSec()}</div>${todayCard()}
-    <div id="secSupp" class="gsupp">${sp?suppBody():`<div class="card empty"><h2>Takviyeler</h2><p class="muted" style="margin:0">Aldığın vitamin ve takviyeleri ekle; Hafif zamanında hatırlatsın.</p><button type="button" class="btn suppadd" data-suppadd>Takviye ekle</button></div>`}</div></section>`;
+  return `<section>${past?`<div class="gpast"><span>${UI_I(UIC.takvim||'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',16)}<b>${esc(gunBaslik(GD()))}</b> gösteriliyor</span><button type="button" data-gun="bugun">Bugüne dön</button></div>`:""}${protCard()}<div class="card">${mealSec()}</div>${waterCard()}
+    <div id="secSupp" class="gsupp">${sp?suppCard():`<div class="card empty"><h2>Takviyeler</h2><p class="muted" style="margin:0">Aldığın vitamin ve takviyeleri ekle; Hafif zamanında hatırlatsın.</p><button type="button" class="btn suppadd" data-suppadd>Takviye ekle</button></div>`}</div>
+    <div class="card"><span class="eyebrow">Son 7 gün</span><div class="wk2" id="week" style="margin-top:8px">${weekHtml()}</div><button class="linkbtn" id="undo" hidden>${undoText()}</button></div></section>`;
 }
 function gunTiles(){
   const r=dayRec(GD()),pg=pGoal(),wg=wGoal(),L=dosesFor(GD()),t=takenOn(GD()),tn=L.filter(q=>t[q.key]).length,Lt=v=>I18.oz?mlu(v):(v/1000).toLocaleString(LOC,{maximumFractionDigits:1});
@@ -3863,40 +3977,12 @@ function gunTiles(){
 function updTiles(){const g=document.querySelector(".gtiles");if(!g)return;const n=document.createElement("div");n.innerHTML=gunTiles();g.replaceWith(n.firstChild)}
 function gJump(id){const e=document.getElementById(id);if(!e)return;scrollTo({top:e.getBoundingClientRect().top+scrollY-12,behavior:"smooth"});e.classList.remove("gflash");void e.offsetWidth;e.classList.add("gflash")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-gjump]");if(b)gJump(b.dataset.gjump)});
-function todayCard(){
-  const r=dayRec(today()), pg=pGoal(), wg=wGoal();
-  const chips=[50,100,200,250,330,500].map(v=>`<button type="button" data-wamt="${v}" aria-pressed="${v===wAmt}">${v}</button>`).join("");
-  return `<div class="card today" id="todayCard">
-    <div class="todayhead"><h2>${GD()===today()?"Bugün":esc(gunBaslik(GD()))}</h2><span class="muted" style="font-size:12.5px">${GD()===today()?toD(today()).toLocaleDateString(LOC,{day:"numeric",month:"long"}):""}</span></div>
-    <div class="phead"><div><span class="eyebrow" style="color:var(--protein)">Protein</span><div class="pbig"><b id="pVal" style="font-weight:700">${ml(r.p)}</b><small>/ ${pg} g</small></div></div><span class="ppill" id="pPill">${pPill(r.p,pg)}</span></div>
-    <div><div class="pblocks" id="pBlocks" aria-label="Protein: ${ml(r.p)} / ${pg} g">${pBlocksHtml()}</div>
-      <div class="pscale"><span>her blok 5 g · renk yiyeceğe göre</span><span id="pLeft">${r.p>=pg?"Hedef tamam":ml(pg-r.p)+" g kaldı"}</span></div></div>
-    <div class="plist" id="pList">${pListHtml()}</div>
-    <button type="button" class="paddbtn" id="pOpen"><span style="font-size:22px;line-height:0">+</span> Protein ekle</button>
-    <div class="psugg">${pSugg().map(f=>`<button type="button" data-food="${f.k}">${icon(f.k,20)}${f.n.replace(" göğsü","").replace(" balığı","").replace("Kırmızı ","").replace("Protein shake","Shake")} <b>${f.g} g</b></button>`).join("")}</div>
-    <div class="hr"></div>
-    <div class="wsec" id="secSu" style="scroll-margin-top:12px">
-      <div class="wglass"><canvas id="glassCv" style="width:140px;height:236px" aria-label="Su bardağı, ${mlu(r.w)} ml"></canvas></div>
-      <div class="wside">
-        <span class="eyebrow" style="color:#2B7FA6">Su</span>
-        <div class="wv"><b id="wVal">${mlu(r.w)}</b><span>ml</span></div>
-        <div class="wgoal"><div class="wbar"><i id="wBar" style="width:${Math.min(100,r.w/wg*100)}%"></i></div><span id="wGoalTxt">${wGoalTxt(r.w)}</span></div>
-      </div>
-    </div>
-    <div class="wamts" role="radiogroup" aria-label="Eklenecek miktar">${WAMTS().map(([v,l])=>`<button type="button" role="radio" data-wsel="${v}" aria-checked="${v===wAmt}"><b>${mlu(v)}</b><small>${l}</small></button>`).join("")}</div>
-    <button class="btn waterbtn soft" type="button" id="wAdd"><span style="font-size:22px;line-height:0">+</span> <span id="wAmtLbl">${mlu(wAmt)}</span> ml su ekle</button>
-    <div class="wlog" id="wLog">${wLogHtml()}</div>
-    <div class="hr"></div>
-    <div><span class="eyebrow">Son 7 gün</span><div class="wk2" id="week" style="margin-top:8px">${weekHtml()}</div></div>
-    <button class="linkbtn" id="undo" hidden>${undoText()}</button>
-  </div>`;
-}
 function countUp(el,from,to,dur=700){
   if(!el)return; if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=ml(to);return}
   const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=ml(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
 }
 function refreshCommon(){
-  $("#week").innerHTML=weekHtml();
+  const wk=$("#week");if(wk)wk.innerHTML=weekHtml();
   const u=$("#undo"); if(u)u.hidden=true;
 }
 
@@ -4005,21 +4091,9 @@ function addProtein(g,food){
   if(!(g>0&&g<=300)){toast("Protein miktarını gram olarak yaz");return}
   const gd=GD(), r=ensureDay(gd), from=r.p, ts=Date.now(); r.p+=g; r.log.push([ts,"p",g,food||null]);
   holdUntil=Date.now()+1200; save();
-  if($("#pBlocks")){$("#pBlocks").innerHTML=pBlocksHtml(Math.floor(from/5)*5);
-  countUp($("#pVal"),from,r.p); $("#pLeft").textContent=r.p>=pGoal()?"Hedef tamam":ml(pGoal()-r.p)+" g kaldı"; $("#pPill").textContent=pPill(r.p,pGoal());
-  $("#pList").innerHTML=pListHtml(); bindPDel(); refreshCommon();}
+  if($("#todayCard")){refreshProt(from);refreshCommon();}
   toast(kayitMsg(`${from<pGoal()&&r.p>=pGoal()?"Protein hedefi tamam · ":""}+${ml(g)} g protein`),["Geri al",()=>geriAl(gd,ts)]);
   return ()=>geriAl(gd,ts);
-}
-function addWater(){
-  const gd=GD(), r=ensureDay(gd), from=r.w, amt=wAmt, to=from+amt, ts=Date.now();
-  r.w=to; r.log.push([ts,"w",amt]); holdUntil=Date.now()+2200; save();
-  const fin=()=>{refreshCommon();$("#wLog").innerHTML=wLogHtml()};
-  toast(kayitMsg(`${from<wGoal()&&to>=wGoal()?"Su hedefi tamam · ":""}+${mlu(amt)} ml su`),["Geri al",()=>geriAl(gd,ts)]);
-  countUp($("#wVal"),I18.oz?ozu(from):from,I18.oz?ozu(to):to,650+amt*2.2);
-  $("#wBar").style.width=Math.min(100,to/wGoal()*100)+"%";$("#wGoalTxt").textContent=wGoalTxt(to);
-  const btn=$("#wAdd");if(btn&&btn.animate)btn.animate([{transform:"scale(.96)"},{transform:"none"}],{duration:220});
-  if(GLASS)GLASS.pour(amt,to/wGoal(),fin);else fin();
 }
 function bindPDel(){const m=$("#pMore");if(m)m.addEventListener("click",()=>{pAll=!pAll;$("#pList").innerHTML=pListHtml();bindPDel()});document.querySelectorAll("[data-pdel]").forEach(b=>b.addEventListener("click",()=>{const r=ensureDay(GD()),i=r.log.findIndex(x=>x[1]==="p"&&String(x[0])===b.dataset.pdel);if(i<0)return;
   r.p=Math.max(0,r.p-r.log[i][2]);r.log.splice(i,1);save();render();toast("Silindi")}))}
@@ -4032,18 +4106,136 @@ function undoLast(){
 }
 function setWAmt(v){
   wAmt=v; try{localStorage.setItem("hf-wamt",v)}catch(e){}
-  const lb=$("#wAmtLbl"); if(lb){lb.textContent=mlu(v); if(lb.animate)lb.animate([{transform:"translateY(-3px)",opacity:.4},{transform:"none",opacity:1}],{duration:180,easing:"ease-out"})}
+  if($("#secSu"))refreshWater();
   document.querySelectorAll("[data-wsel]").forEach(b=>b.setAttribute("aria-checked",+b.dataset.wsel===v));
 }
 function bindToday(){
-  const c=$("#todayCard"); if(!c)return;
-  c.querySelectorAll("[data-food]").forEach(b=>b.addEventListener("click",()=>{const f=FOODS.find(x=>x.k===b.dataset.food);addProtein(fG(f),f.k);if(b.animate)b.animate([{transform:"scale(.92)"},{transform:"none"}],{duration:260})}));
-  $("#pOpen").addEventListener("click",openProteinSheet); bindPDel(); bindMeals();
-  c.querySelectorAll("[data-wsel]").forEach(b=>b.addEventListener("click",()=>setWAmt(+b.dataset.wsel)));
-  $("#wAdd").addEventListener("click",addWater);
-  $("#undo").addEventListener("click",undoLast);
-  GLASS=makeGlass($("#glassCv"),dayRec(GD()).w/wGoal());
+  if(!$("#todayCard"))return;
+  bindProt();bindMeals();bindWater();dkCol();
+  const u=$("#undo");if(u)u.addEventListener("click",undoLast);
 }
+/* ---------- Günlük: koyu kartlar (protein halkası, su şişesi, takviye takvimi) ---------- */
+const DK_C=2*Math.PI*62;
+function dkRing(f,done,val,sub){
+  let t="";for(let i=0;i<55;i++){const a=i/55*2*Math.PI-Math.PI/2,L=i%5===0,r2=L?64:67,c=Math.cos(a),s=Math.sin(a);
+    t+=`<line x1="${(75+71*c).toFixed(2)}" y1="${(75+71*s).toFixed(2)}" x2="${(75+r2*c).toFixed(2)}" y2="${(75+r2*s).toFixed(2)}" stroke="rgba(255,255,255,${L?.4:.18})" stroke-width="${L?1.6:1}" stroke-linecap="round"/>`}
+  const g=Math.max(0,Math.min(1,f)),arc=`stroke-dasharray="${(DK_C*g).toFixed(1)} ${DK_C.toFixed(1)}"`;
+  return `<div class="dkring${done?" done":""}"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="dkpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset="1" stop-color="#D9893A"/></linearGradient>
+    <radialGradient id="dkpr"><stop offset="0" stop-color="#D9893A" stop-opacity=".32"/><stop offset="1" stop-color="#D9893A" stop-opacity="0"/></radialGradient><filter id="dkpb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    ${done?`<circle cx="75" cy="75" r="58" fill="url(#dkpr)"/>`:""}${t}<circle cx="75" cy="75" r="62" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="9"/>
+    <circle class="dka" cx="75" cy="75" r="62" fill="none" stroke="url(#dkpg)" stroke-width="9" stroke-linecap="round" ${arc} transform="rotate(-90 75 75)" filter="url(#dkpb)" opacity=".55"/>
+    <circle class="dka" cx="75" cy="75" r="62" fill="none" stroke="url(#dkpg)" stroke-width="9" stroke-linecap="round" ${arc} transform="rotate(-90 75 75)"/>
+    ${done?"":`<g class="dkdot" style="transform:rotate(${(g*360).toFixed(1)}deg)"><circle cx="75" cy="13" r="5.5" fill="#fff"/><circle cx="75" cy="13" r="2.6" fill="#D9893A"/></g>`}</svg>
+    <div class="in">${done?`<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#FFD9A8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`:`<b>${val}</b><span>${sub}</span>`}</div></div>`;
+}
+function dkSetRing(el,f){const g=Math.max(0,Math.min(1,f));el.querySelectorAll(".dka").forEach(c=>c.setAttribute("stroke-dasharray",`${(DK_C*g).toFixed(1)} ${DK_C.toFixed(1)}`));const d=el.querySelector(".dkdot");if(d)d.style.transform=`rotate(${(g*360).toFixed(1)}deg)`}
+/* günün kayıtlarını vakitlere böl: [ad, toplam] (yalnızca dolu olanlar) */
+function dkVakit(tip,vak){const o=vak.map(v=>[v[0],0]);for(const x of dayRec(GD()).log){if(x[1]!==tip)continue;const h=new Date(x[0]).getHours();const i=vak.findIndex(v=>h<v[1]);o[i<0?vak.length-1:i][1]+=x[2]}return o.filter(v=>v[1]>0)}
+function protSeri(){const pg=pGoal();let n=0,d=today();if(dayRec(d).p<pg)d=addDays(d,-1);for(let i=0;i<400&&dayRec(d).p>=pg;i++){n++;d=addDays(d,-1)}return n}
+function protHafta(){const pg=pGoal();return weekOf(today()).filter(d=>d<=today()&&dayRec(d).p>=pg).length}
+function protCard(fromP){
+  const r=dayRec(GD()),pg=pGoal(),p=fromP!=null?fromP:r.p,done=r.p>=pg,rem=Math.max(0,Math.round(pg-r.p));
+  let txt="";if(done){const s=protSeri(),h=protHafta();txt=`<span>${h>1?`Bu hafta ${h}. kez.`:"Bu haftanın ilki."}</span>${s>1?` <span>Seri: ${s} gün.</span>`:""}`}
+  else{const R=mealPick(rem,mealOff),m=R.L.find(x=>x.g>=rem)||R.L[0];txt=!r.p?"Güne bir protein kaynağıyla başla.":m?(m.g>=rem?`<b class="nm">${esc(m.n)}</b> <span>halkayı kapatır.</span>`:`<b class="nm">${esc(m.n)}</b> · +${m.g} g`):""}
+  const vk=dkVakit("p",[["Kahvaltı",11],["Öğle",16],["Akşam",21],["Gece",24]]);
+  return `<div class="dkc dkp${done?" done":""}" id="todayCard">
+    <div class="eb">${done?"Protein · tamam":GD()===today()?"Protein · bugün":`<span>Protein</span> · <span>${esc(gunBaslik(GD()))}</span>`}</div>
+    <div class="dkmid">${dkRing(p/pg,done&&fromP==null,ml(p),`/ ${pg} g`)}
+      <div class="dktx">${done?`<div class="k ok">Halka kapandı</div>`:`<div class="k"><b>${ml(rem)}</b><small>g kaldı</small></div>`}<p>${txt}</p>
+        ${vk.length?`<div class="dkml">${vk.map(([n,v])=>`<span>${n}<b>${ml(v)} g</b></span>`).join("")}</div>`:""}</div></div>
+    <div class="dkchips">${pSugg().map(f=>`<button type="button" data-food="${f.k}">${icon(f.k,18)}${f.n.replace(" göğsü","").replace(" balığı","").replace("Kırmızı ","").replace("Protein shake","Shake")} <b>${f.g} g</b></button>`).join("")}</div>
+    <div class="dkft"><button type="button" id="pOpen">Protein ekle</button><button type="button" id="pListBtn" aria-expanded="${pAcik}">Kayıtlar${pItems().length?` · ${pItems().length}`:""}</button></div>
+    <div class="dklist" id="pList"${pAcik?"":" hidden"}>${pListHtml()}</div>
+  </div>`;
+}
+let pAcik=false;
+function bindProt(){
+  const c=$("#todayCard");if(!c)return;
+  c.querySelectorAll("[data-food]").forEach(b=>b.addEventListener("click",()=>{const f=FOODS.find(x=>x.k===b.dataset.food);addProtein(fG(f),f.k)}));
+  $("#pOpen").addEventListener("click",openProteinSheet);
+  $("#pListBtn").addEventListener("click",()=>{pAcik=!pAcik;$("#pList").hidden=!pAcik;$("#pListBtn").setAttribute("aria-expanded",pAcik)});
+  bindPDel();
+}
+function refreshProt(from){
+  const c=$("#todayCard");if(!c)return;const r=dayRec(GD()),pg=pGoal(),fin=r.p>=pg&&from<pg;
+  const n=document.createElement("div");n.innerHTML=protCard(from);c.replaceWith(n.firstElementChild);bindProt();
+  const ring=$("#todayCard .dkring");if(!ring)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{dkSetRing(ring,r.p/pg);countUp(ring.querySelector(".in b"),from,r.p)}));
+  if(fin||r.p>=pg)setTimeout(()=>{const k=$("#todayCard");if(!k)return;const m=document.createElement("div");m.innerHTML=protCard();k.replaceWith(m.firstElementChild);bindProt();
+    if(fin){const q=$("#todayCard .dkring");if(q&&q.animate)q.animate([{transform:"scale(.92)"},{transform:"scale(1.04)"},{transform:"none"}],{duration:520,easing:"cubic-bezier(.3,1.4,.5,1)"})}},matchMedia("(prefers-reduced-motion: reduce)").matches?0:760);
+}
+/* su: boş ve dolu şişe görselleri üst üste; dolu görsel su seviyesine kadar kesilir */
+const dkLt=v=>I18.oz?mlu(v):(v/1000).toLocaleString(LOC,{maximumFractionDigits:2});
+function waterCard(){
+  const r=dayRec(GD()),wg=wGoal(),bos=S.profile.suMod==="bosalt",f=suF(r.w),done=r.w>=wg,rem=Math.max(0,wg-r.w),n=Math.ceil(rem/wAmt);
+  const vk=dkVakit("w",[["Sabah",12],["Öğle",17],["Akşam",24]]);
+  return `<div class="dkc dkw${done?" done":""}" id="secSu" style="scroll-margin-top:12px">
+    <div class="eb">${done?"Su · tamam":GD()===today()?"Su · bugün":`<span>Su</span> · <span>${esc(gunBaslik(GD()))}</span>`}</div>
+    <div class="dkmid"><div class="dkbtl" style="--f:${f.toFixed(3)}" role="img" aria-label="Su: ${mlu(r.w)} / ${mlu(wg)} ml"><img src="img/sise-bos.webp" alt="" draggable="false"><img class="su" src="img/sise-dolu.webp" alt="" draggable="false"${f>0?"":" hidden"}><i class="yz"${f>0&&f<1?"":" hidden"}></i>${done?`<span class="ok"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2a6fd6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`:""}</div>
+      <div class="dktx">${done?`<div class="k ok">${bos?"Şişe bitti":"Şişe doldu"}</div><p>${I18.oz?`${mlu(r.w)} ml`:`${dkLt(r.w)} L`} · <span>hedef tamam</span></p>`:`<div class="k"><b>${dkLt(rem)}</b><small>${I18.oz?"ml kaldı":"L kaldı"}</small></div><p>${n===1?"Bir bardak daha.":`${n} bardak daha.`}</p>`}
+        ${vk.length?`<div class="dkml">${vk.map(([a,v])=>`<span>${a}<b>${I18.oz?mlu(v)+" ml":dkLt(v)+" L"}</b></span>`).join("")}</div>`:""}</div></div>
+    <div class="dkft"><button type="button" id="wAdd">+ ${mlu(wAmt)} ml</button><button type="button" id="wElle">Elle gir</button></div>
+  </div>`;
+}
+function bindWater(){
+  const c=$("#secSu");if(!c)return;
+  $("#wAdd").addEventListener("click",()=>addWater());$("#wElle").addEventListener("click",openWaterSheet);
+}
+function refreshWater(prevF){
+  const c=$("#secSu");if(!c)return;const n=document.createElement("div");n.innerHTML=waterCard();const nw=n.firstElementChild,b=nw.querySelector(".dkbtl"),to=b.style.getPropertyValue("--f");
+  if(prevF!=null){b.style.setProperty("--f",prevF);b.querySelector(".su").hidden=false;b.querySelector(".yz").hidden=false}
+  c.replaceWith(nw);bindWater();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.setProperty("--f",to);setTimeout(()=>{if(+to<=0)b.querySelector(".su").hidden=true;if(+to<=0||+to>=1)b.querySelector(".yz").hidden=true},620)}));
+}
+function addWater(amt){
+  amt=amt||wAmt;const gd=GD(),r=ensureDay(gd),from=r.w,to=from+amt,ts=Date.now();
+  r.w=to;r.log.push([ts,"w",amt]);holdUntil=Date.now()+2200;save();
+  toast(kayitMsg(`${from<wGoal()&&to>=wGoal()?"Su hedefi tamam · ":""}+${mlu(amt)} ml su`),["Geri al",()=>geriAl(gd,ts)]);
+  refreshWater(suF(from).toFixed(3));refreshCommon();
+}
+/* şişedeki su oranı: varsayılan boş şişe dolar; ayarda "Dolu şişeden iç" seçiliyse dolu şişe içtikçe azalır */
+function suF(w){const f=Math.min(1,Math.max(0,w/wGoal()));return S.profile.suMod==="bosalt"?1-f:f}
+/* takviye takvimi: haftalık program; hücreye dokununca alındı / alınmadı */
+let suppWk=0;
+function suppRows(days){
+  const L=suppsAll().filter(x=>days.some(d=>suppsFor(d).includes(x)));
+  return SLOTS_S.map(([k,n])=>({k,n,items:L.filter(x=>slotsOf(x).includes(k)).map(x=>({x,key:doseKey(x,k)}))})).filter(g=>g.items.length);
+}
+function suppCard(){
+  const days=weekOf(addDays(today(),7*suppWk)),T=sTimes(),td=today(),G=suppRows(days);
+  const L=dosesFor(td),t=takenOn(td),kal=L.filter(q=>!t[q.key]),st=suppStreak();
+  const sir=kal.slice().sort((a,b)=>SLOTS_S.findIndex(z=>z[0]===a.k)-SLOTS_S.findIndex(z=>z[0]===b.k))[0];
+  const d0=toD(days[0]),d6=toD(days[6]),ay=(d,o)=>d.toLocaleDateString(LOC,o);
+  const aralik=d0.getMonth()===d6.getMonth()?`${d0.getDate()}–${ay(d6,{day:"numeric",month:"long"})}`:`${ay(d0,{day:"numeric",month:"short"})} – ${ay(d6,{day:"numeric",month:"short"})}`;
+  const KISA=["Pz","Pt","Sa","Ça","Pe","Cu","Ct"];
+  const cell=(d,x,key)=>{const wd=toD(d).getDay();if(!suppsFor(d).includes(x)||!x.days.includes(wd))return `<td></td>`;
+    const on=!!takenOn(d)[key],cl=on?"ok":d<td?"mis":d===td?"now":"fut",lbl=`${esc(x.name)}, ${toD(d).toLocaleDateString(LOC,{weekday:"long",day:"numeric"})}: ${tx(on?"alındı":d<td?"alınmadı":d===td?"alınacak":"sırada")}`;
+    return `<td>${d>td?`<span class="c fut" data-notr aria-label="${lbl}"></span>`:`<button type="button" class="c ${cl}" data-notr data-sc="${d}|${key}" aria-pressed="${on}" aria-label="${lbl}">${on?`<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#0E2A25" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`:""}</button>`}</td>`};
+  const head=`<tr><th></th>${days.map(d=>{const dd=toD(d);return `<td class="${d===td?"td":""}"><span class="dn" data-notr>${(EN_ON()?["Su","Mo","Tu","We","Th","Fr","Sa"]:KISA)[dd.getDay()]}</span><b>${dd.getDate()}</b></td>`}).join("")}</tr>`;
+  const body=G.map(g=>`<tr class="sl"><td colspan="8"><span>${g.n}</span> ${T[g.k]}</td></tr>`+g.items.map(({x,key})=>`<tr><th><span class="pi">${pill(x,24)}</span><span class="nm" data-notr>${esc(x.name)}</span></th>${days.map(d=>cell(d,x,key)).join("")}</tr>`).join("")).join("");
+  const tot=`<tr class="tt"><th></th>${days.map(d=>{const q=dayDone(d);if(!q.of)return `<td></td>`;if(d>td)return `<td><small>${q.of}</small></td>`;return q.n===q.of?`<td><span class="full">✓</span></td>`:`<td><small class="${d<td?"pt":""}">${q.n}/${q.of}</small></td>`}).join("")}</tr>`;
+  const ust=!L.length?`<div class="k ok">Bugün takviye yok</div><p>${st?`${st} gün seri.`:"Programında bugün için takviye yok."}</p>`:!kal.length?`<div class="k ok">Bugün tamam</div><p>${st>1?`${st} gün üst üste tam.`:"Bugünün takviyeleri alındı."}</p>`:`<div class="k">${kal.length===1?"Son doz":`<b>${kal.length}</b><small>doz kaldı</small>`}</div><p><span>Sıradaki:</span> <b class="nm" data-notr>${esc(sir.x.name)}</b> · ${T[sir.k]}</p>`;
+  return `<div class="dkc dks" id="suppCard">
+    <div class="dkhd"><div class="eb">${suppWk===0?"Takviye · bu hafta":`<span>Takviye</span> · <span data-notr>${aralik}</span>`}</div><div class="nav"><button type="button" data-swk="-1" aria-label="Önceki hafta">‹</button><button type="button" data-swk="1" aria-label="Sonraki hafta">›</button><button type="button" data-suppadd aria-label="Takviye ekle">+</button></div></div>
+    <div class="dktx top">${ust}</div>
+    ${G.length?`<table class="dkt">${head}${body}${tot}</table>`:`<p class="dkbos">Bu hafta programda takviye yok.</p>`}
+    <div class="dklg"><span><i class="c ok"></i>alındı</span><span><i class="c mis"></i>kaçtı</span><span><i class="c fut"></i>sırada</span></div>
+    <div class="dkft"><button type="button" id="sAllToday"${kal.length?"":" disabled"}>Bugünküleri aldım</button><button type="button" id="suppEdit">Programı düzenle</button></div>
+  </div>`;
+}
+function dkCol(){const t=$("#suppCard .dkt");if(!t)return;t.querySelectorAll(".col").forEach(e=>e.remove());const c=t.querySelector("td.td");if(!c)return;
+  const r=c.getBoundingClientRect(),tr=t.getBoundingClientRect(),d=document.createElement("i");d.className="col";d.style.left=(r.left-tr.left+1)+"px";d.style.width=(r.width-2)+"px";t.appendChild(d)}
+function refreshSupp(){const c=$("#suppCard");if(!c)return;const n=document.createElement("div");n.innerHTML=suppCard();c.replaceWith(n.firstElementChild);dkCol()}
+function suppSet(d,key,on){S.suppLog=S.suppLog||{};const t=S.suppLog[d]=S.suppLog[d]||{};if(on)t[key]=t[key]||Date.now();else delete t[key];if(!Object.keys(t).length)delete S.suppLog[d];holdUntil=Date.now()+1500;save()}
+addEventListener("resize",dkCol);
+$("#view").addEventListener("click",e=>{
+  if(tab!=="besin")return;
+  const c=e.target.closest("[data-sc]");if(c){const [d,key]=c.dataset.sc.split("|");if(d>today())return;const before=dayDone(today());suppSet(d,key,!takenOn(d)[key]);refreshSupp();
+    const a=dayDone(today());if(d===today()&&a.of&&a.n===a.of&&before.n<a.n)toast("Bugünün takviyeleri tamam");return}
+  const w=e.target.closest("[data-swk]");if(w){suppWk+=+w.dataset.swk;refreshSupp();return}
+  if(e.target.closest("#sAllToday")){dosesFor(today()).forEach(q=>suppSet(today(),q.key,true));refreshSupp();toast("Bugünün takviyeleri tamam");return}
+  if(e.target.closest("#suppEdit")){openSuppEdit();return}
+});
 
 /* ---------- ana kart tasarımları ---------- */
 const HEROS=[["gece","Zümrüt"]];
@@ -6278,6 +6470,7 @@ function vAyar(){
     <div class="sgroup">
       ${row("Protein","a-prot",P.proteinGoal??"","g",protSuggest()[2],"numeric")}
       ${row("Su","a-water",vFmt(P.waterGoal),I18.oz?"fl oz":"ml",I18.oz?"84":"2500","numeric")}
+      <label class="setr" for="a-sumod"><span>Su şişesi</span><span class="sin"><select id="a-sumod"><option value="">Boş şişeyi doldur</option><option value="bosalt" ${P.suMod==="bosalt"?"selected":""}>Dolu şişeden iç</option></select></span></label>
       ${HP()?`${row("Adım","a-step",P.stepGoal??"","adım","7500","numeric")}<div class="setr"><span>${HCN()}</span><button type="button" class="linkbtn" id="a-hc">${S.hc&&S.hc.on?"Bağlı · yönet":"Bağlan"}</button></div>${ASP()&&S.hc&&S.hc.on?`<div class="setr"><span>Telefonun adım sayacı<small style="display:block;font-size:12.5px;color:var(--muted)">Health Connect'e adım gelmeyen günlerde</small></span><button type="button" class="linkbtn" id="a-ps">${S.ps&&S.ps.on?"Açık · kapat":"Aç"}</button></div>`:""}`:""}
     </div>
     <p class="hint">${protSuggest()[0]?`Genel öneri kilogram başına 1,2–1,5 g protein, yani senin için ${protSuggest()[0]}–${protSuggest()[1]} g. Su için günde 2–3 litre yaygın bir hedef. Kendi hedefini doktorun ya da diyetisyeninle belirlemek en doğrusu.`:"Protein için yaygın hedef kilogram başına 1,2–1,5 g."}</p>
@@ -7033,7 +7226,7 @@ function bindView(){
   /* ayarlar: her değişiklik o an kaydedilir; hatalı değer kaydedilmez, eski hâline döner */
   if(f){
     const AY={"a-start":["Başlangıç kilosu",30,300],"a-goal":["Hedef kilo",30,300],"a-height":["Boy",100,250],"a-age":["Yaş",10,110],"a-prot":["Protein hedefi",20,400],"a-water":["Su hedefi",500,6000],"a-iv":["İğne aralığı",1,30],"a-step":["Adım hedefi",500,50000],
-      "a-sex":["Cinsiyet"],"a-drug":["İlaç adı"],"a-shots":["İğne takibi"],"a-cel":["Rozet kutlamaları"],"a-sites":["Kullandığım bölgeler"]};
+      "a-sex":["Cinsiyet"],"a-drug":["İlaç adı"],"a-shots":["İğne takibi"],"a-cel":["Rozet kutlamaları"],"a-sumod":["Su şişesi"],"a-sites":["Kullandığım bölgeler"]};
     const UNIT={"a-start":"kg","a-goal":"kg","a-height":"cm","a-age":"","a-prot":"g","a-water":"ml","a-iv":"gün","a-step":"adım"};
     const ayN=(id,v)=>id==="a-start"||id==="a-goal"?wNum(v):id==="a-height"?hNum(v):id==="a-water"?vNum(v):num(v);
     const ayB=(id,x)=>id==="a-start"||id==="a-goal"?dc(Math.round(wu(x))):id==="a-height"&&I18.inc?hFmt(x):id==="a-water"&&I18.oz?Math.round(x/OZML):x;
@@ -7044,7 +7237,7 @@ function bindView(){
         if(el.value.trim()&&(v==null||v<d[1]||v>d[2])){toast(`${d[0]} ${ayB(id,d[1])}–${ayB(id,d[2])}${ayU(id,UNIT[id])?" "+ayU(id,UNIT[id]):""} arasında olmalı`);const P=S.profile,old={"a-start":P.startWeight,"a-goal":P.goalWeight,"a-height":P.heightCm,"a-age":P.age,"a-prot":P.proteinGoal,"a-water":P.waterGoal,"a-iv":P.intervalDays??7,"a-step":P.stepGoal}[id];el.value=old==null?"":id==="a-start"||id==="a-goal"?w1(old):id==="a-height"?hFmt(old):id==="a-water"?vFmt(old):dc(old);return}}
       const ps=[...document.querySelectorAll("[data-psite]")].filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>b.dataset.psite);
       const shotsBefore=SHOTS();
-      S.profile={...S.profile,sites:ps.length?ps:null,usesShots:$("#a-shots").checked,onboarded:true,age:(n=>n&&n>=10&&n<=110?Math.round(n):null)(num($("#a-age").value)),sex:$("#a-sex").value||null,noCelebrate:!$("#a-cel").checked,drug:$("#a-drug").value.trim()||null,startWeight:wNum($("#a-start").value),goalWeight:wNum($("#a-goal").value),heightCm:(h=>h==null?null:Math.round(h))(hNum($("#a-height").value)),proteinGoal:(n=>n&&n>0?Math.round(n):null)(num($("#a-prot").value)),waterGoal:(n=>n&&n>0?Math.round(n):null)(vNum($("#a-water").value)),stepGoal:$("#a-step")?(n=>n&&n>=500?Math.round(n):null)(num($("#a-step").value)):(S.profile.stepGoal??null),intervalDays:Math.max(1,Math.round(num($("#a-iv").value)||7))};
+      S.profile={...S.profile,sites:ps.length?ps:null,usesShots:$("#a-shots").checked,onboarded:true,age:(n=>n&&n>=10&&n<=110?Math.round(n):null)(num($("#a-age").value)),sex:$("#a-sex").value||null,suMod:$("#a-sumod").value||null,noCelebrate:!$("#a-cel").checked,drug:$("#a-drug").value.trim()||null,startWeight:wNum($("#a-start").value),goalWeight:wNum($("#a-goal").value),heightCm:(h=>h==null?null:Math.round(h))(hNum($("#a-height").value)),proteinGoal:(n=>n&&n>0?Math.round(n):null)(num($("#a-prot").value)),waterGoal:(n=>n&&n>0?Math.round(n):null)(vNum($("#a-water").value)),stepGoal:$("#a-step")?(n=>n&&n>=500?Math.round(n):null)(num($("#a-step").value)):(S.profile.stepGoal??null),intervalDays:Math.max(1,Math.round(num($("#a-iv").value)||7))};
       save();toast(`${d[0]} kaydedildi ✓`);
       if(SHOTS()!==shotsBefore){const y=scrollY;render();scrollTo(0,y)}
     };

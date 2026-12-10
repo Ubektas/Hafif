@@ -117,7 +117,7 @@ const topla = async p => { for (const o of await olaylar(p)) TUM.push(o); };
     await p.evaluate(() => window.__hf.openSheet('weight')); await p.waitForTimeout(300); await p.fill('#w-kg', '95,2'); await p.evaluate(() => document.querySelector('#fW [type="submit"]').click()); await p.waitForTimeout(500);
     await p.evaluate(() => { window.__hf.setSel(null); window.__hf.closeSheet(); window.__hf.openSheet('shot'); }); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('#fS [type="submit"]').click()); await p.waitForTimeout(1500);
     await p.evaluate(() => { const c = document.querySelector('#celeb'); if (c) c.remove(); window.__hf.closeSheet(); window.__hf.setTab('besin'); window.__hf.render(); });
-    const sb = await p.$('[data-supp]'); if (sb) { await sb.click(); await p.waitForTimeout(300); }
+    const sb = await p.$('#suppCard button.c.now'); if (sb) { await sb.click(); await p.waitForTimeout(300); }
     const meal = await p.$('[data-meal]'); if (meal) { await meal.click(); await p.waitForTimeout(400); }
     // diğer türler: aynı merkezî karşılaştırmadan geçer (ekranları kaydedince save() çağrılır)
     await p.evaluate(d => { const S = window.__hf.S; S.meas = [...(S.meas || []), { id: 'm1', date: d, bel: 96.5 }]; S.sides = { [d]: { bulanti: 2 } }; S.app = { [d]: { i: 3 } }; S.notes = { [d]: 'kişisel not metni' }; S.ex = { [d]: { m: null } }; S.photos = [{ id: 'ph1', date: d, on: 'x' }]; window.__hf.save(); }, T0);
