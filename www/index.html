@@ -1295,7 +1295,7 @@ details.dosed>summary{list-style:none;cursor:pointer;display:flex;justify-conten
 details.dosed>summary>span{display:flex;flex-direction:column}details.dosed>summary em{font:600 12.5px var(--f-body);font-style:normal;color:var(--shot);white-space:nowrap;padding-top:4px}
 details.dosed[open]>summary em{opacity:.6}.dosebody{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
 /* Kilo: sade grafik, ayrıntılı grafikler, kaydırıp sil */
-.ksh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ksh{flex-wrap:wrap}.segrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.segrid button{min-width:0;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}html[lang=de] .seg,html[lang=fr] .seg,html[lang=es] .seg{display:flex!important;overflow-x:auto;scrollbar-width:none}html[lang=de] .seg::-webkit-scrollbar,html[lang=fr] .seg::-webkit-scrollbar,html[lang=es] .seg::-webkit-scrollbar{display:none}html[lang=de] .seg button,html[lang=fr] .seg button,html[lang=es] .seg button{flex:1 0 auto;padding-left:8px;padding-right:8px;white-space:nowrap}
+.ksh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ksh{flex-wrap:wrap}.dilsec button{display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:9px;padding-bottom:9px}.dilsec .flg{font-style:normal;font-size:22px;line-height:1}.segrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.segrid button{min-width:0;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}html[lang=de] .seg,html[lang=fr] .seg,html[lang=es] .seg{display:flex!important;overflow-x:auto;scrollbar-width:none}html[lang=de] .seg::-webkit-scrollbar,html[lang=fr] .seg::-webkit-scrollbar,html[lang=es] .seg::-webkit-scrollbar{display:none}html[lang=de] .seg button,html[lang=fr] .seg button,html[lang=es] .seg button{flex:1 0 auto;padding-left:8px;padding-right:8px;white-space:nowrap}
 .kseg{display:flex;background:var(--sunk);border-radius:99px;padding:3px;flex:none}.kseg button{border:0;background:none;border-radius:99px;padding:6px 12px;font:600 12.5px var(--f-body);color:var(--muted);cursor:pointer}.kseg button[aria-checked="true"]{background:var(--surface);color:var(--head);box-shadow:var(--shadow)}
 .swr{position:relative;overflow:hidden;transition:transform .2s}.swr>*:not(.swdel){transition:transform .2s;background:var(--surface)}
 .swr.open>*:not(.swdel){transform:translateX(-76px)}
@@ -1361,6 +1361,7 @@ function dilSec(){const p=dilTercih(),nav=String((navigator.languages&&navigator
   LOC=en?(I18.us?"en-US":"en-GB"):L==="tr"?"tr-TR":(()=>{const c=L+"-"+I18.reg;try{return Intl.DateTimeFormat.supportedLocalesOf([c]).length?c:L+"-"+L.toUpperCase()}catch(_){return L}})();DT_RE=null;birim();document.documentElement.lang=I18.lang;try{localStorage.setItem("hf-lang",p)}catch(_){}}
 const EN_ON=()=>I18.lang==="en";
 /* kısa gün adı: İngilizce dışı çevirilerde Türkçe kısaltmadan sözlükle (Almanca "Sa" Türkçe "Sa" anahtarıyla çakışmasın) */
+const BUGUN_K=()=>I18.lang==="fr"?"Auj.":"Bugün";
 const gunK=d=>{const x=d instanceof Date?d:toD(d);return CEV()&&!EN_ON()?["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"][x.getDay()]:x.toLocaleDateString(LOC,{weekday:"short"}).slice(0,3)};
 const GUN_HARF=()=>[...Array(7)].map((_,i)=>new Date(2026,0,5+i).toLocaleDateString(LOC,{weekday:"narrow"}).toLocaleUpperCase(LOC));
 const GUN_KISA=()=>EN_ON()?["Su","Mo","Tu","We","Th","Fr","Sa"]:[...Array(7)].map((_,i)=>{const v=new Date(2026,0,4+i).toLocaleDateString(LOC,{weekday:"short"}).replace(/\.$/,"");return v.charAt(0).toLocaleUpperCase(LOC)+v.slice(1,2)});
@@ -1453,6 +1454,41 @@ const lnTip=T=>CEV()?T.map(t=>Object.assign({},t,{actions:t.actions.map(a=>Objec
 /* Hafif İngilizce sözlük: anahtar Türkçe kaynak metin (boşluklar tekleştirilmiş, sayılar {n}), değer İngilizce.
    Düzenleme: bu dosya → python3 araclar/dil-ekle.py <kaynak.html> → android-uyarla.py. */
 const EN={
+"İlaç düzeyi için en az bir iğne gerekiyor.":"The medication level needs at least one shot.",
+"İlaç düzeyi, mg (sağ eksen)":"Medication level, mg (right axis)",
+"Kilo (sol eksen)":"Weight (left axis)",
+"Boyunu gir, BMI'ni görelim":"Add your height to see your BMI",
+"Bu görünüm için en az iki iğne ya da iki hafta veri gerekiyor.":"This view needs at least two shots or two weeks of data.",
+"Son {n} günün hızı: haftada ±{n} kg. Tahmin sadece bir yön göstergesidir.":"Pace over the last {n} days: ±{n} kg a week. The forecast only shows the direction.",
+"Yağ oranı grafiği için en az iki tartıda yağ oranı gerekiyor. Kilo girerken yağ oranını da yazabilirsin.":"The body fat chart needs body fat % on at least two weigh-ins. You can add it when you log your weight.",
+"Yağ oranı %":"Body fat %",
+"Yağ kütlesi, kg":"Fat mass, kg",
+"{n} kaldı":"{n} left",
+"Hedefin %{n}'ı":"{n}% of goal",
+"Günlük hedefin %{n}'ı":"{n}% of your daily goal",
+"%{n} tamam":"{n}% done",
+"Günlük hedefin %{n}'i":"{n}% of your daily goal",
+"Hedefin %{n}'si":"{n}% of goal",
+"Günlük hedefin %{n}'si":"{n}% of your daily goal",
+"Hedefin %{n}'sı":"{n}% of goal",
+"Günlük hedefin %{n}'sı":"{n}% of your daily goal",
+"Günlük hedefin %{n}'ü":"{n}% of your daily goal",
+"Hedefin %{n}'u":"{n}% of goal",
+"Günlük hedefin %{n}'u":"{n}% of your daily goal",
+"Kilo rozetleri":"Weight badges",
+"İki tartı girdiğinde kilo rozetlerin burada görünmeye başlar.":"Your weight badges show up here after two weigh-ins.",
+"Geçmiş iğneler":"Past shots",
+"Boy (cm)":"Height (cm)",
+"En eski kaydın":"Your oldest entry is",
+"· {n} mg. Ondan önceki iğnelerini haftada bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":"· {n} mg. We'll add your earlier shots going back once a week; you can edit them one by one afterwards.",
+". Ondan önceki iğnelerini haftada bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":". We'll add your earlier shots going back once a week; you can edit them one by one afterwards.",
+"· {n} mg. Ondan önceki iğnelerini {n} günde bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":"· {n} mg. We'll add your earlier shots going back every {n} days; you can edit them one by one afterwards.",
+". Ondan önceki iğnelerini {n} günde bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":". We'll add your earlier shots going back every {n} days; you can edit them one by one afterwards.",
+"Daha önce kaç iğne yaptın?":"How many shots have you taken before?",
+"İğne sayısı":"Number of shots",
+"Dozları (mg)":"Their doses (mg)",
+"Tüm aşamalar":"All phases",
+"Aşamalar son iğnenin saatinden ve tahmini ilaç düzeyinden hesaplanır. Genel bilgidir, tıbbi tavsiye değildir; herkesin deneyimi farklıdır.":"Phases are calculated from the time of your last shot and the estimated medication level. This is general information, not medical advice; everyone's experience differs.",
 "Hatırlatıcılar kuruluyor…":"Setting up reminders…",
 "İğneden sonraki {n}. gün":"Day {n} after your shot",
 "Emilim evresi":"Absorption phase",
@@ -2868,6 +2904,41 @@ const EN_RE=[
 /* Light Deutsch-Wörterbuch: Schlüssel = türkischer Quelltext (Leerzeichen vereinheitlicht, Zahlen {n}), Wert = Deutsch.
    Struktur wie en.js (EN / EN_RE). */
 const DE={
+"İlaç düzeyi için en az bir iğne gerekiyor.":"Für den Wirkstoffspiegel brauchst du mindestens eine Spritze.",
+"İlaç düzeyi, mg (sağ eksen)":"Wirkstoffspiegel, mg (rechte Achse)",
+"Kilo (sol eksen)":"Gewicht (linke Achse)",
+"Boyunu gir, BMI'ni görelim":"Gib deine Größe ein, um deinen BMI zu sehen",
+"Bu görünüm için en az iki iğne ya da iki hafta veri gerekiyor.":"Für diese Ansicht brauchst du mindestens zwei Spritzen oder zwei Wochen Daten.",
+"Son {n} günün hızı: haftada ±{n} kg. Tahmin sadece bir yön göstergesidir.":"Tempo der letzten {n} Tage: ±{n} kg pro Woche. Die Prognose zeigt nur die Richtung.",
+"Yağ oranı grafiği için en az iki tartıda yağ oranı gerekiyor. Kilo girerken yağ oranını da yazabilirsin.":"Für das Körperfett-Diagramm brauchst du bei mindestens zwei Wiegungen den Körperfettanteil. Du kannst ihn beim Eintragen des Gewichts angeben.",
+"Yağ oranı %":"Körperfett %",
+"Yağ kütlesi, kg":"Fettmasse, kg",
+"{n} kaldı":"noch {n}",
+"Hedefin %{n}'ı":"{n} % vom Ziel",
+"Günlük hedefin %{n}'ı":"{n} % vom Tagesziel",
+"%{n} tamam":"{n} % geschafft",
+"Günlük hedefin %{n}'i":"{n} % vom Tagesziel",
+"Hedefin %{n}'si":"{n} % vom Ziel",
+"Günlük hedefin %{n}'si":"{n} % vom Tagesziel",
+"Hedefin %{n}'sı":"{n} % vom Ziel",
+"Günlük hedefin %{n}'sı":"{n} % vom Tagesziel",
+"Günlük hedefin %{n}'ü":"{n} % vom Tagesziel",
+"Hedefin %{n}'u":"{n} % vom Ziel",
+"Günlük hedefin %{n}'u":"{n} % vom Tagesziel",
+"Kilo rozetleri":"Gewichtsabzeichen",
+"İki tartı girdiğinde kilo rozetlerin burada görünmeye başlar.":"Nach zwei Wiegungen erscheinen hier deine Gewichtsabzeichen.",
+"Geçmiş iğneler":"Frühere Spritzen",
+"Boy (cm)":"Größe (cm)",
+"En eski kaydın":"Dein ältester Eintrag:",
+"· {n} mg. Ondan önceki iğnelerini haftada bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":"· {n} mg. Frühere Spritzen fügen wir rückwirkend wöchentlich hinzu; danach kannst du sie einzeln bearbeiten.",
+". Ondan önceki iğnelerini haftada bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":". Frühere Spritzen fügen wir rückwirkend wöchentlich hinzu; danach kannst du sie einzeln bearbeiten.",
+"· {n} mg. Ondan önceki iğnelerini {n} günde bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":"· {n} mg. Frühere Spritzen fügen wir rückwirkend alle {n} Tage hinzu; danach kannst du sie einzeln bearbeiten.",
+". Ondan önceki iğnelerini {n} günde bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":". Frühere Spritzen fügen wir rückwirkend alle {n} Tage hinzu; danach kannst du sie einzeln bearbeiten.",
+"Daha önce kaç iğne yaptın?":"Wie viele Spritzen hattest du schon?",
+"İğne sayısı":"Anzahl Spritzen",
+"Dozları (mg)":"Dosen (mg)",
+"Tüm aşamalar":"Alle Phasen",
+"Aşamalar son iğnenin saatinden ve tahmini ilaç düzeyinden hesaplanır. Genel bilgidir, tıbbi tavsiye değildir; herkesin deneyimi farklıdır.":"Die Phasen werden aus dem Zeitpunkt deiner letzten Spritze und dem geschätzten Wirkstoffspiegel berechnet. Allgemeine Information, keine medizinische Beratung; jede Erfahrung ist anders.",
 "Hatırlatıcılar kuruluyor…":"Erinnerungen werden eingerichtet…",
 "İğneden sonraki {n}. gün":"Tag {n} nach deiner Spritze",
 "Emilim evresi":"Aufnahmephase",
@@ -4284,6 +4355,41 @@ const DE_RE=[
 ];
 /* Hafif Fransızca sözlük: anahtar Türkçe kaynak metin (boşluklar tekleştirilmiş, sayılar {n}), değer Fransızca. EN sözlüğüyle aynı anahtarlar ve sıra. */
 const FR={
+"İlaç düzeyi için en az bir iğne gerekiyor.":"Le niveau de médicament nécessite au moins une injection.",
+"İlaç düzeyi, mg (sağ eksen)":"Niveau de médicament, mg (axe de droite)",
+"Kilo (sol eksen)":"Poids (axe de gauche)",
+"Boyunu gir, BMI'ni görelim":"Indique ta taille pour voir ton IMC",
+"Bu görünüm için en az iki iğne ya da iki hafta veri gerekiyor.":"Cette vue nécessite au moins deux injections ou deux semaines de données.",
+"Son {n} günün hızı: haftada ±{n} kg. Tahmin sadece bir yön göstergesidir.":"Rythme des {n} derniers jours : ±{n} kg par semaine. La prévision indique seulement la tendance.",
+"Yağ oranı grafiği için en az iki tartıda yağ oranı gerekiyor. Kilo girerken yağ oranını da yazabilirsin.":"Le graphique de masse grasse nécessite le taux de graisse sur au moins deux pesées. Tu peux l'ajouter en saisissant ton poids.",
+"Yağ oranı %":"Taux de graisse %",
+"Yağ kütlesi, kg":"Masse grasse, kg",
+"{n} kaldı":"encore {n}",
+"Hedefin %{n}'ı":"{n} % de l'objectif",
+"Günlük hedefin %{n}'ı":"{n} % de l'objectif du jour",
+"%{n} tamam":"{n} % atteint",
+"Günlük hedefin %{n}'i":"{n} % de l'objectif du jour",
+"Hedefin %{n}'si":"{n} % de l'objectif",
+"Günlük hedefin %{n}'si":"{n} % de l'objectif du jour",
+"Hedefin %{n}'sı":"{n} % de l'objectif",
+"Günlük hedefin %{n}'sı":"{n} % de l'objectif du jour",
+"Günlük hedefin %{n}'ü":"{n} % de l'objectif du jour",
+"Hedefin %{n}'u":"{n} % de l'objectif",
+"Günlük hedefin %{n}'u":"{n} % de l'objectif du jour",
+"Kilo rozetleri":"Badges de poids",
+"İki tartı girdiğinde kilo rozetlerin burada görünmeye başlar.":"Tes badges de poids apparaissent ici après deux pesées.",
+"Geçmiş iğneler":"Injections passées",
+"Boy (cm)":"Taille (cm)",
+"En eski kaydın":"Ta plus ancienne saisie :",
+"· {n} mg. Ondan önceki iğnelerini haftada bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":"· {n} mg. Nous ajoutons tes injections précédentes chaque semaine en remontant ; tu pourras les modifier une par une.",
+". Ondan önceki iğnelerini haftada bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":". Nous ajoutons tes injections précédentes chaque semaine en remontant ; tu pourras les modifier une par une.",
+"· {n} mg. Ondan önceki iğnelerini {n} günde bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":"· {n} mg. Nous ajoutons tes injections précédentes tous les {n} jours en remontant ; tu pourras les modifier une par une.",
+". Ondan önceki iğnelerini {n} günde bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":". Nous ajoutons tes injections précédentes tous les {n} jours en remontant ; tu pourras les modifier une par une.",
+"Daha önce kaç iğne yaptın?":"Combien d'injections as-tu déjà faites ?",
+"İğne sayısı":"Nombre d'injections",
+"Dozları (mg)":"Doses (mg)",
+"Tüm aşamalar":"Toutes les phases",
+"Aşamalar son iğnenin saatinden ve tahmini ilaç düzeyinden hesaplanır. Genel bilgidir, tıbbi tavsiye değildir; herkesin deneyimi farklıdır.":"Les phases sont calculées à partir de l'heure de ta dernière injection et du niveau estimé de médicament. Information générale, pas un avis médical ; chacun vit les choses différemment.",
 "Hatırlatıcılar kuruluyor…":"Configuration des rappels…",
 "İğneden sonraki {n}. gün":"Jour {n} après ton injection",
 "Emilim evresi":"Phase d'absorption",
@@ -4334,6 +4440,7 @@ const FR={
 "D vitamini":"Vitamine D",
 "Omega":"Oméga",
 "İğneyi düzenle":"Modifier l'injection",
+"Auj.":"Auj.",
 "Bugün":"Aujourd'hui",
 "Pzt":"lun.",
 "Sal":"mar.",
@@ -5698,6 +5805,41 @@ const FR_RE=[
 ];
 /* Hafif İspanyolca sözlük: anahtar Türkçe kaynak metin (boşluklar tekleştirilmiş, sayılar {n}), değer İspanyolca. EN ile aynı yapı. */
 const ES={
+"İlaç düzeyi için en az bir iğne gerekiyor.":"El nivel de medicamento necesita al menos una inyección.",
+"İlaç düzeyi, mg (sağ eksen)":"Nivel de medicamento, mg (eje derecho)",
+"Kilo (sol eksen)":"Peso (eje izquierdo)",
+"Boyunu gir, BMI'ni görelim":"Añade tu altura para ver tu IMC",
+"Bu görünüm için en az iki iğne ya da iki hafta veri gerekiyor.":"Esta vista necesita al menos dos inyecciones o dos semanas de datos.",
+"Son {n} günün hızı: haftada ±{n} kg. Tahmin sadece bir yön göstergesidir.":"Ritmo de los últimos {n} días: ±{n} kg por semana. La previsión solo indica la tendencia.",
+"Yağ oranı grafiği için en az iki tartıda yağ oranı gerekiyor. Kilo girerken yağ oranını da yazabilirsin.":"El gráfico de grasa corporal necesita el porcentaje de grasa en al menos dos pesajes. Puedes añadirlo al registrar tu peso.",
+"Yağ oranı %":"Grasa corporal %",
+"Yağ kütlesi, kg":"Masa grasa, kg",
+"{n} kaldı":"faltan {n}",
+"Hedefin %{n}'ı":"{n}% del objetivo",
+"Günlük hedefin %{n}'ı":"{n}% del objetivo diario",
+"%{n} tamam":"{n}% completado",
+"Günlük hedefin %{n}'i":"{n}% del objetivo diario",
+"Hedefin %{n}'si":"{n}% del objetivo",
+"Günlük hedefin %{n}'si":"{n}% del objetivo diario",
+"Hedefin %{n}'sı":"{n}% del objetivo",
+"Günlük hedefin %{n}'sı":"{n}% del objetivo diario",
+"Günlük hedefin %{n}'ü":"{n}% del objetivo diario",
+"Hedefin %{n}'u":"{n}% del objetivo",
+"Günlük hedefin %{n}'u":"{n}% del objetivo diario",
+"Kilo rozetleri":"Insignias de peso",
+"İki tartı girdiğinde kilo rozetlerin burada görünmeye başlar.":"Tus insignias de peso aparecen aquí tras dos pesajes.",
+"Geçmiş iğneler":"Inyecciones anteriores",
+"Boy (cm)":"Altura (cm)",
+"En eski kaydın":"Tu registro más antiguo:",
+"· {n} mg. Ondan önceki iğnelerini haftada bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":"· {n} mg. Añadimos tus inyecciones anteriores hacia atrás una vez por semana; luego puedes editarlas una a una.",
+". Ondan önceki iğnelerini haftada bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":". Añadimos tus inyecciones anteriores hacia atrás una vez por semana; luego puedes editarlas una a una.",
+"· {n} mg. Ondan önceki iğnelerini {n} günde bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":"· {n} mg. Añadimos tus inyecciones anteriores hacia atrás cada {n} días; luego puedes editarlas una a una.",
+". Ondan önceki iğnelerini {n} günde bir geriye doğru ekleriz; sonra tek tek düzenleyebilirsin.":". Añadimos tus inyecciones anteriores hacia atrás cada {n} días; luego puedes editarlas una a una.",
+"Daha önce kaç iğne yaptın?":"¿Cuántas inyecciones te has puesto antes?",
+"İğne sayısı":"Número de inyecciones",
+"Dozları (mg)":"Dosis (mg)",
+"Tüm aşamalar":"Todas las fases",
+"Aşamalar son iğnenin saatinden ve tahmini ilaç düzeyinden hesaplanır. Genel bilgidir, tıbbi tavsiye değildir; herkesin deneyimi farklıdır.":"Las fases se calculan a partir de la hora de tu última inyección y del nivel estimado de medicamento. Es información general, no consejo médico; la experiencia de cada persona es distinta.",
 "Hatırlatıcılar kuruluyor…":"Configurando recordatorios…",
 "İğneden sonraki {n}. gün":"Día {n} tras tu inyección",
 "Emilim evresi":"Fase de absorción",
@@ -7495,10 +7637,10 @@ function applyTheme(){const t=temaSec(),d=t==="dark"||(t==="sys"&&darkMQ&&darkMQ
 if(darkMQ&&darkMQ.addEventListener)darkMQ.addEventListener("change",()=>{applyTheme();if(typeof GLASS!=="undefined")render()});
 function themeCard(){const t=temaSec();
   return `<div class="card" style="display:flex;flex-direction:column;gap:10px"><div><h2>Görünüm</h2><span class="muted" style="font-size:12.5px">Koyu tema gece gözünü yormaz.</span></div>
-    <div class="seg3" role="radiogroup" aria-label="Görünüm">${[["sys","Sistem"],["light","Açık"],["dark","Koyu"]].map(([k,n])=>`<button type="button" role="radio" data-theme-set="${k}" aria-checked="${k===t}">${n}</button>`).join("")}</div></div>`+dilKart()}
+    <div class="seg3" role="radiogroup" aria-label="Görünüm">${[["sys","Sistem"],["light","Açık"],["dark","Koyu"]].map(([k,n])=>`<button type="button" role="radio" data-theme-set="${k}" aria-checked="${k===t}">${n}</button>`).join("")}</div></div>`}
 function dilKart(){const l=dilTercih();
   return `<div class="card" style="display:flex;flex-direction:column;gap:10px"><div><h2>Dil</h2></div>
-    <div class="seg3" role="radiogroup" aria-label="Dil">${[["auto","Otomatik"],["tr","Türkçe"],["en","English"],["de","Deutsch"],["fr","Français"],["es","Español"]].map(([k,n])=>`<button type="button" role="radio" data-lang-set="${k}" aria-checked="${k===l}"${k==="auto"?"":" data-notr"}>${n}</button>`).join("")}</div></div>${EN_ON()?birimKart():""}`}
+    <div class="seg3 dilsec" role="radiogroup" aria-label="Dil">${[["auto","Otomatik","🌐"],["tr","Türkçe","🇹🇷"],["en","English","🇬🇧"],["de","Deutsch","🇩🇪"],["fr","Français","🇫🇷"],["es","Español","🇪🇸"]].map(([k,n,b])=>`<button type="button" role="radio" data-lang-set="${k}" aria-checked="${k===l}"${k==="auto"?"":" data-notr"}><i class="flg" aria-hidden="true" data-notr>${b}</i>${n}</button>`).join("")}</div></div>${EN_ON()?birimKart():""}`}
 function birimKart(){const g=(ad,ac,se)=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px"><span>${ad}</span><div class="seg3" role="radiogroup" aria-label="${ad}" style="max-width:190px">${se.map(([k,n])=>`<button type="button" role="radio" data-unit-set="${k}" aria-checked="${k===ac}" data-notr>${n}</button>`).join("")}</div></div>`;
   return `<div class="card" style="display:flex;flex-direction:column;gap:6px"><div><h2>Birimler</h2></div>
     ${g("Kilo",I18.lb?"w:lb":"w:kg",[["w:kg","kg"],["w:lb","lb"]])}${g("Su",I18.oz?"v:oz":"v:ml",[["v:ml","ml"],["v:oz","fl oz"]])}${g("Boy",I18.inc?"h:in":"h:cm",[["h:cm","cm"],["h:in","ft/in"]])}</div>`}
@@ -8465,7 +8607,7 @@ function weekHtml(){
   const D=[...Array(7)].map((_,k)=>{const i=6-k,d=addDays(today(),-i),r=dayRec(d);return {i,d,p:r.p||0,w:r.w||0}});
   const cell=(v,g,col,txt)=>{const ok=v>=g,f=Math.min(1,v/g);return `<i class="${ok?"ok":""}" style="background:${ok?col:`color-mix(in oklab,${col} ${Math.round(12+f*40)}%,var(--surface))`}">${txt}</i>`};
   const row=(k,lbl,col,g,fmt)=>`<div class="wk2r"><span class="wk2l" style="color:${col}">${lbl}</span><div class="wk2b">${D.map(x=>cell(x[k],g,col,fmt(x[k]))).join("")}</div></div>`;
-  return `${row("p","Protein","var(--protein)",pg,v=>Math.round(v))}${row("w","Su","var(--water)",wg,Lt)}<div class="wk2r"><span></span><div class="wk2d">${D.map(x=>`<span class="${x.i===0?"on":""}">${x.i===0?"Bugün":gunK(x.d)}</span>`).join("")}</div></div>
+  return `${row("p","Protein","var(--protein)",pg,v=>Math.round(v))}${row("w","Su","var(--water)",wg,Lt)}<div class="wk2r"><span></span><div class="wk2d">${D.map(x=>`<span class="${x.i===0?"on":""}">${x.i===0?BUGUN_K():gunK(x.d)}</span>`).join("")}</div></div>
     <p class="wk2n">Protein gram, su litre. Hedef: <b>${pg} g</b> · <b>${Lt(wg)} L</b></p>`;
 }
 /* protein ve su kartlarında son 7 gün: halka doluluğu = hedefe oran, tam dolu = hedef tamam */
@@ -8474,7 +8616,7 @@ function dk7(k){
   const D=[...Array(7)].map((_,j)=>{const d=addDays(today(),j-6),v=dayRec(d)[k]||0;return {d,v,f:Math.min(1,v/g),ok:v>=g,t:j===6}});
   const n=D.filter(x=>x.ok).length;
   return `<div class="dk7"><div class="dk7h"><span>Son 7 gün</span><span>${n?`${n}/7 gün hedef`:"henüz hedef günü yok"}</span></div>
-    <div class="dk7r">${D.map(x=>`<span class="${x.ok?"ok":""}${x.t?" td":""}"><small>${x.t?"Bugün":gunK(x.d)}</small><i style="--f:${x.f.toFixed(3)}">${x.ok?DZ_CHK:""}</i><b>${k==="p"?Math.round(x.v):Lt(x.v)}</b></span>`).join("")}</div></div>`;
+    <div class="dk7r">${D.map(x=>`<span class="${x.ok?"ok":""}${x.t?" td":""}"><small>${x.t?BUGUN_K():gunK(x.d)}</small><i style="--f:${x.f.toFixed(3)}">${x.ok?DZ_CHK:""}</i><b>${k==="p"?Math.round(x.v):Lt(x.v)}</b></span>`).join("")}</div></div>`;
 }
 function undoText(){const r=dayRec(GD()),l=r.log[r.log.length-1];if(!l)return "";if(l[1]==="w")return `Son girişi geri al (+${mlu(l[2])} ml su)`;const f=foodOf(l[3]);return `Son girişi geri al (${f?f.n+", ":""}+${l[2]} g protein)`}
 /* Türk mutfağından öğün önerileri: kalan proteine, saate ve iştaha göre 3 öneri. Değerler tipik bir porsiyon için yaklaşık.
@@ -9290,7 +9432,7 @@ let stShareOpt=(()=>{try{return Object.assign({tpl:"pist",est:true,goal:true},JS
 let stCanvas=null;
 function stShareData(){
   const td=today(),g=stepGoal(),n=stepsOn(td),E=stepEst(n);
-  const wk=[...Array(7)].map((_,i)=>{const d=addDays(td,i-6);return {d,n:stepsOn(d),l:i===6?"Bugün":gunK(d)}});
+  const wk=[...Array(7)].map((_,i)=>{const d=addDays(td,i-6);return {d,n:stepsOn(d),l:i===6?BUGUN_K():gunK(d)}});
   const tot=wk.reduce((a,b)=>a+b.n,0),best=wk.reduce((a,b)=>b.n>a.n?b:a,wk[0]);
   let streak=0;for(let i=6;i>=0;i--){if(wk[i].n>=g)streak++;else if(i<6||streak)break}
   return {n,g,E,wk,tot,avg:tot/7,best,streak,pct:n/g*100,km:E.km,wkKm:stepEst(tot).km,date:toD(td).toLocaleDateString(LOC,{day:"numeric",month:"long",year:"numeric"})};
@@ -11136,7 +11278,7 @@ function vAyar(){
   const P=S.profile;
   const c1=v=>v==null?"":dc(v),AS=activeSites();
   const row=(lbl,id,val,unit,ph,mode="decimal")=>`<label class="setr" for="${id}"><span>${lbl}</span><span class="sin"><input id="${id}" inputmode="${mode}" value="${val}" placeholder="${ph}" autocomplete="off">${unit?`<em>${unit}</em>`:""}</span></label>`;
-  return `<section><button type="button" class="backbtn" data-go="${prevTab}">‹ Geri</button>${plusCard()}<form id="fAyar" class="setf">
+  return `<section><button type="button" class="backbtn" data-go="${prevTab}">‹ Geri</button>${plusCard()}${dilKart()}<form id="fAyar" class="setf">
     <div class="fsec"><span>Tedavi</span></div>
     <div class="sgroup">
       <label class="sw setr"><span><b>Haftalık iğne kullanıyorum</b><small>kapalıyken iğne bölümleri gizlenir, kayıtların silinmez</small></span><input type="checkbox" id="a-shots" ${SHOTS()?"checked":""}><i></i></label>
@@ -11190,7 +11332,7 @@ const ST_WALK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 /* hedefi tutan ardışık günler (bugün tamamlanmadıysa dünden geriye sayılır) */
 function stStreak(){const g=stepGoal();let k=0,i=stepsOn(today())>=g?0:1;while(k<366&&stepsOn(addDays(today(),-i))>=g){k++;i++}return k}
 function stDays(){const g=stepGoal();let h="";for(let i=6;i>=0;i--){const d=addDays(today(),-i),n=stepsOn(d),f=Math.min(99,Math.round(n/g*100)),td=i===0?" td":"";
-  const lab=i===0?"Bugün":gunK(d);
+  const lab=i===0?BUGUN_K():gunK(d);
   h+=`<div class="${i===0?"tdy":""}">${n>=g?`<i class="ok${td}" aria-label="${lab}: hedef tamam">${ST_OK}</i>`:`<i class="p${td}" style="--f:${f}%" aria-label="${i===0||!CEV()||EN_ON()?lab:toD(d).toLocaleDateString(LOC,{weekday:"short"})}: hedefin %${f}'${pctEk(f)}"><span>%${f}</span></i>`}<small>${lab}</small></div>`}return `<div class="stdays">${h}</div>`}
 function stepCard(){
   if(!HP()&&!PV()) return "";

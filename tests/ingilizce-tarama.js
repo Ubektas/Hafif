@@ -19,9 +19,11 @@ const topla = async p => { const m = await p.evaluate(() => [...__hf.I18.miss.en
     await p.addInitScript(S => { localStorage.clear(); if (S) localStorage.setItem('doz-defteri', JSON.stringify(S)); }, S || null);
     await p.addInitScript(sahte, Object.assign({ health: true }, o)); await p.goto('file://' + KOPYA); await p.waitForSelector('#view', { state: 'attached' });
     await p.evaluate(() => document.dispatchEvent(new Event('deviceready'))); await p.waitForTimeout(1500); return p; };
-  const hesaplar = [['igneli', uzun()], ['ignesiz', (() => { const S = uzun({ shots: [] }); S.profile.usesShots = false; return S; })()]];
+  const hesaplar = [['igneli', uzun()], ['ignesiz', (() => { const S = uzun({ shots: [] }); S.profile.usesShots = false; return S; })()],
+    // yeni kullanıcı: tek tartı, tek iğne, boy ve yağ yok; boş durum metinleri (grafik uyarıları, BMI çağrısı) ancak böyle görünür
+    ['yeni', (() => { const S = uzun(); S.weights = S.weights.slice(-1).map(w => { const x = Object.assign({}, w); delete x.fat; delete x.fatPct; return x; }); S.shots = S.shots.slice(-1); S.profile.heightCm = null; delete S.profile.bmiGizle; S.daily = {}; S.steps = {}; S.measures = []; S.photos = []; return S; })()]];
   for (const ios of [false, true]) for (const [ad, S] of hesaplar) {
-    if (ios && ad === 'ignesiz') continue;
+    if (ios && ad !== 'igneli') continue;
     for (const t of ['ozet', 'besin', 'kilo', 'igne', 'adim', 'ayar']) {
       const p = await ac(S, { ios }); await p.evaluate(t => { __hf.setTab(t); __hf.render(); }, t); await p.waitForTimeout(400);
       // açılır bölümler
